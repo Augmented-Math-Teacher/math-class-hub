@@ -1,0 +1,270 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Craft Stick Teacher View</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: one working column. A tab row switches between the class dotplots and the secret bag. */
+:root{--bg:#F3F5F8;--surface:#FFFFFF;--fg:#1B2A41;--muted:#55657A;--line:#D5DCE4;--teal:#0F766E;--lteal:#DDF0EC;--amber:#E9A23B;--lamb:#FBEBCB;--brick:#B5472F;--ink-on-accent:#FFFFFF;
+--display:'Domine',Georgia,serif;--body:'Nunito Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121C2B;--surface:#1B2A41;--fg:#F3F5F8;--muted:#A9B7C8;--line:#34475F;--teal:#2FB5A8;--lteal:#173E43;--amber:#E9A23B;--lamb:#4A3A1C;--brick:#E4795F;--ink-on-accent:#0E1A28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121C2B;--surface:#1B2A41;--fg:#F3F5F8;--muted:#A9B7C8;--line:#34475F;--teal:#2FB5A8;--lteal:#173E43;--amber:#E9A23B;--lamb:#4A3A1C;--brick:#E4795F;--ink-on-accent:#0E1A28;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.4;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:var(--display);font-size:clamp(26px,4vw,38px);margin:0;line-height:1.1;text-wrap:balance}
+h2{font-family:var(--display);font-size:22px;margin:0 0 4px}
+p{margin:0}
+.sub{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--teal);color:var(--ink-on-accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px;color:var(--muted)}
+input[type=number],input[type=text]{font:inherit;font-size:20px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--fg);width:150px;max-width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:var(--ink-on-accent);cursor:pointer}
+.btn.alt{background:transparent;color:var(--teal)}
+.btn.warn{border-color:var(--brick);color:var(--brick);background:transparent}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:17px;color:var(--fg)}
+.chk input{width:22px;height:22px}
+.plot{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plot h3{font-size:18px;margin:0;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.plot .st{font-size:15px;font-weight:600;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+.sticks{display:flex;flex-wrap:wrap;gap:10px}
+.stick{min-width:84px;text-align:center;font-family:var(--display);font-size:34px;font-weight:700;padding:12px 14px;border-radius:12px;background:var(--lamb);border:2px solid var(--amber)}
+.big{font-family:var(--display);font-size:clamp(40px,8vw,72px);font-weight:700;color:var(--teal)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:18px}
+th{font-size:15px;color:var(--muted)}
+tr.win td{background:var(--lteal);font-weight:700}
+.note{font-size:15px;color:var(--muted)}
+.res{display:flex;gap:22px;flex-wrap:wrap}
+.res div{min-width:120px}.res b{display:block;font-size:28px;font-family:var(--display)}.res span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+input.f{font-family:'Courier New',monospace;font-size:22px;width:100%;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.chip{font-family:'Courier New',monospace;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:16px}
+.err{color:var(--brick);font-weight:700;min-height:1.3em}
+select{font:inherit;font-size:18px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+td.v{font-family:'Courier New',monospace;font-weight:700}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+<div>
+<h1>Craft Stick Teacher View</h1>
+<p class="sub">For the projector: build the class dotplots as students call out their values, test any team’s formula on many samples, then run the secret-bag prediction.</p>
+</div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="tab-data" aria-selected="true" aria-controls="pane-data">Class dotplots</button>
+<button class="tab" role="tab" id="tab-test" aria-selected="false" aria-controls="pane-test">Test an estimator</button>
+<button class="tab" role="tab" id="tab-bag" aria-selected="false" aria-controls="pane-bag">Prediction: secret bag</button>
+</div>
+
+<section class="panel" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+<div class="row">
+<label for="e1">2 × median<input id="e1" type="number" step="any" inputmode="decimal"></label>
+<label for="e2">x̄ + 3s<input id="e2" type="number" step="any" inputmode="decimal"></label>
+<label for="e3">Maximum<input id="e3" type="number" step="any" inputmode="decimal"></label>
+<button class="btn" id="add">Add student</button>
+<button class="btn alt" id="undo">Undo last</button>
+</div>
+<div class="row">
+<label class="chk" for="showN"><input id="showN" type="checkbox"> Show the true number of sticks</label>
+<label for="trueN" style="flex-direction:row;align-items:center;gap:8px">N =<input id="trueN" type="number" value="100" min="1" style="width:100px"></label>
+<label class="chk" for="showMeans"><input id="showMeans" type="checkbox"> Show means and bias</label>
+<button class="btn alt" id="sim">Add 10 simulated students</button>
+<button class="btn warn" id="clear">Clear all</button>
+</div>
+<p class="note" id="count">0 students entered. Press Enter in any box to move to the next one; Enter in the last box adds the student.</p>
+<div class="plot"><h3 style="color:var(--teal)">2 × sample median <span class="st" id="s1"></span></h3><svg id="p1" viewBox="0 0 1000 190" role="img" aria-label="Dotplot of 2 times the sample median"></svg></div>
+<div class="plot"><h3 style="color:#8A5A00">x̄ + 3s <span class="st" id="s2"></span></h3><svg id="p2" viewBox="0 0 1000 190" role="img" aria-label="Dotplot of x-bar plus 3 s"></svg></div>
+<div class="plot"><h3 style="color:var(--brick)">Sample maximum <span class="st" id="s3"></span></h3><svg id="p3" viewBox="0 0 1000 190" role="img" aria-label="Dotplot of the sample maximum"></svg></div>
+</section>
+
+<section class="panel" id="pane-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+<h2>Test an estimator on many samples</h2>
+<p class="note">Type a team’s formula, or start with one of the three from the activity. Use mean, s, median, max, min, q1, q3, n with + − × ÷ ^ ( ).</p>
+<label for="xf">Formula<input class="f" id="xf" value="2*median" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button class="chip" data-f="2*median">2 × median</button><button class="chip" data-f="mean + 3*s">x̄ + 3s</button><button class="chip" data-f="max">maximum</button><button class="btn alt" id="xall">Run all three</button></div>
+<div class="err" id="xerr" role="alert"></div>
+<div class="row">
+<label for="xK">Samples<select id="xK"><option>100</option><option>500</option><option selected>1000</option></select></label>
+<label for="xpop">N (sticks)<input id="xpop" type="number" value="100" min="10" max="10000"></label>
+<label for="xsize">n (sample size)<input id="xsize" type="number" value="7" min="2" max="50"></label>
+<button class="btn" id="xrun">Test this formula</button>
+</div>
+<div id="xout" hidden>
+<h2 id="xT"></h2>
+<div class="res"><div><span>Average estimate</span><b id="xavg"></b></div><div><span>True N</span><b id="xNN"></b></div><div><span>Average − N</span><b id="xbias"></b></div><div><span>Spread (SD)</span><b id="xsd"></b></div></div>
+<div id="xplot" role="img" aria-label="Distribution of the estimates"></div>
+<p class="note" id="xread"></p>
+</div>
+<div id="xtriesBox" hidden>
+<h2>Formulas tested</h2>
+<div class="scroll"><table><thead><tr><th>Formula</th><th>N</th><th>n</th><th>Average</th><th>Average − N</th><th>SD</th></tr></thead><tbody id="xtries"></tbody></table></div>
+<p class="note">Bias: how far the average is from N. Variability: the SD. Change n to show that a larger sample shrinks the SD but does not fix bias.</p>
+<button class="btn warn" id="xclr">Clear table</button>
+</div>
+</section>
+<section class="panel" id="pane-bag" role="tabpanel" aria-labelledby="tab-bag" hidden>
+<h2>Secret bag</h2>
+<p class="sub">Picks a hidden number of sticks, draws a random sample without replacement, and shows the numbers on the sample. Keep the total hidden until teams have turned in their estimates.</p>
+<div class="row">
+<label for="nmin">Smallest possible N<input id="nmin" type="number" value="150"></label>
+<label for="nmax">Largest possible N<input id="nmax" type="number" value="600"></label>
+<label for="nn">Sample size n<input id="nn" type="number" value="7" min="2" max="30"></label>
+<button class="btn" id="draw">Draw a new bag and sample</button>
+</div>
+<div id="bagout" hidden>
+<p class="note" style="margin-bottom:8px">Sample of <span id="nshow"></span> sticks (read these aloud):</p>
+<div class="sticks" id="sticks"></div>
+<div class="row" style="margin-top:14px">
+<label for="tname">Team<input id="tname" type="text" placeholder="Team name"></label>
+<label for="tf">Team formula (optional)<input id="tf" type="text" placeholder="e.g. max + max/n - 1" style="width:260px;font-family:'Courier New',monospace"></label>
+<label for="test">Team estimate<input id="test" type="number" step="any" placeholder="or type it"></label>
+<button class="btn alt" id="addteam">Add team</button>
+<button class="btn" id="reveal">Reveal total</button>
+</div>
+<p class="note" id="revmsg"></p>
+<div class="big" id="bigN" hidden></div>
+<table id="teams" hidden><thead><tr><th>Rank</th><th>Team</th><th>Formula</th><th>Estimate</th><th>Distance from N</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+</div>
+
+<script>
+(function(){
+var AXMAX=200, rows=[], bag=null, teams=[], revealed=false;
+var $=function(id){return document.getElementById(id)};
+function sample(N,n){var pool=[],i;for(i=1;i<=N;i++)pool.push(i);for(i=0;i<n;i++){var j=i+Math.floor(Math.random()*(N-i));var t=pool[i];pool[i]=pool[j];pool[j]=t}return pool.slice(0,n)}
+function est(s){var n=s.length,a=s.slice().sort(function(x,y){return x-y}),m=n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2;var mean=a.reduce(function(x,y){return x+y},0)/n;var v=a.reduce(function(x,y){return x+(y-mean)*(y-mean)},0)/(n-1);return [2*m,mean+3*Math.sqrt(v),a[n-1]]}
+function mean(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+function sd(a){if(a.length<2)return 0;var m=mean(a);return Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m)},0)/(a.length-1))}
+function axmax(){var m=100;rows.forEach(function(r){r.forEach(function(v){if(v>m)m=v})});var N=+$('trueN').value||0;if($('showN').checked&&N>m)m=N;return Math.max(AXMAX,Math.ceil(m/50)*50)}
+function draw(id,vals,color,mx,N,showN,showMean){
+ var W=1000,L=24,R=24,top=10,base=140,pw=W-L-R,x=function(v){return L+Math.min(Math.max(v,0),mx)/mx*pw};
+ var s='<line x1="'+L+'" y1="'+base+'" x2="'+(W-R)+'" y2="'+base+'" stroke="var(--muted)" stroke-width="2"/>';
+ var step=mx<=200?20:50;
+ for(var t=0;t<=mx;t+=step){s+='<line x1="'+x(t)+'" y1="'+base+'" x2="'+x(t)+'" y2="'+(base+8)+'" stroke="var(--muted)" stroke-width="2"/><text x="'+x(t)+'" y="'+(base+32)+'" text-anchor="middle" font-size="22" fill="var(--fg)">'+t+'</text>'}
+ var bins={},mxs=1;vals.forEach(function(v){var b=Math.round(v/2)*2;bins[b]=(bins[b]||0)+1;if(bins[b]>mxs)mxs=bins[b]});
+ var r=Math.min(6,(base-top)/(2*mxs)-0.4);r=Math.max(r,1.6);var dx=pw/mx*2;if(r>dx/2)r=dx/2;
+ Object.keys(bins).forEach(function(b){for(var k=0;k<bins[b];k++){s+='<circle cx="'+x(+b)+'" cy="'+(base-r-1-k*(2*r+0.8))+'" r="'+r.toFixed(2)+'" fill="'+color+'"/>'}});
+ if(showN)s+='<line x1="'+x(N)+'" y1="'+top+'" x2="'+x(N)+'" y2="'+base+'" stroke="var(--brick)" stroke-width="3" stroke-dasharray="8 6"/><text x="'+Math.min(x(N)+8,W-70)+'" y="'+(top+20)+'" font-size="22" font-weight="700" fill="var(--brick)">N = '+N+'</text>';
+ if(showMean&&vals.length){var m=mean(vals);s+='<polygon points="'+x(m)+','+(base+4)+' '+(x(m)-9)+','+(base+22)+' '+(x(m)+9)+','+(base+22)+'" fill="var(--fg)"/>'}
+ $(id).innerHTML=s}
+function render(){
+ var mx=axmax(),N=+$('trueN').value||0,sn=$('showN').checked,sm=$('showMeans').checked,cols=['var(--teal)','#C98A1B','var(--brick)'];
+ for(var k=0;k<3;k++){var vals=rows.map(function(r){return r[k]});draw('p'+(k+1),vals,cols[k],mx,N,sn,sm);
+  var txt=vals.length?('n = '+vals.length+(sm?'  ·  mean '+mean(vals).toFixed(1)+'  ·  SD '+sd(vals).toFixed(1)+(sn?'  ·  mean − N = '+(mean(vals)-N>=0?'+':'')+(mean(vals)-N).toFixed(1):''):'')):'';$('s'+(k+1)).textContent=txt}
+ $('count').textContent=rows.length+(rows.length===1?' student entered.':' students entered.')+' Press Enter in any box to move to the next one; Enter in the last box adds the student.'}
+function addRow(){var a=[$('e1'),$('e2'),$('e3')],v=a.map(function(e){return parseFloat(e.value)});
+ if(v.some(function(x){return isNaN(x)})){for(var i=0;i<3;i++){if(isNaN(v[i])){a[i].focus();break}}return}
+ rows.push(v);a.forEach(function(e){e.value=''});a[0].focus();render()}
+$('add').onclick=addRow;
+$('undo').onclick=function(){rows.pop();render()};
+$('clear').onclick=function(){if($('clear').dataset.arm==='1'){rows=[];$('clear').dataset.arm='0';$('clear').textContent='Clear all';render()}else{$('clear').dataset.arm='1';$('clear').textContent='Press again to clear';setTimeout(function(){$('clear').dataset.arm='0';$('clear').textContent='Clear all'},3000)}};
+$('sim').onclick=function(){var N=100;for(var i=0;i<10;i++)rows.push(est(sample(N,7)));render()};
+['e1','e2','e3'].forEach(function(id,i){$(id).addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();if(i<2)$(['e1','e2','e3'][i+1]).focus();else addRow()}})});
+['showN','showMeans','trueN'].forEach(function(id){$(id).addEventListener('input',render);$(id).addEventListener('change',render)});
+function tab(which){['data','test','bag'].forEach(function(k){$('pane-'+k).hidden=k!==which;$('tab-'+k).setAttribute('aria-selected',k===which)})}
+$('tab-data').onclick=function(){tab('data')};$('tab-test').onclick=function(){tab('test')};$('tab-bag').onclick=function(){tab('bag')};
+function fmt(v){return (Math.round(v*10)/10).toString()}
+function renderTeams(){var tb=$('teams').querySelector('tbody');tb.innerHTML='';
+ var list=teams.map(function(t){return {name:t.name,f:t.f||'',e:t.e,d:revealed?Math.abs(t.e-bag.N):null}});
+ if(revealed)list.sort(function(a,b){return a.d-b.d});
+ list.forEach(function(t,i){var tr=document.createElement('tr');if(revealed&&t.d===list[0].d)tr.className='win';
+  [revealed?String(i+1):'–',t.name,t.f||'—',fmt(t.e),revealed?fmt(t.d):'hidden'].forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)});
+ $('teams').hidden=teams.length===0}
+$('draw').onclick=function(){var a=Math.round(+$('nmin').value),b=Math.round(+$('nmax').value),n=Math.round(+$('nn').value)||7;
+ if(!(a>=n&&b>=a)){$('nmin').focus();return}
+ var N=a+Math.floor(Math.random()*(b-a+1)),s=sample(N,n);bag={N:N,s:s};teams=[];revealed=false;
+ $('bagout').hidden=false;$('nshow').textContent=n;$('sticks').innerHTML='';
+ s.forEach(function(v){var d=document.createElement('div');d.className='stick';d.textContent=v;$('sticks').appendChild(d)});
+ $('bigN').hidden=true;$('revmsg').textContent='The total is hidden. Add each team and its estimate, then reveal.';renderTeams()};
+$('addteam').onclick=function(){if(!bag||revealed)return;var n=$('tname').value.trim()||('Team '+(teams.length+1)),e=parseFloat($('test').value),f=$('tf').value.trim();
+ if(isNaN(e)&&f){try{e=window.__xparse(f)(window.__xstats(bag.s))}catch(x){$('revmsg').textContent='Formula problem: '+x.message;$('tf').focus();return}}
+ if(!isFinite(e)){$('test').focus();return}
+ teams.push({name:n,f:f,e:e});$('tname').value='';$('tf').value='';$('test').value='';$('revmsg').textContent='The total is hidden. Add each team, then reveal.';$('tname').focus();renderTeams()};
+$('tf').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();$('addteam').click()}});
+$('test').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();$('addteam').click()}});
+$('reveal').onclick=function(){if(!bag)return;revealed=true;$('bigN').hidden=false;$('bigN').textContent='N = '+bag.N;$('revmsg').textContent=teams.length?'Closest estimate wins.':'No teams were added.';renderTeams()};
+render();
+})();
+</script>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// ---------- statistics ----------
+function med(a){var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function stats(v){var a=v.slice().sort(function(x,y){return x-y}),n=a.length,sum=a.reduce(function(x,y){return x+y},0),m=sum/n,ss=0,i;for(i=0;i<n;i++)ss+=(a[i]-m)*(a[i]-m);var s=n>1?Math.sqrt(ss/(n-1)):0,h=n>>1,lo=a.slice(0,h),hi=a.slice(n%2?h+1:h);var q1=med(lo),q3=med(hi);return{n:n,mean:m,s:s,min:a[0],q1:q1,median:med(a),q3:q3,max:a[n-1],sum:sum,range:a[n-1]-a[0],iqr:q3-q1,sorted:a}}
+function sample(N,n){var p=[],i,j,t;for(i=1;i<=N;i++)p.push(i);for(i=0;i<n;i++){j=i+Math.floor(Math.random()*(N-i));t=p[i];p[i]=p[j];p[j]=t}return p.slice(0,n)}
+function fmt(x){if(!isFinite(x))return String(x);var r=Math.round(x*100)/100;return String(r)}
+// ---------- safe formula parser (no eval) ----------
+var VARS={mean:'mean',xbar:'mean','x̄':'mean',avg:'mean',s:'s',sd:'s',sx:'s',median:'median',med:'median',max:'max',min:'min',n:'n',q1:'q1',q3:'q3',range:'range',sum:'sum',iqr:'iqr'};
+var FUNCS={sqrt:Math.sqrt,abs:Math.abs};
+function tokenize(src){
+ var t=[],i=0,s=src.replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/ /g,' ').toLowerCase(),m;
+ while(i<s.length){var c=s[i];
+  if(c===' '){i++;continue}
+  if(/[0-9.]/.test(c)){m=/^[0-9]*\.?[0-9]+|^[0-9]+\./.exec(s.slice(i));if(!m)throw new Error('I can’t read the number near “'+s.slice(i,i+4)+'”');t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue}
+  if(/[a-z̄x̄]/.test(c)||c==='x'){m=/^[a-z0-9̄̄]+/.exec(s.slice(i));var w=m[0];t.push({k:'id',v:w});i+=w.length;continue}
+  if('+-*/^(),'.indexOf(c)>=0){t.push({k:'op',v:c});i++;continue}
+  throw new Error('I don’t understand the symbol “'+c+'”');}
+ // implicit multiplication
+ var o=[],j;for(j=0;j<t.length;j++){var a=t[j],b=t[j+1];o.push(a);
+  if(b){var aEnd=(a.k==='num')||(a.k==='id'&&!(FUNCS[a.v]&&b.k==='op'&&b.v==='('))||(a.k==='op'&&a.v===')');var bStart=(b.k==='num')||(b.k==='id')||(b.k==='op'&&b.v==='(');if(aEnd&&bStart&&!(a.k==='id'&&FUNCS[a.v]))o.push({k:'op',v:'*'})}}
+ return o}
+function parse(src){
+ var t=tokenize(src),p=0;if(!t.length)throw new Error('Type a formula first.');
+ function peek(){return t[p]}
+ function eat(v){var x=t[p];if(x&&x.k==='op'&&x.v===v){p++;return true}return false}
+ function expr(){var l=term();while(peek()&&peek().k==='op'&&(peek().v==='+'||peek().v==='-')){var op=t[p++].v,r=term();l={o:op,l:l,r:r}}return l}
+ function term(){var l=unary();while(peek()&&peek().k==='op'&&(peek().v==='*'||peek().v==='/')){var op=t[p++].v,r=unary();l={o:op,l:l,r:r}}return l}
+ function unary(){if(eat('-'))return{o:'neg',l:unary()};if(eat('+'))return unary();return pow()}
+ function pow(){var b=atom();if(eat('^')){var e=unary();return{o:'^',l:b,r:e}}return b}
+ function atom(){var x=t[p++];if(!x)throw new Error('The formula ends too soon.');
+  if(x.k==='num')return{o:'num',v:x.v};
+  if(x.k==='id'){if(FUNCS[x.v]){if(!eat('('))throw new Error('Use parentheses after '+x.v+', like '+x.v+'(max).');var a=expr();if(!eat(')'))throw new Error('Missing a closing parenthesis.');return{o:'fn',f:x.v,l:a}}
+   var key=VARS[x.v];if(!key)throw new Error('I don’t know “'+x.v+'”. Use the buttons above for the statistics you can use.');return{o:'var',v:key}}
+  if(x.k==='op'&&x.v==='('){var e=expr();if(!eat(')'))throw new Error('Missing a closing parenthesis.');return e}
+  throw new Error('Something is out of place near “'+x.v+'”.')}
+ var tree=expr();if(p<t.length)throw new Error('Something is out of place near “'+t[p].v+'”.');
+ return function(S){return ev(tree,S)}}
+function ev(n,S){switch(n.o){case'num':return n.v;case'var':return S[n.v];case'neg':return-ev(n.l,S);case'+':return ev(n.l,S)+ev(n.r,S);case'-':return ev(n.l,S)-ev(n.r,S);case'*':return ev(n.l,S)*ev(n.r,S);case'/':return ev(n.l,S)/ev(n.r,S);case'^':return Math.pow(ev(n.l,S),ev(n.r,S));case'fn':return FUNCS[n.f](ev(n.l,S))}return NaN}
+function niceStep(range){var raw=range/8,mag=Math.pow(10,Math.floor(Math.log10(raw))),r=raw/mag;return(r<1.5?1:r<3?2:r<7?5:10)*mag}
+function plot(vals,N,avg){
+ var lo=Math.min(0,Math.min.apply(null,vals)),hi=Math.max(N*1.5,Math.max.apply(null,vals)),W=900,H=320,L=20,R=20,base=H-44,top=40;
+ var st=niceStep(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;var pw=W-L-R;function X(v){return L+(v-lo)/(hi-lo)*pw}
+ var bw=(hi-lo)/90,bins={},mx=1,k;vals.forEach(function(v){var b=Math.round(v/bw)*bw;k=b.toFixed(4);bins[k]=(bins[k]||0)+1;if(bins[k]>mx)mx=bins[k]});
+ var dx=bw/(hi-lo)*pw,r=Math.min(dx/2,(base-top)/(2*mx)-0.5,9);r=Math.max(r,1.2);
+ var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><line x1="'+L+'" y1="'+base+'" x2="'+(W-R)+'" y2="'+base+'" stroke="var(--muted)" stroke-width="2"/>';
+ for(var t=lo;t<=hi+1e-9;t+=st){s+='<line x1="'+X(t)+'" y1="'+base+'" x2="'+X(t)+'" y2="'+(base+7)+'" stroke="var(--muted)" stroke-width="2"/><text x="'+X(t)+'" y="'+(base+28)+'" text-anchor="middle" font-size="16" fill="var(--fg)">'+fmt(t)+'</text>'}
+ if(r<3.2){Object.keys(bins).forEach(function(b){var h=bins[b]/mx*(base-top-6);s+='<rect x="'+(X(+b)-dx/2+0.5)+'" y="'+(base-h)+'" width="'+Math.max(dx-1,1)+'" height="'+h+'" fill="var(--fg)" opacity="0.85"/>'})}else Object.keys(bins).forEach(function(b){for(var j=0;j<bins[b];j++)s+='<circle cx="'+X(+b)+'" cy="'+(base-r-1-j*(2*r+1))+'" r="'+r+'" fill="var(--fg)"/>'});
+ s+='<line x1="'+X(N)+'" y1="'+top+'" x2="'+X(N)+'" y2="'+base+'" stroke="var(--brick)" stroke-width="3" stroke-dasharray="9 7"/><text x="'+X(N)+'" y="'+(top-10)+'" text-anchor="middle" font-size="18" font-weight="700" fill="var(--brick)">N = '+N+'</text>';
+ s+='<polygon points="'+X(avg)+','+(base+2)+' '+(X(avg)-9)+','+(base+17)+' '+(X(avg)+9)+','+(base+17)+'" fill="var(--teal)"/></svg>';
+ return s}
+
+window.__xparse=parse;window.__xstats=stats;
+function clamp(id,lo,hi,d){var v=parseInt($(id).value,10);if(!(v>=lo))v=d;if(v>hi)v=hi;$(id).value=v;return v}
+var tries=[];
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(src){$('xerr').textContent='';var f;try{f=parse(src)}catch(e){$('xerr').textContent=e.message;return false}
+ var N=clamp('xpop',10,10000,100),n=clamp('xsize',2,50,7);if(n>N){n=N;$('xsize').value=n}var K=parseInt($('xK').value,10),vals=[],i,v;
+ for(i=0;i<K;i++){v=f(stats(sample(N,n)));if(!isFinite(v)){$('xerr').textContent='That formula does not give a number for some samples.';return false}vals.push(v)}
+ var avg=vals.reduce(function(a,b){return a+b},0)/K,sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-avg)*(b-avg)},0)/(K-1)),bias=avg-N;
+ $('xout').hidden=false;$('xT').textContent='Estimator: '+src;$('xavg').textContent=fmt(avg);$('xNN').textContent=N;$('xbias').textContent=(bias>0?'+':'')+fmt(bias);$('xsd').textContent=fmt(sd);
+ $('xplot').innerHTML=plot(vals,N,avg);$('xread').textContent=K+' random samples of size '+n+' from a bag of '+N+'. The dashed line is N; the triangle marks the average estimate.';
+ tries.push({f:src,N:N,n:n,avg:avg,bias:bias,sd:sd});if(tries.length>15)tries.shift();renderT();return true}
+function renderT(){$('xtriesBox').hidden=!tries.length;$('xtries').innerHTML=tries.map(function(t){return'<tr><td class="v">'+esc(t.f)+'</td><td>'+t.N+'</td><td>'+t.n+'</td><td>'+fmt(t.avg)+'</td><td>'+(t.bias>0?'+':'')+fmt(t.bias)+'</td><td>'+fmt(t.sd)+'</td></tr>'}).join('')}
+$('xrun').onclick=function(){run($('xf').value.trim())};
+$('xf').addEventListener('keydown',function(ev){if(ev.key==='Enter')run($('xf').value.trim())});
+document.querySelectorAll('#pane-test .chip').forEach(function(b){b.onclick=function(){$('xf').value=b.getAttribute('data-f');run($('xf').value)}});
+$('xall').onclick=function(){['2*median','mean + 3*s','max'].forEach(function(f){$('xf').value=f;run(f)})};
+$('xclr').onclick=function(){tries=[];renderT()};
+})();
+</script>
+
+</body></html>
