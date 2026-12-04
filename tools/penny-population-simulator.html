@@ -166,8 +166,10 @@ details ol{margin:8px 0 4px 22px;padding:0}details li{margin:6px 0}
     var maxStack=0,minGap=Infinity;keys.forEach(function(kk,idx){if(g[kk]>maxStack)maxStack=g[kk];if(idx>0)minGap=Math.min(minGap,(kk-keys[idx-1])/(o.max-o.min)*pw);});
     var r=Math.min(10,ph/(maxStack*2+0.8)/1.02);if(isFinite(minGap))r=Math.min(r,minGap*0.47);else r=Math.min(r,pw/(o.max-o.min)*0.47);
     r=Math.max(r,1.6);
+    /* when the tallest stack would not fit, squeeze the stacks so every column stays inside the box */
+    var step=Math.min(2*r*1.02,maxStack>1?(ph-2.4-2*r)/(maxStack-1):2*r);
     c.fillStyle=o.color;
-    keys.forEach(function(kk){var x=X(kk);for(var s=0;s<g[kk];s++){var yy=ay-1.2-r-s*2*r*1.02;c.beginPath();c.arc(x,yy,r,0,6.2832);c.fill();}});
+    keys.forEach(function(kk){var x=X(kk);for(var s=0;s<g[kk];s++){var yy=ay-1.2-r-s*step;c.beginPath();c.arc(x,yy,r,0,6.2832);c.fill();}});
     if(o.mark&&isFinite(o.mark)){var mx=X(o.mark);c.fillStyle=css('--accent');c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(mx,ay+3);c.lineTo(mx-7,ay+15);c.lineTo(mx+7,ay+15);c.closePath();c.fill();c.stroke();}
   }
   function yrOpts(color,mark,ghost){return {min:Y0-1,max:Y1+1,ticks:[1960,1970,1980,1990,2000,2010,2020],fmt:function(t){return String(t);},label:'Year',color:color,mark:mark,ghost:ghost};}
