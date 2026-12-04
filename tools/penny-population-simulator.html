@@ -1,1 +1,229 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penny Population Simulator</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --bg:#f5faf3;--grid:#d3e3d5;--card:#fbfdf8;--line:#b9cdbd;--ink:#1d2a2e;--muted:#51636a;--board:#24403a;--chalk:#f4f1e8;--accent:#f2c14e;--accentink:#2b2100;--btn:#24403a;--btnink:#f4f1e8;--btnhover:#2f5148;--seg:#e7f0e8;--teal:#0f766e;--tealbg:#e1f1ed;--amber:#c98a1b;--amberbg:#fbebcb;--navy:#1b2a41;--pop:#cfd8d0;--copper:#d9a066;--copperline:#8a5a2b;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1613;--grid:#1c2823;--card:#17211d;--line:#34463e;--ink:#e9f0ea;--muted:#a7b7ae;--board:#0b120f;--chalk:#f1eee4;--btn:#2f5148;--btnhover:#3b6459;--seg:#22312b;--teal:#58c4b8;--tealbg:#17302b;--amber:#e3b04b;--amberbg:#3a2f14;--navy:#9db7e8;--pop:#33443b;--copper:#b9824a;--copperline:#e0b27f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1613;--grid:#1c2823;--card:#17211d;--line:#34463e;--ink:#e9f0ea;--muted:#a7b7ae;--board:#0b120f;--chalk:#f1eee4;--btn:#2f5148;--btnhover:#3b6459;--seg:#22312b;--teal:#58c4b8;--tealbg:#17302b;--amber:#e3b04b;--amberbg:#3a2f14;--navy:#9db7e8;--pop:#33443b;--copper:#b9824a;--copperline:#e0b27f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;font-size:18px;line-height:1.45;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+header.board{background:var(--board);color:var(--chalk);padding:14px 20px;border-bottom:8px solid #7a5230}
+header .wrap{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}
+header h1{margin:0;font-family:Georgia,serif;font-size:28px}
+header p{margin:0;font-size:16px;color:#dfe9e1}
+main{max-width:1500px;margin:14px auto 40px;padding:0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:12px;padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:17px;cursor:pointer}
+label.chk input{width:20px;height:20px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-family:Georgia,serif;font-size:24px}
+.panel .sub{margin:0 0 10px;color:var(--muted);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.btn{font:inherit;font-size:17px;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;min-height:44px}
+.btn:hover{background:var(--btnhover)}
+.btn.gold{background:var(--accent);border-color:#b98b14;color:var(--accentink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #1a73e8;outline-offset:2px}
+canvas.dp{display:block;width:100%;height:172px;background:transparent}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pcol{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pcol h3{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcol input[type=number]{font:inherit;font-size:20px;font-weight:700;width:5.2em;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.lbl{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:8px 0 0}
+.stat{font-size:17px;color:var(--ink);min-height:1.5em;margin:2px 0 6px}
+.stat.hidden-stat{visibility:hidden}
+.coin{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:44px;padding:0 10px;border-radius:24px;background:var(--copper);color:#2a1a08;font-weight:700;font-size:17px;border:3px solid var(--copperline);position:relative}
+.coin.sh{border-color:var(--navy);box-shadow:0 0 0 2px var(--accent)}
+.coin .shield{width:12px;height:14px;background:var(--navy);margin-left:6px;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.big{display:flex;align-items:center;justify-content:center;width:130px;height:130px;border-radius:50%;background:var(--copper);border:6px solid var(--copperline);font-family:Georgia,serif;font-size:34px;font-weight:700;color:#2a1a08;flex-direction:column}
+.big small{font-size:15px;font-weight:600;color:#2a1a08}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pops{font-size:18px}
+.pops b{font-variant-numeric:tabular-nums}
+details{margin-top:10px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details ol{margin:8px 0 4px 22px;padding:0}details li{margin:6px 0}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 0}
+.hidden{display:none!important}
+.legend{display:inline-flex;gap:6px;align-items:center;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="board"><div class="wrap"><h1>Penny Population Simulator</h1><p>A penny for your thoughts? (p. 343): sampling distributions of x̄ and p̂</p></div></header>
+<main>
+ <div class="bar" role="group" aria-label="Display options">
+  <label class="chk"><input type="checkbox" id="optRound" checked> Round x̄ to the nearest year (as in the book)</label>
+  <label class="chk"><input type="checkbox" id="optStats"> Show means and SDs</label>
+  <label class="chk"><input type="checkbox" id="optPop"> Reveal the population values</label>
+  <button class="btn alt" id="btnReset" type="button">Start over</button>
+ </div>
+ <div class="panel hidden" id="popFacts" aria-live="polite"></div>
+
+ <section class="panel" aria-labelledby="h1s">
+  <h2 id="h1s">Step 1: the population distribution of X = year of a penny</h2>
+  <p class="sub">This is the whole population: a bag of 5,000 pennies. Each bar shows how many pennies in the bag are from that year. Pennies from 2010 on (darker bars) have a shield on the back.</p>
+  <canvas class="dp" id="cvPop" height="230" role="img" aria-label="Bar graph of the years of all 5,000 pennies in the population" style="height:230px"></canvas>
+  <div class="stat" id="statPop"></div>
+  <div class="legend"><span class="coin sh" style="min-width:52px;height:30px;font-size:14px">2012<span class="shield"></span></span> shield on the back (2010 and later)</div>
+ </section>
+
+ <section class="panel" aria-labelledby="h2s">
+  <h2 id="h2s">Steps 2 and 3: samples of size n</h2>
+  <p class="sub">Take simple random samples (SRSs) of pennies. Each sample adds one x̄ and one p̂ (the proportion of pennies in the sample with a shield on the back). Change n to try other sample sizes.</p>
+  <div class="cols" id="cols"></div>
+  <div class="panel" style="margin:12px 0 0" aria-live="polite"><h2 style="font-size:20px">Latest sample</h2><div id="latest" class="stat">Take a sample to see the pennies in it.</div><div class="chips" id="chips"></div></div>
+ </section>
+
+ <details>
+  <summary>Steps 4 and 5: questions to discuss</summary>
+  <ol>
+   <li>How is the distribution of X = year of penny similar to and different from each distribution of x̄?</li>
+   <li>What effect does the sample size n seem to have on the shape, center, and variability of the distribution of x̄?</li>
+   <li>Compare the distributions of p̂ for the different sample sizes. What effect does n have on their shape, center, and variability?</li>
+  </ol>
+  <p class="hint">Tip: show the means and SDs only after the class has looked at the shapes.</p>
+ </details>
+ <details>
+  <summary>How this matches the activity on page 343</summary>
+  <ol>
+   <li>Look at the whole population first (Step 1): its shape, center, and spread.</li>
+   <li>Take SRSs of n = 5 and record x̄ and p̂; get at least 50 of each.</li>
+   <li>Repeat with n = 20 on the same scales (and try a third sample size if there is time).</li>
+   <li>Compare the dotplots.</li>
+  </ol>
+  <p class="hint">The population here is a simulated bag of 5,000 pennies from 1959 to 2025, with fewer old pennies. Every device shows the same population. Pennies from 2010 on have a shield on the back.</p>
+ </details>
+</main>
+
+<script>
+
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  /* ---------- population: fixed, so every device shows the same bag of pennies ---------- */
+  var Y0=1959,Y1=2025,N=5000,SHIELD=2010;
+  var rng=mulberry32(20251112);
+  var w=[],sum=0,y,i,k;
+  for(y=Y0;y<=Y1;y++){var base=y<=1981?0.5:(y<=2009?1:0.7);var wt=base*Math.exp(-(Y1-y)/50)*(0.8+0.4*rng());w.push(wt);sum+=wt;}
+  var exact=w.map(function(x){return x/sum*N;}),counts=exact.map(Math.floor),used=0;
+  counts.forEach(function(c){used+=c;});
+  var order=exact.map(function(x,j){return [x-Math.floor(x),j];}).sort(function(a,b){return b[0]-a[0];});
+  for(k=0;k<N-used;k++)counts[order[k][1]]++;
+  var years=[];counts.forEach(function(c,j){for(var t=0;t<c;t++)years.push(Y0+j);});
+  var mu=0,sg=0,pp=0;
+  years.forEach(function(v){mu+=v;if(v>=SHIELD)pp++;});mu/=N;pp/=N;
+  years.forEach(function(v){sg+=(v-mu)*(v-mu);});sg=Math.sqrt(sg/N);
+  var maxCount=Math.max.apply(null,counts);
+  /* ---------- state ---------- */
+  var picks=[];
+  var panels=[{n:5,xb:[],ph:[]},{n:20,xb:[],ph:[]},{n:50,xb:[],ph:[]}];
+  var latest=null;
+  /* ---------- helpers ---------- */
+  function rint(m){return Math.floor(Math.random()*m);}
+  function srs(n){var chosen={},out=[];while(out.length<n){var j=rint(N);if(!chosen[j]){chosen[j]=1;out.push(years[j]);}}return out;}
+  function mean(a){var s=0;a.forEach(function(v){s+=v;});return a.length?s/a.length:NaN;}
+  function sd(a){if(a.length<2)return NaN;var m=mean(a),s=0;a.forEach(function(v){s+=(v-m)*(v-m);});return Math.sqrt(s/(a.length-1));}
+  function f(x,d){return isFinite(x)?x.toFixed(d):'—';}
+  function css(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+  /* ---------- dotplot ---------- */
+  function draw(cv,vals,o){
+    var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+    var padL=16,padR=16,padT=8,padB=50,pw=W-padL-padR,ph=H-padT-padB,ay=padT+ph;
+    function X(v){return padL+(v-o.min)/(o.max-o.min)*pw;}
+    var ink=css('--ink'),muted=css('--muted');
+    if(o.ghost){var bw=pw/(o.max-o.min);for(var j=0;j<counts.length;j++){var hh=counts[j]/maxCount*ph*0.92;c.fillStyle=(Y0+j>=SHIELD)?css('--navy'):css('--teal');c.fillRect(X(Y0+j)-bw*0.42,ay-hh,bw*0.84,hh);}}
+    c.strokeStyle=ink;c.lineWidth=1.6;c.beginPath();c.moveTo(padL,ay);c.lineTo(W-padR,ay);c.stroke();
+    c.fillStyle=muted;c.font='14px system-ui,Arial,sans-serif';c.textAlign='center';
+    o.ticks.forEach(function(t){var x=X(t);c.beginPath();c.moveTo(x,ay);c.lineTo(x,ay+6);c.stroke();c.fillText(o.fmt(t),x,ay+21);});
+    c.fillStyle=ink;c.font='bold 14px system-ui,Arial,sans-serif';c.fillText(o.label,padL+pw/2,H-6);
+    if(!vals.length)return;
+    var g={},keys=[];vals.forEach(function(v){var key=(Math.round(v*1e6)/1e6).toString();if(!(key in g)){g[key]=0;keys.push(+key);}g[key]++;});
+    keys.sort(function(a,b){return a-b;});
+    var maxStack=0,minGap=Infinity;keys.forEach(function(kk,idx){if(g[kk]>maxStack)maxStack=g[kk];if(idx>0)minGap=Math.min(minGap,(kk-keys[idx-1])/(o.max-o.min)*pw);});
+    var r=Math.min(10,ph/(maxStack*2+0.8)/1.02);if(isFinite(minGap))r=Math.min(r,minGap*0.47);else r=Math.min(r,pw/(o.max-o.min)*0.47);
+    r=Math.max(r,1.6);
+    /* when the tallest stack would not fit, squeeze the stacks so every column stays inside the box */
+    var step=Math.min(2*r*1.02,maxStack>1?(ph-2.4-2*r)/(maxStack-1):2*r);
+    c.fillStyle=o.color;
+    keys.forEach(function(kk){var x=X(kk);for(var s=0;s<g[kk];s++){var yy=ay-1.2-r-s*step;c.beginPath();c.arc(x,yy,r,0,6.2832);c.fill();}});
+    if(o.mark&&isFinite(o.mark)){var mx=X(o.mark);c.fillStyle=css('--accent');c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(mx,ay+3);c.lineTo(mx-7,ay+15);c.lineTo(mx+7,ay+15);c.closePath();c.fill();c.stroke();}
+  }
+  function yrOpts(color,mark,ghost){return {min:Y0-1,max:Y1+1,ticks:[1960,1970,1980,1990,2000,2010,2020],fmt:function(t){return String(t);},label:'Year',color:color,mark:mark,ghost:ghost};}
+  function pOpts(color,mark){return {min:-0.02,max:1.02,ticks:[0,0.2,0.4,0.6,0.8,1],fmt:function(t){return t.toFixed(1);},label:'Sample proportion with a shield (p̂)',color:color,mark:mark};}
+  /* ---------- panels ---------- */
+  var colsEl=$('cols');
+  panels.forEach(function(p,idx){
+    var d=document.createElement('div');d.className='pcol';
+    d.innerHTML='<h3>Samples of size n = <input type="number" min="1" max="200" step="1" value="'+p.n+'" id="n'+idx+'" aria-label="Sample size for column '+(idx+1)+'"></h3>'+
+     '<div class="btns"><button class="btn gold" data-i="'+idx+'" data-k="1" type="button">+1 sample</button><button class="btn" data-i="'+idx+'" data-k="10" type="button">+10</button><button class="btn" data-i="'+idx+'" data-k="50" type="button">+50</button><button class="btn alt" data-i="'+idx+'" data-k="0" type="button">Clear</button></div>'+
+     '<p class="lbl">Sample means, x̄</p><canvas class="dp" id="cx'+idx+'" role="img" aria-label="Dotplot of sample means"></canvas><div class="stat" id="sx'+idx+'"></div>'+
+     '<p class="lbl">Sample proportions, p̂</p><canvas class="dp" id="cp'+idx+'" role="img" aria-label="Dotplot of sample proportions"></canvas><div class="stat" id="sp'+idx+'"></div>';
+    colsEl.appendChild(d);
+  });
+  function takeSamples(idx,count){
+    var p=panels[idx],nv=parseInt($('n'+idx).value,10);
+    if(!(nv>=1))nv=1;if(nv>200)nv=200;$('n'+idx).value=nv;
+    if(p.n!==nv){p.n=nv;p.xb=[];p.ph=[];}
+    var round=$('optRound').checked,s;
+    for(var t=0;t<count;t++){
+      s=srs(p.n);var xm=mean(s),sh=0;s.forEach(function(v){if(v>=SHIELD)sh++;});
+      p.xb.push(round?Math.round(xm):xm);p.ph.push(sh/p.n);
+      latest={n:p.n,s:s,xm:xm,sh:sh,round:round};
+    }
+    render();
+  }
+  function renderLatest(){
+    var el=$('latest'),ch=$('chips');ch.innerHTML='';
+    if(!latest){el.textContent='Take a sample to see the pennies in it.';return;}
+    var L=latest;
+    el.innerHTML='Sample of '+L.n+' pennies: x̄ = <b>'+f(L.xm,1)+'</b>'+(L.round?' (plotted at '+Math.round(L.xm)+')':'')+', p̂ = '+L.sh+'/'+L.n+' = <b>'+f(L.sh/L.n,L.n>=20?2:1)+'</b>';
+    var show=L.s.slice().sort(function(a,b){return a-b;});var lim=Math.min(show.length,30);
+    for(var j=0;j<lim;j++){var c=document.createElement('span');var sh=show[j]>=SHIELD;c.className='coin'+(sh?' sh':'');c.textContent=show[j];if(sh){var sp=document.createElement('span');sp.className='shield';c.appendChild(sp);}ch.appendChild(c);}
+    if(show.length>lim){var m=document.createElement('span');m.textContent='… and '+(show.length-lim)+' more';m.className='hint';ch.appendChild(m);}
+  }
+  function render(){
+    var stats=$('optStats').checked;
+    draw($('cvPop'),[],yrOpts(css('--teal'),$('optPop').checked?mu:null,true));
+    $('statPop').textContent='Population: N = 5,000 pennies from '+Y0+' to '+Y1+'. Shape: skewed left (fewer old pennies).';
+    panels.forEach(function(p,idx){
+      draw($('cx'+idx),p.xb,yrOpts(css('--teal'),stats&&p.xb.length?mean(p.xb):null,false));
+      draw($('cp'+idx),p.ph,pOpts(css('--navy'),stats&&p.ph.length?mean(p.ph):null));
+      $('sx'+idx).textContent=p.xb.length?(p.xb.length+' sample means'+(stats?': mean '+f(mean(p.xb),1)+', SD '+f(sd(p.xb),1):'')):'No samples yet.';
+      $('sp'+idx).textContent=p.ph.length?(p.ph.length+' sample proportions'+(stats?': mean '+f(mean(p.ph),2)+', SD '+f(sd(p.ph),2):'')):'No samples yet.';
+      $('cx'+idx).setAttribute('aria-label','Dotplot of '+p.xb.length+' sample means for n = '+p.n);
+      $('cp'+idx).setAttribute('aria-label','Dotplot of '+p.ph.length+' sample proportions for n = '+p.n);
+    });
+    renderLatest();
+    var pf=$('popFacts');
+    if($('optPop').checked){pf.classList.remove('hidden');pf.innerHTML='<div class="pops">Population of <b>'+N.toLocaleString('en-US')+'</b> pennies: mean year μ = <b>'+f(mu,1)+'</b>, SD σ = <b>'+f(sg,1)+'</b>, proportion with a shield p = <b>'+f(pp,3)+'</b>.</div>';}
+    else pf.classList.add('hidden');
+  }
+  colsEl.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]');if(!b)return;
+    var idx=+b.getAttribute('data-i'),kk=+b.getAttribute('data-k');
+    if(kk===0){panels[idx].xb=[];panels[idx].ph=[];render();}else takeSamples(idx,kk);
+  });
+  panels.forEach(function(p,idx){$('n'+idx).addEventListener('change',function(){var nv=parseInt($('n'+idx).value,10);if(!(nv>=1))nv=p.n;if(nv>200)nv=200;$('n'+idx).value=nv;if(nv!==p.n){p.n=nv;p.xb=[];p.ph=[];render();}});});
+  ['optRound','optStats','optPop'].forEach(function(id){$(id).addEventListener('change',function(){if(id==='optRound'){panels.forEach(function(p){p.xb=[];p.ph=[];});latest=null;}render();});});
+  $('btnReset').addEventListener('click',function(){panels.forEach(function(p){p.xb=[];p.ph=[];});latest=null;render();});
+  window.addEventListener('resize',function(){render();});
+  if(window.matchMedia){try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);}catch(e){}}
+  window.__penny={mu:mu,sg:sg,pp:pp,N:N,state:function(){return {panels:panels.map(function(p){return {n:p.n,xb:p.xb.slice(),ph:p.ph.slice()};})};}};
+  render();
+})();
+
+</script>
+</body>
+</html>
