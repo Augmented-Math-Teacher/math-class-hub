@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Normal Probability Randomizer</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --bg:#f5faf3;--grid:#d3e3d5;--card:#fbfdf8;--line:#b9cdbd;--ink:#1d2a2e;--muted:#51636a;--board:#24403a;--chalk:#f4f1e8;--accent:#f2c14e;--accentink:#2b2100;--btn:#24403a;--btnink:#f4f1e8;--btnhover:#2f5148;--seg:#e7f0e8;--shade:#efc17f;--curve:#1d2a2e;--brick:#b5472f;--tealbg:#e4f4ea;--hl:#fff2c2;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1613;--grid:#1c2823;--card:#17211d;--line:#34463e;--ink:#e9f0ea;--muted:#a7b7ae;--board:#0b120f;--chalk:#f1eee4;--accent:#f2c14e;--accentink:#2b2100;--btn:#2f5148;--btnink:#f4f1e8;--btnhover:#3b6459;--seg:#22312b;--shade:#c78f3d;--curve:#e9f0ea;--brick:#ee8f76;--tealbg:#1c2c25;--hl:#3b3516;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1613;--grid:#1c2823;--card:#17211d;--line:#34463e;--ink:#e9f0ea;--muted:#a7b7ae;--board:#0b120f;--chalk:#f1eee4;--accent:#f2c14e;--accentink:#2b2100;--btn:#2f5148;--btnink:#f4f1e8;--btnhover:#3b6459;--seg:#22312b;--shade:#c78f3d;--curve:#e9f0ea;--brick:#ee8f76;--tealbg:#1c2c25;--hl:#3b3516;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;font-size:20px;line-height:1.45;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+header.board{background:var(--board);color:var(--chalk);padding:18px 20px;border-bottom:8px solid #7a5230;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+header .wrap{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+header .eyebrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.15}
+header p{margin:0;color:#dfe9e1;font-size:17px}
+main{max-width:1500px;margin:18px auto 50px;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp .lab{font-weight:700;font-size:17px;margin-right:2px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--seg)}
+.seg button{font:inherit;font-size:18px;padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btnink);font-weight:700}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-size:18px;cursor:pointer}
+label.chk input{width:22px;height:22px}
+.problem{border-width:3px}
+.badge{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--btnink);background:var(--btn);padding:3px 12px;border-radius:20px;margin-right:8px}
+.badge.alt{background:var(--accent);color:var(--accentink)}
+#ptext{font-size:clamp(26px,3.1vw,42px);line-height:1.3;margin:12px 0 4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+.btn{font:inherit;font-size:22px;font-weight:700;padding:12px 24px;border-radius:12px;border:2px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer;min-height:52px}
+.btn:hover:not([disabled]){background:var(--btnhover)}
+.btn.gold{background:var(--accent);border-color:#b98b14;color:var(--accentink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,.seg button:focus-visible,label.chk input:focus-visible{outline:4px solid #1a73e8;outline-offset:2px}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1250px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.inputs{grid-template-columns:1fr 1fr}.btn{font-size:20px;padding:10px 16px}.card{padding:14px 14px}}
+.step{margin:0;min-height:120px}
+.step h2{margin:0 0 8px;font-family:Georgia,serif;font-size:26px}
+.step .ph{color:var(--muted);font-size:19px}
+.step p{margin:6px 0}
+.step svg{width:100%;height:auto;display:block;margin-top:6px}
+svg .curve{fill:none;stroke:var(--curve);stroke-width:3.2}
+svg .shade{fill:var(--shade);opacity:.92}
+svg .axis{stroke:var(--curve);stroke-width:2}
+svg .bound{stroke:var(--brick);stroke-width:3;stroke-dasharray:7 5}
+svg text{fill:var(--ink);font-family:Georgia,serif}
+svg .tick{font-size:22px}svg .tick.mean{font-weight:700}svg .tick.sm{font-size:19px;fill:var(--muted)}
+svg .blab{font-size:26px;font-weight:700;fill:var(--brick)}
+.inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.inbox{border:2px solid var(--line);border-radius:10px;background:var(--seg);padding:6px 10px;text-align:center}
+.inbox .k{display:block;font-size:17px;color:var(--muted);font-weight:700}
+.inbox .v{display:block;font-size:26px;font-weight:700;font-family:Consolas,'Courier New',monospace}
+.cmd{font-family:Consolas,'Courier New',monospace;font-size:24px;background:var(--seg);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
+.tag{font-weight:700;font-size:17px;color:var(--muted);margin-top:8px}
+.result{margin-top:12px;border:2px solid var(--line);border-left:10px solid var(--btn);background:var(--tealbg);border-radius:10px;padding:10px 16px;font-size:28px;font-weight:700}
+.result .small{display:block;font-size:22px;font-weight:400;margin-top:4px}
+.check{margin-top:0}
+.check h2{margin:0 0 6px;font-family:Georgia,serif;font-size:24px}
+.check ol{margin:0;padding-left:26px;font-size:21px}
+.hint{color:var(--muted);font-size:17px;margin:6px 0 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="board"><div class="wrap"><div><div class="eyebrow">AP Statistics · Unit 2, Part II · Section 2G</div><h1>Normal Probability Randomizer</h1></div><p>Mini whiteboards: sketch first, then labeled calculator input.</p></div></header>
+<main>
+ <section class="card controls" aria-label="Settings">
+  <div class="grp"><span class="lab">Problems:</span><div class="seg" id="segMode" role="group" aria-label="Problem style"><button type="button" data-v="mix" aria-pressed="true">Mix</button><button type="button" data-v="plain" aria-pressed="false">No context</button><button type="button" data-v="ctx" aria-pressed="false">With context</button></div></div>
+  <div class="grp"><span class="lab">Find:</span><div class="seg" id="segType" role="group" aria-label="Type of probability"><button type="button" data-v="any" aria-pressed="true">Any</button><button type="button" data-v="lt" aria-pressed="false">Below</button><button type="button" data-v="gt" aria-pressed="false">Above</button><button type="button" data-v="bt" aria-pressed="false">Between</button></div></div>
+  <label class="chk"><input type="checkbox" id="zbox"> Show z-scores in Step 2</label>
+ </section>
+ <section class="card problem" aria-live="polite">
+  <div><span class="badge" id="pnum">Problem 1</span><span class="badge alt" id="ptag">No context</span></div>
+  <p id="ptext"></p>
+ </section>
+ <div class="actions">
+  <button class="btn gold" id="bNew" type="button">New problem</button>
+  <button class="btn" id="bS1" type="button">Show Step 1: sketch</button>
+  <button class="btn" id="bS2" type="button">Show Step 2: calculation</button>
+  <button class="btn alt" id="bPrev" type="button">Previous problem</button>
+ </div>
+ <p class="hint">Keys: Space or Enter shows the next step, then a new problem. N = new problem, 1 = Step 1, 2 = Step 2, ← = previous.</p>
+ <div class="steps">
+  <section class="card step" id="step1" aria-live="polite"><h2>Step 1: Define X and sketch</h2><div id="s1body"><p class="ph">Students first. Hidden until you show it.</p></div></section>
+  <section class="card step" id="step2" aria-live="polite"><h2>Step 2: Calculate</h2><div id="s2body"><p class="ph">Students first. Hidden until you show it.</p></div></section>
+ </div>
+ <section class="card check"><h2>On every mini whiteboard</h2><ol><li>Define X and state the distribution: X is approximately normal with μ and σ.</li><li>Sketch the curve, label the boundary value(s), and shade the area.</li><li>Write the calculator input with every part labeled: lower, upper, μ, σ.</li><li>Write the answer, in context if there is a context.</li></ol></section>
+</main>
+
+<script>
+/*GEN-START*/
+var NPR=(function(){
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function Phi(z){var z2=z*z,term=z,sum=z;for(var n=1;n<500;n++){term*=z2/(2*n+1);sum+=term;if(Math.abs(term)<1e-18*Math.abs(sum))break;}return 0.5+sum*Math.exp(-z2/2)/Math.sqrt(2*Math.PI);}
+  function phi(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);}
+  function ri(a,b,r){return a+Math.floor(r()*(b-a+1));}
+  function pick(arr,r){return arr[Math.floor(r()*arr.length)];}
+  function rnd(x,dec,step){if(step)return Math.round(x/step)*step;var f=Math.pow(10,dec);return Math.round(x*f)/f;}
+  function fmt(x,dec){return x.toFixed(dec);}
+  function trim(x){return String(parseFloat(x.toFixed(3)));}
+  var CTX=[
+   {intro:'The heights of adult women in a large city are approximately normally distributed with mean 64.5 inches and standard deviation 2.5 inches.',subj:'adult women',x:'the height of a randomly selected adult woman (inches)',mu:64.5,sd:2.5,dec:1,lt:function(a){return 'are shorter than '+a+' inches';},gt:function(a){return 'are taller than '+a+' inches';},bt:function(a,b){return 'are between '+a+' and '+b+' inches tall';}},
+   {intro:'Finishing times in a local 5K are approximately normally distributed with mean 32 minutes and standard deviation 4.5 minutes.',subj:'runners',x:'the finishing time of a randomly selected runner (minutes)',mu:32,sd:4.5,dec:1,lt:function(a){return 'finish in under '+a+' minutes';},gt:function(a){return 'take more than '+a+' minutes to finish';},bt:function(a,b){return 'finish between '+a+' and '+b+' minutes';}},
+   {intro:'The lifetime of a certain type of battery is approximately normally distributed with mean 24 hours and standard deviation 3.2 hours.',subj:'batteries',x:'the lifetime of a randomly selected battery (hours)',mu:24,sd:3.2,dec:1,lt:function(a){return 'last fewer than '+a+' hours';},gt:function(a){return 'last longer than '+a+' hours';},bt:function(a,b){return 'last between '+a+' and '+b+' hours';}},
+   {intro:'Scores on a unit exam are approximately normally distributed with mean 70 and standard deviation 8.',subj:'students',x:'the score of a randomly selected student',mu:70,sd:8,dec:0,lt:function(a){return 'score below '+a;},gt:function(a){return 'score above '+a;},bt:function(a,b){return 'score between '+a+' and '+b;}},
+   {intro:'A machine fills juice bottles with an amount that is approximately normally distributed with mean 16.00 ounces and standard deviation 0.12 ounce.',subj:'bottles',x:'the amount of juice in a randomly selected bottle (ounces)',mu:16,sd:0.12,dec:2,lt:function(a){return 'contain less than '+a+' ounces';},gt:function(a){return 'contain more than '+a+' ounces';},bt:function(a,b){return 'contain between '+a+' and '+b+' ounces';}},
+   {intro:'Commute times for employees at a company are approximately normally distributed with mean 28 minutes and standard deviation 6.5 minutes.',subj:'employees',x:'the commute time of a randomly selected employee (minutes)',mu:28,sd:6.5,dec:1,lt:function(a){return 'have commutes shorter than '+a+' minutes';},gt:function(a){return 'have commutes longer than '+a+' minutes';},bt:function(a,b){return 'have commutes between '+a+' and '+b+' minutes';}},
+   {intro:'Birth weights of full term babies are approximately normally distributed with mean 7.4 pounds and standard deviation 1.1 pounds.',subj:'full term babies',x:'the birth weight of a randomly selected baby (pounds)',mu:7.4,sd:1.1,dec:1,lt:function(a){return 'weigh less than '+a+' pounds';},gt:function(a){return 'weigh more than '+a+' pounds';},bt:function(a,b){return 'weigh between '+a+' and '+b+' pounds';}},
+   {intro:'The fuel efficiency of a certain car model is approximately normally distributed with mean 31 miles per gallon and standard deviation 4 miles per gallon.',subj:'cars of this model',x:'the fuel efficiency of a randomly selected car (miles per gallon)',mu:31,sd:4,dec:1,lt:function(a){return 'get fewer than '+a+' miles per gallon';},gt:function(a){return 'get more than '+a+' miles per gallon';},bt:function(a,b){return 'get between '+a+' and '+b+' miles per gallon';}},
+   {intro:'The lengths of rainbow trout in a lake are approximately normally distributed with mean 15 inches and standard deviation 2.1 inches.',subj:'trout',x:'the length of a randomly selected trout (inches)',mu:15,sd:2.1,dec:1,lt:function(a){return 'are shorter than '+a+' inches';},gt:function(a){return 'are longer than '+a+' inches';},bt:function(a,b){return 'are between '+a+' and '+b+' inches long';}},
+   {intro:'The time it takes students to solve a logic puzzle is approximately normally distributed with mean 18 minutes and standard deviation 3.4 minutes.',subj:'students',x:'the time for a randomly selected student to solve the puzzle (minutes)',mu:18,sd:3.4,dec:1,lt:function(a){return 'solve it in under '+a+' minutes';},gt:function(a){return 'take more than '+a+' minutes';},bt:function(a,b){return 'take between '+a+' and '+b+' minutes';}},
+   {intro:'Scores on a standardized test are approximately normally distributed with mean 500 and standard deviation 100.',subj:'test takers',x:'the score of a randomly selected test taker',mu:500,sd:100,dec:0,step:10,lt:function(a){return 'score below '+a;},gt:function(a){return 'score above '+a;},bt:function(a,b){return 'score between '+a+' and '+b;}},
+   {intro:'The weights of tomatoes from a farm are approximately normally distributed with mean 6.2 ounces and standard deviation 0.9 ounce.',subj:'tomatoes',x:'the weight of a randomly selected tomato (ounces)',mu:6.2,sd:0.9,dec:1,lt:function(a){return 'weigh less than '+a+' ounces';},gt:function(a){return 'weigh more than '+a+' ounces';},bt:function(a,b){return 'weigh between '+a+' and '+b+' ounces';}}
+  ];
+  function bounds(type,mu,sd,dec,step,r){
+    for(var t=0;t<500;t++){
+      var a,b,za,zb;
+      if(type==='bt'){var z1=ri(-20,8,r)/10,z2=z1+ri(6,30,r)/10;if(z2>2.2)continue;a=rnd(mu+z1*sd,dec,step);b=rnd(mu+z2*sd,dec,step);if(b<=a)continue;za=(a-mu)/sd;zb=(b-mu)/sd;if(Math.abs(za)>2.3||Math.abs(zb)>2.3||zb-za<0.5)continue;return{a:a,b:b,za:za,zb:zb};}
+      var m=ri(3,20,r)/10*(r()<0.5?-1:1);a=rnd(mu+m*sd,dec,step);za=(a-mu)/sd;if(Math.abs(za)<0.2||Math.abs(za)>2.2)continue;return{a:a,b:null,za:za,zb:null};
+    }
+    throw new Error('bounds');}
+  // opts: mode 'mix'|'plain'|'ctx', type 'any'|'lt'|'gt'|'bt'; r = random function
+  function make(opts,r){
+    r=r||Math.random; opts=opts||{};
+    var kind=opts.mode==='plain'?'plain':(opts.mode==='ctx'?'ctx':(r()<0.5?'plain':'ctx'));
+    var type=(opts.type&&opts.type!=='any')?opts.type:pick(['lt','gt','bt'],r);
+    var P={kind:kind,type:type},mu,sd,dec,step;
+    if(kind==='ctx'){var c=pick(CTX,r);P.c=c;mu=c.mu;sd=c.sd;dec=c.dec;step=c.step;}
+    else{mu=ri(8,40,r)*5;var sds=[2,3,4,5,6,8,10,12,15,20].filter(function(s){return s<=mu/4;});sd=pick(sds,r);dec=sd>=5?0:1;step=0;}
+    var bd=bounds(type,mu,sd,dec,step,r);
+    P.mu=mu;P.sd=sd;P.dec=dec;P.a=bd.a;P.b=bd.b;P.za=bd.za;P.zb=bd.zb;
+    P.p=type==='lt'?Phi(bd.za):(type==='gt'?1-Phi(bd.za):Phi(bd.zb)-Phi(bd.za));
+    P.A=fmt(bd.a,dec);P.B=bd.b===null?'':fmt(bd.b,dec);
+    var muS=kind==='ctx'?trimNum(mu):String(mu),sdS=kind==='ctx'?trimNum(sd):String(sd);P.muS=muS;P.sdS=sdS;
+    var PX=type==='lt'?'P(X < '+P.A+')':(type==='gt'?'P(X > '+P.A+')':'P('+P.A+' < X < '+P.B+')');P.PX=PX;
+    if(kind==='ctx'){
+      var c2=P.c,wh=r()<0.5?'proportion':'percentage',ph=type==='lt'?c2.lt(P.A):(type==='gt'?c2.gt(P.A):c2.bt(P.A,P.B));
+      P.text=c2.intro+' What '+wh+' of '+c2.subj+' '+ph+'?';P.wh=wh;P.phrase=ph;
+      P.defineX='Let X = '+c2.x+'. X is approximately normal with μ = '+muS+' and σ = '+sdS+'.';
+      P.sentence='About '+(P.p*100).toFixed(1)+'% of '+c2.subj+' '+ph+'.';
+      P.resultLine=PX+' ≈ '+P.p.toFixed(4);P.tag='With context';
+    }else{
+      var form=r()<0.5?'A':'B';P.form=form;
+      var reg=type==='lt'?'to the left of '+P.A:(type==='gt'?'to the right of '+P.A:'between '+P.A+' and '+P.B);
+      P.text=form==='A'?'Let X be a normal random variable with mean '+muS+' and standard deviation '+sdS+'. Find '+PX+'.':'Find the area under the normal curve with mean '+muS+' and standard deviation '+sdS+' '+reg+'.';
+      P.defineX='X is normal with μ = '+muS+' and σ = '+sdS+'.';
+      P.sentence=form==='A'?PX+' ≈ '+P.p.toFixed(4):'The area '+reg+' is about '+P.p.toFixed(4)+'.';
+      P.resultLine=(form==='A'?PX:'Area')+' ≈ '+P.p.toFixed(4);P.tag='No context';
+    }
+    var NEG='−1E99',POS='1E99';
+    P.lower=type==='lt'?NEG:P.A;P.upper=type==='gt'?POS:(type==='lt'?P.A:P.B);
+    P.ti='normalcdf('+P.lower+', '+P.upper+', '+muS+', '+sdS+')';
+    P.desmos=type==='lt'?'normaldist('+muS+', '+sdS+').cdf('+P.A+')':(type==='gt'?'1 − normaldist('+muS+', '+sdS+').cdf('+P.A+')':'normaldist('+muS+', '+sdS+').cdf('+P.A+', '+P.B+')');
+    P.zline=type==='bt'?'z = '+P.za.toFixed(2)+' and z = '+P.zb.toFixed(2):'z = '+P.za.toFixed(2);
+    return P;}
+  function trimNum(x){return String(parseFloat(x.toFixed(3)));}
+  function sketch(P){
+    var W=900,H=330,L=36,R=36,T=48,B=62,x0=P.mu-3.6*P.sd,x1=P.mu+3.6*P.sd;
+    function X(v){return L+(v-x0)/(x1-x0)*(W-L-R);}
+    var base=H-B,top=T+30,pk=phi(0);function Y(z){return base-phi(z)/pk*(base-top);}
+    var lo=P.type==='lt'?-3.6:P.za,hi=P.type==='gt'?3.6:(P.type==='lt'?P.za:P.zb);
+    var pts=[],i,N=240;for(i=0;i<=N;i++){var z=-3.6+7.2*i/N;pts.push([X(P.mu+z*P.sd),Y(z)]);}
+    var curve='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L');
+    var sh=[];sh.push('M'+X(P.mu+lo*P.sd).toFixed(1)+' '+base);for(i=0;i<=120;i++){var zz=lo+(hi-lo)*i/120;sh.push('L'+X(P.mu+zz*P.sd).toFixed(1)+' '+Y(zz).toFixed(1));}sh.push('L'+X(P.mu+hi*P.sd).toFixed(1)+' '+base+' Z');
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Normal curve with mean '+P.muS+' and standard deviation '+P.sdS+', with the requested area shaded">';
+    s+='<path d="'+sh.join(' ')+'" class="shade"/><path d="'+curve+'" class="curve"/><line x1="'+L+'" y1="'+base+'" x2="'+(W-R)+'" y2="'+base+'" class="axis"/>';
+    for(var k=-3;k<=3;k++){var xv=P.mu+k*P.sd,xx=X(xv);s+='<line x1="'+xx.toFixed(1)+'" y1="'+base+'" x2="'+xx.toFixed(1)+'" y2="'+(base+8)+'" class="axis"/><text x="'+xx.toFixed(1)+'" y="'+(base+34)+'" text-anchor="middle" class="tick'+(k===0?' mean':'')+'">'+trimNum(xv)+'</text>';}
+    s+='<text x="'+X(P.mu).toFixed(1)+'" y="'+(base+58)+'" text-anchor="middle" class="tick sm">mean</text>';
+    [[P.a,P.za],[P.b,P.zb]].forEach(function(q){if(q[0]===null||q[1]===null)return;var xx=X(P.mu+q[1]*P.sd);s+='<line x1="'+xx.toFixed(1)+'" y1="'+base+'" x2="'+xx.toFixed(1)+'" y2="'+(Y(q[1])-6).toFixed(1)+'" class="bound"/><text x="'+xx.toFixed(1)+'" y="'+(Y(q[1])-14).toFixed(1)+'" text-anchor="middle" class="blab">'+fmt(q[0],P.dec)+'</text>';});
+    return s+'</svg>';}
+  return{make:make,Phi:Phi,sketch:sketch,mulberry32:mulberry32,CTX:CTX};
+})();
+/*GEN-END*/
+
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var state={mode:'mix',type:'any',z:false,hist:[],idx:-1,s1:false,s2:false};
+  function cur(){return state.hist[state.idx];}
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function render(){
+    var P=cur();
+    $('pnum').textContent='Problem '+(state.idx+1);$('ptag').textContent=P.tag;$('ptext').textContent=P.text;
+    $('bPrev').disabled=state.idx<=0;
+    var b1=$('bS1'),b2=$('bS2');b1.disabled=state.s1;b2.disabled=state.s2;
+    if(state.s1){$('s1body').innerHTML='<p>'+esc(P.defineX)+'</p>'+NPR.sketch(P)+'<p class="tag">'+esc(P.PX)+(P.kind==='plain'&&P.form==='B'?'  (the shaded area)':'')+'</p>';}
+    else{$('s1body').innerHTML='<p class="ph">Students first. Hidden until you show it.</p>';}
+    if(state.s2){
+      var h='<div class="inputs"><div class="inbox"><span class="k">lower</span><span class="v">'+esc(P.lower)+'</span></div><div class="inbox"><span class="k">upper</span><span class="v">'+esc(P.upper)+'</span></div><div class="inbox"><span class="k">μ (mean)</span><span class="v">'+esc(P.muS)+'</span></div><div class="inbox"><span class="k">σ (SD)</span><span class="v">'+esc(P.sdS)+'</span></div></div>';
+      h+='<p class="tag">TI-84</p><div class="cmd">'+esc(P.ti)+'</div><p class="tag">Desmos</p><div class="cmd">'+esc(P.desmos)+'</div>';
+      if(state.z)h+='<p class="tag">z-scores</p><div class="cmd">'+esc(P.zline)+'  (z = (x − μ)/σ)</div>';
+      h+='<div class="result">'+esc(P.resultLine)+'<span class="small">'+esc(P.sentence)+'</span></div>';
+      $('s2body').innerHTML=h;
+    }else{$('s2body').innerHTML='<p class="ph">Students first. Hidden until you show it.</p>';}
+  }
+  function newProblem(){var P=NPR.make({mode:state.mode,type:state.type});state.hist.push(P);if(state.hist.length>60)state.hist.shift();state.idx=state.hist.length-1;state.s1=false;state.s2=false;render();}
+  function show1(){if(state.s1)return;state.s1=true;render();}
+  function show2(){if(state.s2)return;state.s1=true;state.s2=true;render();}
+  function prev(){if(state.idx>0){state.idx--;state.s1=false;state.s2=false;render();}}
+  function nextAction(){if(!state.s1)show1();else if(!state.s2)show2();else newProblem();}
+  function setSeg(id,key){[].forEach.call($(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){state[key]=b.getAttribute('data-v');[].forEach.call($(id).querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});newProblem();});});}
+  setSeg('segMode','mode');setSeg('segType','type');
+  $('zbox').addEventListener('change',function(){state.z=$('zbox').checked;if(state.idx>=0)render();});
+  $('bNew').addEventListener('click',newProblem);$('bS1').addEventListener('click',show1);$('bS2').addEventListener('click',show2);$('bPrev').addEventListener('click',prev);
+  document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;var t=(e.target&&e.target.tagName)||'';
+    if(e.key===' '||e.key==='Enter'){if(t==='BUTTON'||t==='INPUT')return;e.preventDefault();nextAction();}
+    else if(t==='INPUT')return;
+    else if(e.key==='n'||e.key==='N')newProblem();else if(e.key==='1')show1();else if(e.key==='2')show2();else if(e.key==='ArrowLeft')prev();});
+  newProblem();
+  window.__npr={state:state};
+})();
+
+</script>
+</body>
+</html>
