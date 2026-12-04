@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2, Part I Quick Review Generator</title>
+<style>
+:root{--board:#24403a;--board2:#2f5148;--chalk:#f4f1e8;--accent:#f2c14e;--ink:#1d2a2e;--ok:#1b7f4c;--okbg:#e4f4ea;--bad:#b3392f;--badbg:#fbe9e6;--paper:#fbfdf8;--grid:#d3e3d5;--blue:#2b6cb0;--muted:#51636a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;font-size:18px;line-height:1.45;color:var(--ink);background-color:#f5faf3;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+header.board{background:var(--board);color:var(--chalk);padding:22px 20px 20px;border-bottom:8px solid #7a5230;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+header.board .wrap{max-width:880px;margin:0 auto}
+header.board .eyebrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+header.board h1{margin:2px 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.15;font-weight:700}
+header.board p{margin:0;color:#dfe9e1;font-size:17px}
+main{max-width:880px;margin:22px auto 60px;padding:0 16px}
+.card{background:var(--paper);border:2px solid #b9cdbd;border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:24px;margin:0 0 12px}
+label,.lbl{font-weight:700}
+.field{margin:14px 0}
+.field .hint{display:block;font-weight:400;color:var(--muted);font-size:15px}
+select,input[type=text]{font:inherit;padding:9px 12px;border:2px solid #92a99a;border-radius:9px;background:#fff;color:var(--ink)}
+input[type=text]{width:9.5em;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.radios label{display:block;font-weight:400;margin:6px 0;padding:8px 12px;border:2px solid transparent;border-radius:9px;cursor:pointer}
+.radios label:hover{background:#eef6ee}
+.radios input{margin-right:9px;transform:scale(1.25)}
+.radios label.on{border-color:var(--board2);background:#eaf4ea}
+.radios .sub{display:block;margin-left:30px;color:var(--muted);font-size:15px}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:8px 0 0 30px}
+.topics label{font-weight:400;font-size:16px;margin:2px 0;padding:2px 4px}
+button{font:inherit;cursor:pointer}
+h2[tabindex="-1"]:focus{outline:none}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:2px solid var(--board);background:var(--board);color:var(--chalk);font-weight:700;font-size:18px}
+.btn:hover{background:var(--board2)}
+.btn.alt{background:#fff;color:var(--board)}
+.btn.alt:hover{background:#eef6ee}
+.btn.gold{background:var(--accent);border-color:#b98b14;color:#2b2100}
+.btn:focus-visible,.opt:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #1a73e8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.progress{height:12px;background:#dfe9e1;border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.progress>div{height:100%;background:var(--board2);width:0;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;flex-wrap:wrap;gap:6px}
+.stem{font-size:20px;margin:12px 0 14px}
+.stem p{margin:0 0 10px}
+.fig{margin:6px 0 14px;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+table.data{border-collapse:collapse;margin:8px 0 12px;font-size:17px}
+table.data th,table.data td{border:1.5px solid #6b7f75;padding:5px 12px;text-align:center}
+table.data th{background:#e7f0e8}
+table.data td.rowh{font-weight:700;background:#f1f6f1;text-align:left}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #92a99a;border-radius:11px;padding:12px 14px;font-size:19px;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--board2);background:#f1f8f1}
+.opt .ltr{flex:0 0 34px;height:34px;border-radius:50%;background:var(--board);color:var(--chalk);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}
+.opt.correct .ltr{background:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt.wrong .ltr{background:var(--bad)}
+.opt[disabled]{cursor:default}
+.mark{margin-left:auto;font-weight:700;white-space:nowrap}
+.feedback{margin-top:16px;border-radius:11px;padding:14px 16px;border:2px solid;font-size:18px}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.bad{background:var(--badbg);border-color:var(--bad)}
+.feedback h3{margin:0 0 6px;font-size:20px}
+.feedback p{margin:6px 0}
+.score{font-family:Georgia,serif;font-size:56px;font-weight:700;line-height:1}
+.toplist{list-style:none;margin:10px 0;padding:0}
+.toplist li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid #d6e2d8}
+.toplist .st{flex:0 0 104px;font-weight:700;white-space:nowrap}
+.toplist .st.ok{color:var(--ok)} .toplist .st.no{color:var(--bad)}
+.tip{color:var(--muted);font-size:16px}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+table.stats{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
+table.stats th,table.stats td{border:1px solid #b3c4b8;padding:6px 8px;text-align:left}
+table.stats th{background:#e7f0e8}
+table.stats td.n{text-align:right}
+.bar{display:inline-block;height:10px;background:var(--board2);border-radius:5px;vertical-align:middle}
+.note{color:var(--muted);font-size:15px}
+.hidden{display:none!important}
+#printArea{display:none}
+@media (max-width:640px){body{font-size:17px}header.board h1{font-size:27px}.topics{grid-template-columns:1fr}.card{padding:16px}.stem{font-size:19px}.score{font-size:46px}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  header.board,main{display:none!important}
+  #printArea{display:block!important;padding:0}
+  #printArea h1{font-size:18pt;margin:0 0 4pt}
+  #printArea .pq{break-inside:avoid;margin:0 0 14pt}
+  #printArea .pq .stem{font-size:12pt;margin:4pt 0}
+  #printArea .pq ol{list-style:upper-alpha;margin:4pt 0 0 20pt;padding:0}
+  #printArea .pq li{margin:2pt 0}
+  #printArea .key{break-before:page}
+  #printArea table.data{font-size:11pt}
+  #printArea .fig svg{max-width:60%}
+}
+</style>
+</head>
+<body>
+<header class="board"><div class="wrap">
+  <div class="eyebrow">AP Statistics · Unit 2, Part I</div>
+  <h1>Quick Review Generator</h1>
+  <p>Practice with fresh numbers every time. Topics the class missed most on the test show up most often.</p>
+</div></header>
+<main id="main">
+  <section id="setup" class="card" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Set up your review</h2>
+    <div class="field">
+      <label for="nq">How many questions?</label>
+      <select id="nq"><option value="5">5 (quick check)</option><option value="8">8</option><option value="10" selected>10</option><option value="14">14 (one of every topic)</option></select>
+    </div>
+    <div class="field radios" role="radiogroup" aria-label="Which questions">
+      <div class="lbl">Which questions?</div>
+      <label id="lab-missed"><input type="radio" name="mode" value="missed" checked> Focus on the topics most missed on the test <span class="sub">Every topic can appear, but the ones the class missed most appear most often.</span></label>
+      <label id="lab-equal"><input type="radio" name="mode" value="equal"> All topics equally</label>
+      <label id="lab-choose"><input type="radio" name="mode" value="choose"> Choose topics <span class="sub">Pick the topics you want to practice.</span></label>
+      <div id="topicBox" class="topics hidden" aria-label="Topics to include"></div>
+    </div>
+    <div class="field">
+      <label for="code">Set code</label>
+      <span class="hint">Everyone who uses the same code, number of questions, and focus gets the same questions.</span>
+      <div class="codebox"><input id="code" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Set code"> <button class="btn alt" id="newCode" type="button">New random code</button></div>
+    </div>
+    <div class="row" style="margin-top:20px"><button class="btn gold" id="start" type="button">Start review</button><button class="btn alt" id="printSetup" type="button">Print this set with answer key</button></div>
+    <details id="teacherNotes" class="hidden">
+      <summary>Teacher notes: how the questions are chosen</summary>
+      <p class="note">Each topic is weighted by how many students missed it on the Unit 2, Part I test (Version 3, 29 students): weight = (share who missed it) + 0.08, so even the easiest topics still appear sometimes. Topics tagged “FRQ” come from the free-response parts where students lost the most points. Set <code>SHOW_TEACHER_NOTES</code> to <code>false</code> in the script to hide this panel from students.</p>
+      <table class="stats" id="statsTable"></table>
+    </details>
+  </section>
+  <section id="quiz" class="card hidden" aria-labelledby="qTitle">
+    <div class="qmeta"><span id="qCount">Question 1 of 10</span><span id="qTopic"></span></div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><div id="progBar"></div></div>
+    <h2 id="qTitle" class="hidden">Question</h2>
+    <div class="stem" id="stem"></div>
+    <div class="fig" id="fig"></div>
+    <div class="opts" id="opts" role="group" aria-label="Answer choices"></div>
+    <div id="fb" class="feedback hidden" role="status" aria-live="polite"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="nextBtn" type="button" disabled>Next question</button><button class="btn alt" id="quitBtn" type="button">Stop and go back</button><span class="note" id="keyHint">Tip: press A, B, C, or D to answer, and Enter to continue.</span></div>
+  </section>
+  <section id="results" class="card hidden" aria-labelledby="resTitle">
+    <h2 id="resTitle">Your results</h2>
+    <div class="score" id="scoreBig"></div>
+    <p id="scoreMsg"></p>
+    <ul class="toplist" id="resList"></ul>
+    <div id="revisit"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn" id="againNew" type="button">New set, same settings</button>
+      <button class="btn gold" id="againMissed" type="button">Retry my missed topics (new numbers)</button>
+      <button class="btn alt" id="printRes" type="button">Print this set with answer key</button>
+      <button class="btn alt" id="toSetup" type="button">Change settings</button>
+    </div>
+  </section>
+</main>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+/*GEN-START*/
+const RG=(function(){
+  // ---------------- seeded random numbers (same code => same questions)
+  function xmur3(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+    return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0;};}
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function makeRng(seed){var r=mulberry32(xmur3(String(seed))());
+    return{rnd:r,
+      int:function(a,b){return a+Math.floor(r()*(b-a+1));},
+      pick:function(arr){return arr[Math.floor(r()*arr.length)];},
+      shuffle:function(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}};}
+  // ---------------- small helpers
+  function gcd(a,b){return b?gcd(b,a%b):Math.abs(a);}
+  function frac(n,d){var g=gcd(n,d);return(n/g)+'/'+(d/g);}
+  function f2(x){return x.toFixed(2);} function f3(x){return x.toFixed(3);}
+  function pc(x){return Math.round(x*100)+'%';}
+  function binomPmf(n,p,k){var c=1;for(var i=1;i<=k;i++)c=c*(n-k+i)/i;return c*Math.pow(p,k)*Math.pow(1-p,n-k);}
+  function opt(text,correct,why,v){return{text:text,correct:!!correct,why:why||'',v:v};}
+  function distinct(opts){var seenT={},seenV={};for(var i=0;i<opts.length;i++){var o=opts[i];if(seenT[o.text])return false;seenT[o.text]=1;
+      if(o.v!==undefined){var key=Math.round(o.v*1e6);if(seenV[key])return false;seenV[key]=1;}}return true;}
+  function dataTable(rows,opts){opts=opts||{};var h='<table class="data">';
+    rows.forEach(function(r,ri){h+='<tr>';r.forEach(function(c,ci){var tag=(ri===0&&!opts.noHeader)?'th':'td';var cls=(ci===0&&ri>0)?' class="rowh"':'';h+='<'+tag+cls+'>'+c+'</'+tag+'>';});h+='</tr>';});
+    return h+'</table>';}
+  function dotplot(counts,lo,hi,label){
+    var maxC=0,v;for(v=lo;v<=hi;v++)maxC=Math.max(maxC,counts[v]||0);
+    var W=600,left=34,plotW=W-2*left,unit=plotW/(hi-lo+1);
+    var r=Math.max(2.2,Math.min(6,unit/2-1,150/(maxC+1)/2)),step=2*r+1.2,axisY=24+maxC*step+14,H=axisY+52;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" role="img" aria-label="Dotplot: '+label+'. Counts by value: '+counts_to_text(counts,lo,hi)+'"><line x1="'+(left-6)+'" y1="'+axisY+'" x2="'+(W-left+6)+'" y2="'+axisY+'" stroke="#1d2a2e" stroke-width="2"/>';
+    for(v=lo;v<=hi;v++){var cx=left+unit*(v-lo+0.5);s+='<line x1="'+cx+'" y1="'+axisY+'" x2="'+cx+'" y2="'+(axisY+6)+'" stroke="#1d2a2e" stroke-width="2"/><text x="'+cx+'" y="'+(axisY+24)+'" text-anchor="middle" font-size="15" fill="#1d2a2e">'+v+'</text>';
+      for(var i=0;i<(counts[v]||0);i++){s+='<circle cx="'+cx+'" cy="'+(axisY-r-3-i*step)+'" r="'+r+'" fill="#fff" stroke="#1d2a2e" stroke-width="1.3"/>';}}
+    s+='<text x="'+(W/2)+'" y="'+(axisY+46)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2a2e">'+label+'</text></svg>';return s;}
+  function counts_to_text(counts,lo,hi){var a=[];for(var v=lo;v<=hi;v++)a.push(v+': '+(counts[v]||0));return a.join(', ');}
+  // each template returns {id,stem,fig,options,explain,meta,mode}; mode = 'num' (sort by value) | 'shuffle' | 'keep'
+  var T={};
+  // ---- 1. long-run relative frequency
+  T.lln=function(R){
+    var sc=R.pick([{act:'toss the coin',acts:'tosses',evp:'heads',ev1:'a head',opp:'a tail',p:'1/2'},
+                   {act:'roll the die',acts:'rolls',evp:'sixes',ev1:'a six',opp:'a number other than 6',p:'1/6'},
+                   {act:'spin the spinner',acts:'spins',evp:'red results',ev1:'a red result',opp:'a different color',p:'1/4'}]);
+    var thing={'toss the coin':'a fair coin','roll the die':'a fair six-sided die','spin the spinner':'a spinner with 4 equal sections'}[sc.act];
+    return{id:'lln',mode:'shuffle',
+      stem:'<p>Suppose you use '+thing+', so the probability of '+sc.evp+' on any one try is '+sc.p+'. Which of the following statements is correct?</p>',
+      options:[opt('If I '+sc.act+' many, many times, the proportion of '+sc.evp+' will be approximately '+sc.p+', and it will tend to get closer to '+sc.p+' as the number of '+sc.acts+' increases.',true,'This is the law of large numbers: relative frequency settles near the probability in the long run.'),
+        opt('Every time '+sc.ev1+' happens, it must be balanced by '+sc.opp+' within the next one or two '+sc.acts+'.',false,'Trials are independent, so the process has no memory. Believing otherwise is the gambler’s fallacy.'),
+        opt('If I '+sc.act+' 5 times, it would be impossible to get '+sc.evp+' every time.',false,'Unlikely is not impossible. A short run can look very different from the long run.'),
+        opt('Regardless of the number of '+sc.acts+', exactly '+sc.p+' of the '+sc.acts+' will be '+sc.evp+'.',false,'Probability describes the long run only. In a short run the proportion can be far from '+sc.p+'.')],
+      explain:'The <b>law of large numbers</b> says the proportion of times an outcome occurs gets close to its probability as the number of trials grows. It does not promise exact results in a short run, and it does not make the next trial “due.”',meta:{}};};
+  // ---- 2. estimate a probability from a simulation dotplot
+  T.sim=function(R){
+    var SC=[{narr:'A basketball player makes 55% of her free throws.',what:'free throws made',unit:'free throws',p:.55,ns:[12,14,15]},
+            {narr:'A city bus is on time 70% of the time.',what:'on-time trips',unit:'bus trips',p:.70,ns:[10,12,14]},
+            {narr:'Each seed in a packet germinates with probability 0.80, independently of the others.',what:'seeds that germinate',unit:'seeds',p:.80,ns:[10,12,14]},
+            {narr:'A quarterback completes 60% of his passes.',what:'completed passes',unit:'passes',p:.60,ns:[12,14,15]}];
+    for(var tries=0;tries<400;tries++){
+      var sc=R.pick(SC),n=R.pick(sc.ns),dir=R.pick(['ge','le']),k,ok=false,pe;
+      var ks=[];for(var kk=1;kk<n;kk++){var pr=0;for(var x=0;x<=n;x++){if(dir==='ge'?x>=kk:x<=kk)pr+=binomPmf(n,sc.p,x);}if(pr>=0.025&&pr<=0.14)ks.push(kk);}
+      if(!ks.length)continue;k=R.pick(ks);
+      var counts={},c=0,e=0,lo=n,hi=0;
+      for(var t=0;t<100;t++){var s=0;for(var j=0;j<n;j++)if(R.rnd()<sc.p)s++;counts[s]=(counts[s]||0)+1;lo=Math.min(lo,s);hi=Math.max(hi,s);
+        if(dir==='ge'?s>=k:s<=k)c++;if(s===k)e++;}
+      if(c<3||c>14||e<1||e>=c)continue;
+      var vals=[[c/100,true,'Count the dots that meet the condition: '+c+' of the 100 trials, so the estimate is '+c+'/100 = '+f2(c/100)+'.'],
+                [e/100,false,'That counts only the dots at exactly '+k+'. The event is '+(dir==='ge'?'“at least ':'“at most ')+k+'”, so dots '+(dir==='ge'?'above ':'below ')+k+' count too.'],
+                [(100-c)/100,false,'That is the probability of the opposite event.'],
+                [Math.round(sc.p*100)/100,false,'That is the chance on a single try, not the chance of this event in a whole group of '+n+'.']];
+      var options=vals.map(function(a){return opt(f2(a[0]),a[1],a[2],a[0]);});
+      if(!distinct(options))continue;
+      var lbl='Number of '+sc.what+' (out of '+n+')';
+      return{id:'sim',mode:'num',
+        stem:'<p>'+sc.narr+' The dotplot shows the number of '+sc.what+' in each of 100 simulated groups of '+n+' '+sc.unit+'. Use the simulation to estimate the probability that the number of '+sc.what+' is '+(dir==='ge'?'<b>at least ':'<b>at most ')+k+'</b>.</p>',
+        fig:dotplot(counts,Math.max(0,lo-1),Math.min(n,hi+1),lbl),options:options,
+        explain:'Estimate a probability from a simulation by counting the trials where the event happened and dividing by the total number of trials: '+c+'/100 = '+f2(c/100)+'.',
+        meta:{counts:counts,k:k,dir:dir,c:c}};}
+    throw new Error('sim failed');};
+  // ---- 3. probability model with a missing probability
+  T.model=function(R){
+    for(var tries=0;tries<500;tries++){
+      var D=R.pick([6,7,8,9,10]),m=R.int(0,5),zero=R.int(0,5);if(zero===m)continue;
+      var nums=[],sum=0,ok=true;for(var i=0;i<6;i++){if(i===m){nums.push(null);continue;}var v=(i===zero)?0:R.int(1,4);nums.push(v);sum+=v;}
+      if(sum!==D)continue;
+      var vis=[];for(i=0;i<6;i++)if(nums[i]!==null)vis.push(i);
+      // ratio claim
+      var pairs=[];vis.forEach(function(a){vis.forEach(function(b){if(a!==b&&nums[b]>0&&nums[a]>nums[b])pairs.push([a,b]);});});
+      var halfPairs=[];vis.forEach(function(a){vis.forEach(function(b){if(a<b&&2*(nums[a]+nums[b])!==D)halfPairs.push([a,b]);});});
+      if(!pairs.length||!halfPairs.length)continue;
+      var pr=R.pick(pairs),a=pr[0],b=pr[1],ratio=nums[a]/nums[b],js=[2,3,4].filter(function(j){return Math.abs(j-ratio)>1e-9;}),j=R.pick(js);
+      var word={2:'twice',3:'three times',4:'four times'}[j];
+      var hp=R.pick(halfPairs),x=hp[0],y=hp[1],sxy=nums[x]+nums[y],fewer=(2*sxy>D);
+      var head=['Outcome'],prow=['Probability'];for(i=0;i<6;i++){head.push(String(i+1));prow.push(nums[i]===null?'?':(nums[i]===0?'0':nums[i]+'/'+D));}
+      var options=[opt('It is impossible to roll a '+(m+1)+'.',true,'The probabilities must add to 1, so P('+(m+1)+') = 1 − '+sum+'/'+D+' = 0. An outcome with probability 0 cannot happen.'),
+        opt('This is not a legitimate assignment of probabilities, because every face of a die must have probability 1/6.',false,'Only a fair die has equal probabilities. Any numbers from 0 to 1 that add to 1 make a legitimate model.'),
+        opt('Rolling a '+(a+1)+' is '+word+' as likely as rolling a '+(b+1)+'.',false,'Compare the probabilities: '+nums[a]+'/'+D+' versus '+nums[b]+'/'+D+' is a ratio of '+(Math.round(ratio*100)/100)+', not '+j+'.'),
+        opt('In many, many rolls, it is likely that '+(fewer?'fewer':'more')+' than half of the outcomes will be a '+(x+1)+' or a '+(y+1)+'.',false,'P('+(x+1)+' or '+(y+1)+') = '+sxy+'/'+D+', which is '+(fewer?'more':'less')+' than 1/2.')];
+      return{id:'model',mode:'shuffle',
+        stem:'<p>Here is an assignment of probabilities to the face that comes up when rolling an unusual die. Which of the following is true?</p>'+dataTable([head,prow],{noHeader:false}),
+        options:options,explain:'The probabilities in a legitimate model must add to 1. Here the listed probabilities add to '+sum+'/'+D+', so the missing one is 0. A probability of 0 means the outcome is impossible.',meta:{D:D,nums:nums,m:m}};}
+    throw new Error('model failed');};
+  // ---- 4. add probabilities from a distribution
+  T.dist=function(R){
+    var CX=[{d:'Raj has 4 core classes. The table shows the probability distribution of X, the number of core classes that assign him homework on a randomly selected school day.',lab:'Number of classes that assign homework'},
+            {d:'The table shows the probability distribution of X, the number of pets owned by a randomly selected student at a school.',lab:'Number of pets'},
+            {d:'The table shows the probability distribution of X, the number of goals a soccer team scores in a randomly selected game.',lab:'Number of goals'}];
+    for(var tries=0;tries<400;tries++){
+      var units=[0,0,0,0,0],left=20;for(var i=0;i<20;i++)units[R.int(0,4)]++;
+      var probs=units.map(function(u){return u*0.05;});
+      if(Math.max.apply(null,units)>9||units.filter(function(u){return u===0;}).length>1)continue;
+      var cx=R.pick(CX),mode=R.pick(['le','lt','ge','gt']),k=(mode==='le'||mode==='gt')?R.int(1,3):R.int(1,3);
+      function P(f){var s=0;for(var x=0;x<5;x++)if(f(x))s+=units[x];return s/20;}
+      var f={le:function(x){return x<=k;},lt:function(x){return x<k;},ge:function(x){return x>=k;},gt:function(x){return x>k;}};
+      var neighbor={le:'lt',lt:'le',ge:'gt',gt:'ge'}[mode];
+      var text={le:'no more than '+k,lt:'fewer than '+k,ge:'at least '+k,gt:'more than '+k}[mode];
+      var correct=P(f[mode]),nb=P(f[neighbor]),comp=1-correct,eq=units[k]/20;
+      var options=[opt(f2(correct),true,'Add the probabilities for the values that fit “'+text+'”.',correct),
+        opt(f2(nb),false,'Check the boundary: “'+text+'” '+((mode==='le'||mode==='ge')?'includes':'does not include')+' X = '+k+'.',nb),
+        opt(f2(comp),false,'That is the probability of the opposite event.',comp),
+        opt(f2(eq),false,'That is only P(X = '+k+'), one value, not the whole event.',eq)];
+      if(!distinct(options))continue;
+      var head=[cx.lab,'0','1','2','3','4'],prow=['Probability'].concat(probs.map(f2));
+      return{id:'dist',mode:'num',
+        stem:'<p>'+cx.d+' What is the probability that X is <b>'+text+'</b>?</p>'+dataTable([head,prow]),
+        options:options,explain:'Add the probabilities of every value of X that fits the event. “'+text+'” means X '+{le:'≤',lt:'&lt;',ge:'≥',gt:'&gt;'}[mode]+' '+k+', so P = '+f2(correct)+'.',meta:{probs:probs,k:k,mode:mode,correct:correct}};}
+    throw new Error('dist failed');};
+  // ---- 5. general addition rule
+  T.addition=function(R){
+    var CX=[['are on a school sports team','take at least one AP class','At a local high school'],['own a dog','own a cat','In a neighborhood survey'],['ride the bus to school','eat the school lunch','At a middle school'],['play a musical instrument','play a sport','At a high school']];
+    for(var tries=0;tries<300;tries++){
+      var A=R.int(5,11)*0.05,B=R.int(4,10)*0.05,both=R.int(1,Math.floor(Math.min(A,B)/0.05)-1)*0.05;
+      A=Math.round(A*100)/100;B=Math.round(B*100)/100;both=Math.round(both*100)/100;
+      if(both<=0||both>=Math.min(A,B)||A+B>0.95)continue;
+      var u=Math.round((A+B-both)*100)/100,cx=R.pick(CX);
+      var options=[opt(f2(u),true,'General addition rule: P(A or B) = P(A) + P(B) − P(A and B) = '+f2(A)+' + '+f2(B)+' − '+f2(both)+' = '+f2(u)+'.',u),
+        opt(f2(A+B),false,'Adding P(A) + P(B) counts the students in both groups twice. Subtract P(A and B).',A+B),
+        opt(f2(both),false,'That is P(A and B), not P(A or B).',both),
+        opt(f2(1-u),false,'That is P(neither), the complement of “A or B.”',1-u)];
+      if(!distinct(options))continue;
+      return{id:'addition',mode:'num',
+        stem:'<p>'+cx[2]+', '+pc(A)+' of the students '+cx[0]+', '+pc(B)+' of the students '+cx[1]+', and '+pc(both)+' of the students do both. If one student is selected at random, what is the probability that the student '+cx[0]+' <b>or</b> '+cx[1]+'?</p>',
+        options:options,explain:'Use the general addition rule so the overlap is not counted twice: P(A or B) = P(A) + P(B) − P(A and B) = '+f2(u)+'.',meta:{A:A,B:B,both:both,u:u}};}
+    throw new Error('addition failed');};
+  // ---- 6. two (or more) independent events in a row
+  T.indep2=function(R){
+    var CX=[['A statistics teacher gives a surprise quiz on any given class day with probability','a surprise quiz on each of the next','class days','Quizzes are given independently of the day.'],
+            ['A free-throw shooter makes each shot with probability','a made shot on each of the next','shots','Shots are independent.'],
+            ['A traffic light is green when you arrive with probability','a green light on each of your next','mornings','Mornings are independent.']];
+    for(var tries=0;tries<200;tries++){
+      var p=R.pick([0.2,0.25,0.3,0.4,0.6,0.7,0.8]),k=R.pick([2,2,3]),cx=R.pick(CX);if(k*p>0.95)continue;
+      var c=Math.pow(p,k),addv=Math.min(0.99,k*p),q=Math.pow(1-p,k),atl=1-q;
+      var options=[opt(f3(c),true,'For independent events multiply: ('+p+')'+(k===2?'('+p+')':'('+p+')('+p+')')+' = '+f3(c)+'.',c),
+        opt(f3(addv),false,'Adding the probabilities is for “or” with mutually exclusive events. “In a row” needs multiplication.',addv),
+        opt(f3(q),false,'That is the probability of the opposite outcome every time.',q),
+        opt(f3(atl),false,'That is the probability of at least one success, not all of them.',atl)];
+      if(!distinct(options))continue;
+      return{id:'indep2',mode:'num',
+        stem:'<p>'+cx[0]+' '+p+'. '+cx[3]+' What is the probability of '+cx[1]+' '+k+' '+cx[2]+'?</p>',
+        options:options,explain:'“And” for independent events means multiply: P = ('+p+')<sup>'+k+'</sup> = '+f3(c)+'.',meta:{p:p,k:k,c:c}};}
+    throw new Error('indep2 failed');};
+  // ---- 7. is multiplying probabilities legitimate? (independence in context)
+  T.indepctx=function(R){
+    var SC=[{ind:false,t:function(a,b){return 'The probability that Marie gets a C on the Unit 1 chemistry test is '+a+'. Her teacher lets students retake the test, and the probability that Marie gets a C on the retake is '+b+'. Is the probability that Marie gets a C on both tests ('+a+')('+b+') = '+f2(a*b)+'?';},w:'The same student takes both tests, so how she does on the test changes the chance of how she does on the retake.'},
+            {ind:false,t:function(a,b){return 'A teacher says the probability that a randomly selected student gets an A on the unit test is '+a+' and the probability the same student ends the semester with an A in the class is '+b+'. Is the probability that a student gets an A on the test and an A in the class ('+a+')('+b+') = '+f2(a*b)+'?';},w:'A student who earns an A on the test is more likely to earn an A in the class, so the events are not independent.'},
+            {ind:false,t:function(a,b){return 'On a randomly selected day in Albuquerque, the probability that it is sunny is '+a+'. The probability that it is sunny the next day is '+b+'. Is the probability that both days are sunny ('+a+')('+b+') = '+f2(a*b)+'?';},w:'Weather on consecutive days is related: a sunny day makes a sunny next day more likely.'},
+            {ind:true,t:function(a,b){return 'A fair coin is flipped and a different, fair spinner is spun. The probability of heads is 0.50 and the probability the spinner lands on blue is '+b+'. Is the probability of heads and blue (0.50)('+b+') = '+f2(.5*b)+'?';},w:'Nothing about the coin changes the spinner, so the events are independent.',fixA:.5},
+            {ind:true,t:function(a,b){return 'Two students are selected at random from two different, very large schools. The probability that the first student is left-handed is '+a+' and the probability that the second student is left-handed is '+a+'. Is the probability that both are left-handed ('+a+')('+a+') = '+f2(a*a)+'?';},w:'The students come from different schools and are chosen randomly, so one choice does not affect the other.',same:true}];
+    var sc=R.pick(SC),a=sc.fixA||R.pick([0.1,0.2,0.3,0.4,0.5,0.6,0.7]),b=sc.same?a:R.pick([0.2,0.3,0.4,0.5,0.6,0.7]);
+    var options=[opt('Yes, because the events are mutually exclusive.',false,'Mutually exclusive events cannot happen together, so P(both) would be 0, not a product.'),
+      opt('Yes, because the events are independent.',!!sc.ind,sc.ind?sc.w:'The events are related, so they are not independent and the product rule does not apply.'),
+      opt('No, because the events are not mutually exclusive.',false,'Whether events are mutually exclusive is not the test for using the multiplication rule. Independence is.'),
+      opt('No, because the events are not independent.',!sc.ind,sc.ind?'These events really are independent, so multiplying is fine.':sc.w)];
+    return{id:'indepctx',mode:'keep',stem:'<p>'+sc.t(a,b)+'</p>',options:options,
+      explain:'The rule P(A and B) = P(A) · P(B) works <b>only</b> for independent events. '+sc.w,meta:{ind:sc.ind}};};
+  // ---- 8. all dice (or coins) show the same
+  T.sameface=function(R){
+    var SC=[{n:3,s:6,name:'dice',noun:'fair six-sided dice'},{n:3,s:4,name:'dice',noun:'fair four-sided dice'},{n:4,s:6,name:'dice',noun:'fair six-sided dice'},{n:3,s:8,name:'dice',noun:'fair eight-sided dice'},{n:4,s:2,name:'coins',noun:'fair coins'},{n:5,s:2,name:'coins',noun:'fair coins'}];
+    var sc=R.pick(SC),n=sc.n,s=sc.s,total=Math.pow(s,n);
+    var correctD=total/s,spec=total,v1=1/correctD,v2=1/total,v3=1/s,v4=R.pick([1/3,1/2,1/4].filter(function(v){return[v1,v2,v3].every(function(w){return Math.abs(w-v)>1e-9;});}));
+    var lab=function(d){return '1/'+d;};
+    var v4t=(Math.abs(v4-1/3)<1e-9)?'1/3':(Math.abs(v4-1/2)<1e-9?'1/2':'1/4');
+    var options=[opt(lab(correctD),true,'Count the outcomes where all show the same: '+s+' (one for each possible face). The sample space has '+s+'<sup>'+n+'</sup> = '+total+' equally likely outcomes, so P = '+s+'/'+total+' = 1/'+correctD+'.',v1),
+      opt(lab(spec),false,'That is the probability of one specific outcome. There are '+s+' ways to get “all the same,” not just one.',v2),
+      opt(lab(s),false,'That is the chance that one '+(sc.name==='dice'?'die':'coin')+' matches a given face, not that all '+n+' match each other.',v3),
+      opt(v4t,false,'This does not match the count of outcomes. Use favorable outcomes ÷ total outcomes.',v4)];
+    return{id:'sameface',mode:'num',
+      stem:'<p>Suppose you '+(sc.name==='dice'?'roll':'flip')+' '+n+' '+sc.noun+'. The '+total+' outcomes in the sample space are equally likely. What is the probability that <b>all '+n+'</b> show the same '+(sc.name==='dice'?'number':'face')+'?</p>',
+      options:options,explain:'Favorable outcomes ÷ total outcomes: there are '+s+' outcomes where all '+n+' match, out of '+total+', so P = 1/'+correctD+'.',meta:{n:n,s:s,correctD:correctD}};};
+  // ---- 9. at least one (complement rule)
+  T.atleast1=function(R){
+    var CX=['prefer sparkling water over still water','are left-handed','own a bicycle','prefer dogs over cats'];
+    var p=R.pick([0.1,0.2,0.25,0.3,0.35,0.4]),k=R.pick([2,3,4]),q=Math.round((1-p)*100)/100,what=R.pick(CX);
+    var E=function(x){return '('+f2(x)+')<sup>'+k+'</sup>';};
+    var vals={a:Math.pow(q,k),b:Math.pow(p,k)};
+    var options=[opt('1 − '+E(q),true,'P(at least one) = 1 − P(none). P(none) = (1 − '+f2(p)+')<sup>'+k+'</sup> = '+E(q)+'.',1-vals.a),
+      opt(E(q),false,'That is P(none of them '+what.split(' ')[0]+'…) — the probability that nobody qualifies.',vals.a),
+      opt('1 − '+E(p),false,'That mixes up p and 1 − p. P(none) uses 1 − p = '+f2(q)+', not p.',1-vals.b+0.0000001),
+      opt(E(p),false,'That is P(all '+k+' qualify), not P(at least one).',vals.b+0.0000002)];
+    return{id:'atleast1',mode:'shuffle',
+      stem:'<p>A survey reveals that '+pc(p)+' of adults '+what+'. A researcher randomly selects '+k+' adults. Which expression gives the probability that <b>at least one</b> of them '+what.replace('prefer','prefers').replace('are left-handed','is left-handed').replace('own','owns')+'?</p>',
+      options:options,explain:'“At least one” is the complement of “none.” P(none) = ('+f2(q)+')<sup>'+k+'</sup> = '+f3(vals.a)+', so P(at least one) = 1 − '+f3(vals.a)+' = '+f3(1-vals.a)+'.',meta:{p:p,k:k}};};
+  // ---- 10. counts from two overlapping groups ("only A or only B")
+  T.venn=function(R){
+    var CX=[['like tea','like coffee','adults about whether they like tea, coffee, both, or neither'],['have a dog','have a cat','households about whether they have a dog, a cat, both, or neither'],['play soccer','play basketball','students about whether they play soccer, basketball, both, or neither']];
+    for(var tries=0;tries<300;tries++){
+      var N=R.pick([200,300,400]),A=R.int(8,14)*N/20|0,B=R.int(7,13)*N/20|0,both=R.int(2,5)*N/20|0;
+      A=Math.round(A/10)*10;B=Math.round(B/10)*10;both=Math.round(both/10)*10;
+      if(both>=Math.min(A,B)||A+B-both>=N-10||(A+B)/N>0.95)continue;
+      var cx=R.pick(CX),only=(A-both)+(B-both),neither=N-(A+B-both);
+      var options=[opt(f3(only/N),true,'Only A: '+A+' − '+both+' = '+(A-both)+'. Only B: '+B+' − '+both+' = '+(B-both)+'. Together '+only+' of '+N+' = '+f3(only/N)+'.',only/N),
+        opt(f3((A+B)/N),false,'Adding '+A+' + '+B+' counts the '+both+' who do both twice, and “only” leaves them out entirely.',(A+B)/N),
+        opt(f3(both/N),false,'That is the proportion who do both.',both/N),
+        opt(f3((A+B-both)/N),false,'That is “A or B or both.” The question asks for only one of the two.',(A+B-both)/N)];
+      if(!distinct(options))continue;
+      return{id:'venn',mode:'num',
+        stem:'<p>A random sample of '+N+' '+cx[2]+'. The results show that '+A+' '+cx[0]+', '+B+' '+cx[1]+', '+both+' do both, and the rest do neither. What is the probability that a randomly selected respondent '+cx[0]+' <b>only</b> or '+cx[1]+' <b>only</b> (but not both)?</p>',
+        options:options,explain:'Remove the overlap first: '+(A-both)+' do only the first and '+(B-both)+' do only the second. Then '+only+'/'+N+' = '+f3(only/N)+'. (Drawing a Venn diagram helps: '+both+' in the middle, '+neither+' outside both circles.)',meta:{N:N,A:A,B:B,both:both,only:only}};}
+    throw new Error('venn failed');};
+  // ---- 11. (from FRQ 12b) two different colors, without replacement
+  T.twocolors=function(R){
+    var CX=[['marbles','red','blue'],['candies','green','orange'],['tokens','black','white'],['socks','gray','navy']];
+    for(var tries=0;tries<200;tries++){
+      var cx=R.pick(CX),r=R.int(3,7),b=R.int(2,6),T_=r+b;
+      var c=2*r*b/(T_*(T_-1)),wr=2*r*b/(T_*T_),one=r*b/(T_*(T_-1)),same=(r*(r-1)+b*(b-1))/(T_*(T_-1));
+      var options=[opt(f3(c),true,'Different colors happens two ways: '+cx[1]+' then '+cx[2]+' or '+cx[2]+' then '+cx[1]+'. P = ('+r+'/'+T_+')('+b+'/'+(T_-1)+') + ('+b+'/'+T_+')('+r+'/'+(T_-1)+') = '+f3(c)+'.',c),
+        opt(f3(wr),false,'That treats the picks as independent (with replacement). After the first pick there are only '+(T_-1)+' left.',wr),
+        opt(f3(one),false,'That is only one order, '+cx[1]+' then '+cx[2]+'. Different colors can also be '+cx[2]+' then '+cx[1]+'.',one),
+        opt(f3(same),false,'That is the probability of the <i>same</i> color.',same)];
+      if(!distinct(options))continue;
+      return{id:'twocolors',mode:'num',
+        stem:'<p>A jar contains '+r+' '+cx[1]+' '+cx[0]+' and '+b+' '+cx[2]+' '+cx[0]+'. You randomly select two '+cx[0]+', one after another, <b>without replacement</b>. What is the probability that you select two '+cx[0]+' of different colors?</p>',
+        options:options,explain:'Use a tree diagram. The second branch probabilities change because nothing is replaced. Add the two paths that give different colors: '+f3(c)+'.',meta:{r:r,b:b,c:c}};}
+    throw new Error('twocolors failed');};
+  // ---- 12. (from FRQ 12a) second-stage probability on the tree
+  T.secondstage=function(R){
+    var CX=[['marbles','red','blue'],['candies','green','orange'],['tokens','black','white']];
+    for(var tries=0;tries<200;tries++){
+      var cx=R.pick(CX),r=R.int(3,7),b=R.int(3,7),T_=r+b,mode=R.pick(['rr','br','rb']);
+      var first={rr:cx[1],br:cx[2],rb:cx[1]}[mode],second={rr:cx[1],br:cx[1],rb:cx[2]}[mode];
+      var base={rr:r,br:r,rb:b}[mode],num={rr:r-1,br:r,rb:b}[mode];
+      var d3n={rr:r,br:r-1,rb:b-1}[mode];
+      var good=num/(T_-1),d1=base/T_,d2=num/T_,d3=d3n/(T_-1);
+      var options=[opt(num+'/'+(T_-1),true,'After one '+first+' '+cx[0].slice(0,-1)+' is removed, '+(T_-1)+' remain, and '+num+' of them are '+second+'.',good),
+        opt(base+'/'+T_,false,'That is the probability <i>before</i> anything is removed (with replacement).',d1),
+        opt(num+'/'+T_,false,'The number of '+second+' is right, but the total also changed: only '+(T_-1)+' '+cx[0]+' remain.',d2),
+        opt(d3n+'/'+(T_-1),false,'Check which color was removed first. It decides whether the number of '+second+' left changes.',d3)];
+      if(!distinct(options))continue;
+      return{id:'secondstage',mode:'num',
+        stem:'<p>A jar contains '+r+' '+cx[1]+' '+cx[0]+' and '+b+' '+cx[2]+' '+cx[0]+'. Two '+cx[0]+' are drawn at random, one after another, <b>without replacement</b>. Given that the first '+cx[0].slice(0,-1)+' is '+first+', what is the probability that the second is '+second+'?</p>',
+        options:options,explain:'This is a second-stage branch of the tree. Remove the first '+cx[0].slice(0,-1)+' from the jar, then count: '+num+' '+second+' out of '+(T_-1)+' remaining.',meta:{r:r,b:b,mode:mode,num:num,den:T_-1}};}
+    throw new Error('secondstage failed');};
+  // ---- 13. (from FRQ 13c) independence from a two-way table
+  T.indeptable=function(R){
+    var CX=[{a:'Steak',b:'Chicken',c:'Dinner',d:'Lunch',row:'Type of meal',col:'Time of day',ev:['ordered chicken','ordered at dinner time'],who:'a randomly selected order'},
+            {a:'Underclassman',b:'Upperclassman',c:'Bus',d:'Not bus',row:'Grade level',col:'Transportation',ev:['is an upperclassman','rides the bus'],who:'a randomly selected student'},
+            {a:'Junior',b:'Senior',c:'Has a job',d:'No job',row:'Grade',col:'Job',ev:['is a senior','has a job'],who:'a randomly selected student'}];
+    for(var tries=0;tries<300;tries++){
+      var cx=R.pick(CX),R1=R.pick([40,60,80,100]),R2=R.pick([40,60,80,100,120]);if(R1===R2)continue;
+      var q=R.pick([0.2,0.25,0.4,0.5,0.6]),indep=R.rnd()<0.5;
+      var a=R1*q,c=R2*q;if(a!==Math.floor(a)||c!==Math.floor(c))continue;
+      if(!indep){var dlt=R.pick([-10,-8,-6,6,8,10]);c=c+dlt;a=a;if(c<=0||c>=R2)continue;}
+      // table cells: rows = cx.a (row 1) and cx.b (row 2); columns = c and d
+      var t=[[a,R1-a],[c,R2-c]];
+      var D=a+c,Ntot=R1+R2,pe=R2/Ntot,pc_=D/Ntot,pe_given=c/D;   // event E = row 2 ('cx.b'), event F = column 1
+      var truthIndep=Math.abs(c/R2-D/Ntot)<1e-9;
+      if(truthIndep!==indep)continue;
+      var rows=[[ '', cx.c, cx.d, 'Total'],[cx.a,String(t[0][0]),String(t[0][1]),String(R1)],[cx.b,String(t[1][0]),String(t[1][1]),String(R2)],['Total',String(D),String(Ntot-D),String(Ntot)]];
+      var P_E=R2/Ntot,P_F=D/Ntot,P_E_given_F=c/D;
+      var options=[opt('The events are independent, because P(E | F) = P(E).',indep,indep?'P(E) = '+R2+'/'+Ntot+' = '+f3(P_E)+' and P(E | F) = '+c+'/'+D+' = '+f3(P_E_given_F)+'. They match, so the events are independent.':'They do not match, so the events are not independent.'),
+        opt('The events are independent, because P(E and F) is not 0.',false,'P(E and F) not being 0 only means the events are not mutually exclusive. It says nothing about independence.'),
+        opt('The events are not independent, because P(E | F) ≠ P(E).',!indep,!indep?'P(E) = '+R2+'/'+Ntot+' = '+f3(P_E)+' but P(E | F) = '+c+'/'+D+' = '+f3(P_E_given_F)+'. They are not equal, so the events are not independent.':'These two probabilities are actually equal, so the events are independent.'),
+        opt('The events are not independent, because P(E and F) ≠ 0.',false,'Events with P(E and F) ≠ 0 can still be independent. Compare P(E | F) with P(E).')];
+      return{id:'indeptable',mode:'keep',
+        stem:'<p>The two-way table summarizes '+Ntot+' people. Let E be the event that '+cx.who+' '+cx.ev[0]+' (the “'+cx.b+'” row) and F the event that '+cx.who+' '+cx.ev[1].replace('rides','rides')+' (the “'+cx.c+'” column). Which statement is true?</p>'+dataTable(rows),
+        options:options,explain:'To check independence, compare P(E) with P(E | F): '+f3(P_E)+' versus '+f3(P_E_given_F)+'. '+(indep?'They are equal, so E and F are independent.':'They are different, so E and F are not independent.'),meta:{indep:indep,P_E:P_E,P_E_given_F:P_E_given_F}};}
+    throw new Error('indeptable failed');};
+  // ---- 14. (from FRQ 11c) describing an association with percentages
+  T.assoc=function(R){
+    var CX=[{g:['Underclassmen','Upperclassmen'],cats:['pizza','salad','sandwich'],what:'lunch choice',noun:'students'},
+            {g:['Under 30','30 and older'],cats:['pop','rock','hip-hop'],what:'favorite type of music',noun:'adults'},
+            {g:['Freshmen','Seniors'],cats:['bus','car','walk or bike'],what:'method of getting to school',noun:'students'}];
+    for(var tries=0;tries<600;tries++){
+      var cx=R.pick(CX),n1=R.pick([120,150,160,180,200]),n2=R.pick([60,70,80,90,100]);
+      var split=function(n){var a=R.int(2,6),b=R.int(2,6),c=R.int(2,6),s=a+b+c;var x=Math.round(n*a/s),y=Math.round(n*b/s);return[x,y,n-x-y];};
+      var r1=split(n1),r2=split(n2);
+      var found=null;for(var i=0;i<3;i++){var p1=r1[i]/n1,p2=r2[i]/n2;if(r1[i]>r2[i]&&p1<p2-0.04){found=i;}}
+      if(found===null)continue;
+      var i=found,p1=r1[i]/n1,p2=r2[i]/n2;
+      var g1=cx.g[0],g2=cx.g[1],cat=cx.cats[i];
+      var rows=[['']  .concat(cx.cats).concat(['Total']),[g1].concat(r1.map(String)).concat([String(n1)]),[g2].concat(r2.map(String)).concat([String(n2)])];
+      var options=[opt('A larger percentage of '+g2.toLowerCase()+' than '+g1.toLowerCase()+' chose '+cat+' ('+Math.round(p2*100)+'% compared to '+Math.round(p1*100)+'%), so there is an association.',true,'Compare percentages <i>within each group</i>: '+r2[i]+'/'+n2+' = '+Math.round(p2*100)+'% versus '+r1[i]+'/'+n1+' = '+Math.round(p1*100)+'%.'),
+        opt('More '+g1.toLowerCase()+' than '+g2.toLowerCase()+' chose '+cat+' ('+r1[i]+' compared to '+r2[i]+'), so '+g1.toLowerCase()+' are more likely to choose it.',false,'Raw counts are misleading when the groups have different sizes ('+n1+' versus '+n2+'). Use percentages within each group.'),
+        opt('A larger percentage of '+g1.toLowerCase()+' than '+g2.toLowerCase()+' chose '+cat+', so there is an association.',false,'The percentages go the other way: '+Math.round(p1*100)+'% of '+g1.toLowerCase()+' and '+Math.round(p2*100)+'% of '+g2.toLowerCase()+'.'),
+        opt('There is no association, because every '+cx.what+' was chosen by '+cx.noun+' in both groups.',false,'Association is about whether the <i>distributions</i> differ, not whether every choice appears in both groups.')];
+      return{id:'assoc',mode:'shuffle',
+        stem:'<p>A survey asked '+(n1+n2)+' '+cx.noun+' about their '+cx.what+'. The two-way table summarizes the results. Which statement is supported by the data?</p>'+dataTable(rows),
+        options:options,explain:'To describe an association, compare the <b>conditional percentages</b> (the percent in each category within each group), not the raw counts. For '+cat+': '+Math.round(p1*100)+'% of '+g1.toLowerCase()+' versus '+Math.round(p2*100)+'% of '+g2.toLowerCase()+'.',meta:{r1:r1,r2:r2,n1:n1,n2:n2,i:i}};}
+    throw new Error('assoc failed');};
+  // ---------------- topic information (class results used for weighting)
+  var TOPICS=[
+    {id:'indepctx',name:'Independence and the multiplication rule',src:'Test MCQ 7',pct:41.4,tip:'P(A and B) = P(A)·P(B) only works for independent events. Ask: does one event change the chance of the other?'},
+    {id:'sameface',name:'Counting outcomes in a sample space',src:'Test MCQ 8',pct:41.4,tip:'Count favorable outcomes and divide by all equally likely outcomes. “All the same” has more than one favorable outcome.'},
+    {id:'venn',name:'“Only A or only B” (overlapping groups)',src:'Test MCQ 10',pct:48.3,tip:'Subtract the overlap from each group before adding. A Venn diagram makes the pieces visible.'},
+    {id:'twocolors',name:'Two different colors without replacement',src:'FRQ 12(b)',pct:52.9,tip:'Draw the tree, change the denominators after the first pick, and add both paths that give different colors.'},
+    {id:'model',name:'Legitimate probability models',src:'Test MCQ 3',pct:58.6,tip:'Probabilities must add to 1. A probability of 0 means the outcome is impossible, and the outcomes need not be equally likely.'},
+    {id:'assoc',name:'Describing an association from a table',src:'FRQ 11(c)',pct:63.2,tip:'Compare percentages within each group, with specific numbers, instead of raw counts.'},
+    {id:'indep2',name:'Independent events in a row',src:'Test MCQ 6',pct:65.5,tip:'“And” with independent events means multiply. Adding is for “or” with mutually exclusive events.'},
+    {id:'secondstage',name:'Tree diagrams: second-stage probabilities',src:'FRQ 12(a)',pct:65.5,tip:'Without replacement the second-stage probabilities change. Remove the first item, then recount.'},
+    {id:'indeptable',name:'Checking independence with a table',src:'FRQ 13(c)',pct:66.7,tip:'Compare P(E) with P(E | F). If they are equal the events are independent.'},
+    {id:'atleast1',name:'“At least one” (complement rule)',src:'Test MCQ 9',pct:69.0,tip:'P(at least one) = 1 − P(none). P(none) uses (1 − p) for every trial.'},
+    {id:'addition',name:'General addition rule',src:'Test MCQ 5',pct:79.3,tip:'P(A or B) = P(A) + P(B) − P(A and B).'},
+    {id:'sim',name:'Estimating probability from a simulation',src:'Test MCQ 2',pct:89.7,tip:'Count the trials where the event happened and divide by the number of trials.'},
+    {id:'dist',name:'Adding probabilities in a distribution',src:'Test MCQ 4',pct:89.7,tip:'Add the probabilities of every value that fits the event, and watch “at least,” “more than,” and “fewer than.”'},
+    {id:'lln',name:'Long-run relative frequency (law of large numbers)',src:'Test MCQ 1',pct:93.1,tip:'Probability describes the long run. Short runs vary, and the next trial is never “due.”'}];
+  var BYID={};TOPICS.forEach(function(t){BYID[t.id]=t;});
+  var FLOOR=0.08;
+  function weightOf(t){return(100-t.pct)/100+FLOOR;}
+  // choose n topics (weighted without replacement; a second pass allows repeats with new numbers)
+  function pickTopics(R,n,mode,allowed){
+    var pool=TOPICS.filter(function(t){return allowed.indexOf(t.id)>=0;});if(!pool.length)pool=TOPICS.slice();
+    var chosen=[],counts={};
+    while(chosen.length<n){
+      var cand=pool.filter(function(t){return(counts[t.id]||0)<Math.ceil((chosen.length+1)/pool.length)&&(counts[t.id]||0)<2;});
+      if(!cand.length)cand=pool;
+      var w=cand.map(function(t){return mode==='equal'?1:weightOf(t);}),sum=w.reduce(function(a,b){return a+b;},0),x=R.rnd()*sum,idx=0;
+      while(idx<cand.length-1&&x>w[idx]){x-=w[idx];idx++;}
+      var t=cand[idx];chosen.push(t.id);counts[t.id]=(counts[t.id]||0)+1;}
+    return R.shuffle(chosen);}
+  function finish(q,R){
+    var opts=q.options.slice();
+    if(q.mode==='num')opts.sort(function(a,b){return a.v-b.v;});
+    else if(q.mode==='shuffle')opts=R.shuffle(opts);
+    q.options=opts;q.letters='ABCD';q.correctIndex=opts.findIndex(function(o){return o.correct;});
+    q.topic=BYID[q.id];return q;}
+  function makeQuestion(code,index,id){var R=makeRng(code+'|'+index+'|'+id);return finish(T[id](R),R);}
+  function buildSet(code,n,mode,allowed){
+    allowed=allowed||TOPICS.map(function(t){return t.id;});
+    var R=makeRng(code+'|select|'+n+'|'+mode+'|'+allowed.join(','));
+    var ids=pickTopics(R,n,mode,allowed);
+    return ids.map(function(id,i){return makeQuestion(code,i,id);});}
+  return{T:T,TOPICS:TOPICS,BYID:BYID,FLOOR:FLOOR,weightOf:weightOf,makeRng:makeRng,makeQuestion:makeQuestion,buildSet:buildSet,pickTopics:pickTopics};
+})();
+/*GEN-END*/
+
+/*UI-START*/
+var SHOW_TEACHER_NOTES=true;   // set to false to hide the class-results panel from students
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var state={code:'',n:10,mode:'missed',allowed:null,qs:[],i:0,results:[],answered:false,active:false};
+  function randomCode(){var s='';for(var i=0;i<5;i++)s+=CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)];return s;}
+  function show(id){['setup','quiz','results'].forEach(function(s){$(s).classList.toggle('hidden',s!==id);});state.active=(id==='quiz');window.scrollTo(0,0);
+    var h=$(id).querySelector('h2');if(h&&id!=='quiz'){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
+  // ---------- setup screen
+  function buildTopicBox(){var h='';RG.TOPICS.forEach(function(t){h+='<label><input type="checkbox" class="tchk" value="'+t.id+'" checked> '+t.name+'</label>';});$('topicBox').innerHTML=h;}
+  function buildStats(){
+    var tot=RG.TOPICS.reduce(function(a,t){return a+RG.weightOf(t);},0);
+    var h='<tr><th>Topic</th><th>From</th><th>% correct</th><th>Chance weight</th></tr>';
+    RG.TOPICS.forEach(function(t){var w=RG.weightOf(t)/tot*100;h+='<tr><td>'+t.name+'</td><td>'+t.src+'</td><td class="n">'+t.pct.toFixed(1)+'%</td><td><span class="bar" style="width:'+Math.round(w*6)+'px"></span> '+w.toFixed(0)+'%</td></tr>';});
+    $('statsTable').innerHTML=h;}
+  function readSettings(){
+    var mode=document.querySelector('input[name=mode]:checked').value;
+    var allowed=null;
+    if(mode==='choose'){allowed=[].slice.call(document.querySelectorAll('.tchk:checked')).map(function(c){return c.value;});
+      if(!allowed.length){alert('Choose at least one topic.');return null;}}
+    var code=($('code').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!code){code=randomCode();}
+    $('code').value=code;
+    return{code:code,n:parseInt($('nq').value,10),mode:mode==='choose'?'equal':mode,rawMode:mode,allowed:allowed};}
+  function saveSettings(){try{localStorage.setItem('u2p1review',JSON.stringify({n:$('nq').value,mode:document.querySelector('input[name=mode]:checked').value}));}catch(e){}}
+  function loadSettings(){try{var s=JSON.parse(localStorage.getItem('u2p1review')||'null');if(s){$('nq').value=s.n;var r=document.querySelector('input[name=mode][value='+s.mode+']');if(r)r.checked=true;}}catch(e){}}
+  function syncRadios(){document.querySelectorAll('.radios label[id^=lab-]').forEach(function(l){l.classList.toggle('on',l.querySelector('input').checked);});
+    $('topicBox').classList.toggle('hidden',document.querySelector('input[name=mode]:checked').value!=='choose');}
+  // ---------- quiz
+  function startWith(s,forceAllowed){
+    state.code=s.code;state.n=s.n;state.mode=s.mode;state.rawMode=s.rawMode;state.allowed=forceAllowed||s.allowed;
+    state.qs=RG.buildSet(s.code,s.n,s.mode,state.allowed);state.i=0;state.results=[];
+    $('code').value=s.code;show('quiz');renderQ();}
+  function renderQ(){
+    var q=state.qs[state.i];state.answered=false;
+    $('qCount').textContent='Question '+(state.i+1)+' of '+state.qs.length;$('qTopic').textContent=q.topic.name;
+    var pct=Math.round(state.i/state.qs.length*100);$('progBar').style.width=pct+'%';$('prog').setAttribute('aria-valuenow',pct);
+    $('stem').innerHTML=q.stem;$('fig').innerHTML=q.fig||'';$('fig').classList.toggle('hidden',!q.fig);
+    var h='';q.options.forEach(function(o,i){h+='<button type="button" class="opt" data-i="'+i+'"><span class="ltr">'+q.letters[i]+'</span><span class="otext">'+o.text+'</span><span class="mark"></span></button>';});
+    $('opts').innerHTML=h;$('fb').className='feedback hidden';$('fb').innerHTML='';$('nextBtn').disabled=true;
+    $('nextBtn').textContent=(state.i===state.qs.length-1)?'See my results':'Next question';
+    [].forEach.call(document.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){choose(parseInt(b.getAttribute('data-i'),10));});});
+    var first=document.querySelector('.opt');if(first&&state.i>0)$('stem').scrollIntoView({block:'start'});}
+  function choose(i){
+    if(state.answered)return;state.answered=true;var q=state.qs[state.i],o=q.options[i],good=o.correct;
+    state.results.push({id:q.id,topic:q.topic.name,correct:good,chosen:i});
+    [].forEach.call(document.querySelectorAll('.opt'),function(b,k){b.disabled=true;
+      if(k===q.correctIndex){b.classList.add('correct');b.querySelector('.mark').textContent='Correct';}
+      if(k===i&&!good){b.classList.add('wrong');b.querySelector('.mark').textContent='Your choice';}});
+    var fb=$('fb');fb.className='feedback '+(good?'good':'bad');
+    fb.innerHTML=(good?'<h3>Correct!</h3>':'<h3>Not quite. The answer is '+q.letters[q.correctIndex]+'.</h3><p><b>About your choice ('+q.letters[i]+'):</b> '+o.why+'</p>')+'<p><b>How to think about it:</b> '+q.explain+'</p>';
+    $('nextBtn').disabled=false;$('nextBtn').focus();fb.scrollIntoView({block:'nearest'});}
+  function next(){if(!state.answered)return;state.i++;if(state.i<state.qs.length)renderQ();else showResults();}
+  // ---------- results
+  function showResults(){
+    var right=state.results.filter(function(r){return r.correct;}).length,n=state.results.length;
+    $('scoreBig').textContent=right+' / '+n;
+    $('scoreMsg').textContent=right===n?'Perfect! Every answer was correct.':(right/n>=0.8?'Strong work. Look over the ones you missed below.':(right/n>=0.5?'A good start. The topics below are worth another look.':'Keep practicing. Try the missed topics again with new numbers.'));
+    var h='';state.results.forEach(function(r,i){h+='<li><span class="st '+(r.correct?'ok':'no')+'">'+(r.correct?'✓ Right':'✗ Missed')+'</span><span>'+(i+1)+'. '+r.topic+'</span></li>';});
+    $('resList').innerHTML=h;
+    var missed=[],seen={};state.results.forEach(function(r){if(!r.correct&&!seen[r.id]){seen[r.id]=1;missed.push(r.id);}});
+    var rv='';if(missed.length){rv='<h2 style="margin-top:14px;font-size:20px">Topics to revisit</h2><ul class="toplist">';missed.forEach(function(id){var t=RG.BYID[id];rv+='<li><span><b>'+t.name+'.</b> <span class="tip">'+t.tip+'</span></span></li>';});rv+='</ul>';}
+    $('revisit').innerHTML=rv;$('againMissed').classList.toggle('hidden',!missed.length);state.missed=missed;
+    $('progBar').style.width='100%';show('results');}
+  // ---------- print version
+  function strip(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent||'';}
+  function printSet(s){
+    var qs=RG.buildSet(s.code,s.n,s.mode,s.allowed),h='<h1>Unit 2, Part I Review</h1><p>Name: ______________________________ &nbsp; Set code: <b>'+s.code+'</b></p><p><i>Circle the best answer. Show any work in the margin.</i></p>';
+    qs.forEach(function(q,i){h+='<div class="pq"><div class="stem"><b>'+(i+1)+'.</b> '+q.stem.replace(/^<p>/,'').replace(/<\/p>$/,'')+'</div>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+'<ol>';
+      q.options.forEach(function(o){h+='<li>'+o.text+'</li>';});h+='</ol></div>';});
+    h+='<div class="key"><h1>Answer key (set code '+s.code+')</h1><ol>';
+    qs.forEach(function(q){h+='<li><b>'+q.letters[q.correctIndex]+'.</b> '+q.topic.name+'. '+q.explain+'</li>';});h+='</ol></div>';
+    $('printArea').innerHTML=h;window.print();}
+  // ---------- wiring
+  function init(){
+    buildTopicBox();loadSettings();syncRadios();$('code').value=randomCode();
+    if(SHOW_TEACHER_NOTES){buildStats();$('teacherNotes').classList.remove('hidden');}
+    document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){syncRadios();saveSettings();});});
+    $('nq').addEventListener('change',saveSettings);
+    $('newCode').addEventListener('click',function(){$('code').value=randomCode();$('code').focus();});
+    $('start').addEventListener('click',function(){var s=readSettings();if(s){saveSettings();startWith(s);}});
+    $('printSetup').addEventListener('click',function(){var s=readSettings();if(s)printSet(s);});
+    $('nextBtn').addEventListener('click',next);
+    $('quitBtn').addEventListener('click',function(){show('setup');});
+    $('toSetup').addEventListener('click',function(){$('code').value=randomCode();show('setup');});
+    $('againNew').addEventListener('click',function(){var s={code:randomCode(),n:state.n,mode:state.mode,rawMode:state.rawMode,allowed:state.allowed};startWith(s);});
+    $('againMissed').addEventListener('click',function(){var m=state.missed||[];if(!m.length)return;
+      var n=Math.min(10,Math.max(m.length,5));   // 5 to 10 questions, repeating the missed topics with new numbers
+      state.code=randomCode();state.n=n;state.mode='equal';state.rawMode='choose';state.allowed=m;
+      state.qs=RG.buildSet(state.code,n,'equal',m);state.i=0;state.results=[];$('code').value=state.code;show('quiz');renderQ();});
+    $('printRes').addEventListener('click',function(){printSet({code:state.code,n:state.n,mode:state.mode,allowed:state.allowed});});
+    document.addEventListener('keydown',function(e){
+      if(!state.active||e.ctrlKey||e.metaKey||e.altKey)return;var tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+      var k=e.key.toLowerCase(),idx='abcd'.indexOf(k);
+      if(idx>=0&&!state.answered){choose(idx);e.preventDefault();}
+      else if(e.key==='Enter'&&state.answered&&tag!=='BUTTON'){next();e.preventDefault();}});
+  }
+  init();
+  window.__review={state:state};
+})();
+/*UI-END*/
+
+</script>
+</body>
+</html>
