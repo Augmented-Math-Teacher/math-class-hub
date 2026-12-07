@@ -1,0 +1,477 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Quadratic Calculator Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header with part tabs; two columns (work area + graph) that stack on phones.
+   Palette: teal accent for the student's own work, orange for the car, green/red only for check results. */
+:root{
+  --bg:#f4f6f3; --panel:#ffffff; --fg:#17211c; --muted:#5a6760; --line:#d3dad2; --grid:#e4e9e2;
+  --accent:#0b7a6b; --accent-ink:#ffffff; --car:#c2410c; --good:#17803a; --good-bg:#e4f5ea; --bad:#b42318; --bad-bg:#fdeceb; --warn-bg:#fff6e0;
+  --a:#c0267a; --b:#b45309; --c:#1a7f37;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-body:"Inter","Segoe UI",system-ui,sans-serif; --font-math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a16; --panel:#16251f; --fg:#e8f0ea; --muted:#9db0a5; --line:#2a3d35; --grid:#22342d;
+  --accent:#4fd8c0; --accent-ink:#06231d; --car:#ff9a4d; --good:#62d68b; --good-bg:#12301f; --bad:#ff8577; --bad-bg:#3a1b19; --warn-bg:#33290f;
+  --a:#ff7fc0; --b:#ffb86b; --c:#6fe08f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a16; --panel:#16251f; --fg:#e8f0ea; --muted:#9db0a5; --line:#2a3d35; --grid:#22342d;
+  --accent:#4fd8c0; --accent-ink:#06231d; --car:#ff9a4d; --good:#62d68b; --good-bg:#12301f; --bad:#ff8577; --bad-bg:#3a1b19; --warn-bg:#33290f;
+  --a:#ff7fc0; --b:#ffb86b; --c:#6fe08f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.45;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(22px,3.2vw,32px);letter-spacing:-.01em}
+h2{font-size:20px} h3{font-size:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
+header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:600 15px var(--font-body);padding:9px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.sub button{font:500 14px var(--font-body);padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.sub button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.sub button:disabled{opacity:.55;cursor:not-allowed}
+.streak{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:block}
+.dots i.on{background:var(--good);border-color:var(--good)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card+.card{margin-top:12px}
+.sticky{position:sticky;top:10px}
+.lead{font-size:16px;margin:0 0 8px}
+.math{font-family:var(--font-math);font-size:1.15em}
+table.pts{border-collapse:collapse;margin:6px 0 2px}
+table.pts th,table.pts td{border:1px solid var(--line);padding:5px 12px;text-align:center;font-variant-numeric:tabular-nums}
+table.pts th{background:var(--grid);font-weight:600;font-size:14px}
+.rows{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px 8px;align-items:center;margin:8px 0;max-width:480px}
+.rows .h{font-size:13px;color:var(--muted);text-align:center;font-weight:600}
+.rows .eq{color:var(--muted);text-align:center}
+input[type=text]{width:100%;min-width:0;font:500 16px var(--font-body);padding:8px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);text-align:center;font-variant-numeric:tabular-nums}
+input[type=text]:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+input.bad{border-color:var(--bad);background:var(--bad-bg)} input.good{border-color:var(--good);background:var(--good-bg)}
+.abc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
+.abc label{display:flex;align-items:center;gap:6px;font-family:var(--font-math);font-size:19px}
+.abc input{width:104px}
+.ca{color:var(--a);font-weight:700}.cb{color:var(--b);font-weight:700}.cc{color:var(--c);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font:600 15px var(--font-body);padding:9px 16px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.fb{margin-top:10px;border-radius:8px;padding:10px 12px;font-size:15px;border:1px solid var(--line);background:var(--grid)}
+.fb:empty{display:none}
+.fb.ok{background:var(--good-bg);border-color:var(--good);color:var(--fg)}
+.fb.no{background:var(--bad-bg);border-color:var(--bad)}
+.fb ul{margin:4px 0 0;padding-left:20px}.fb li{margin:2px 0}
+.fb b.t{display:block;margin-bottom:2px}
+canvas{display:block;width:100%;aspect-ratio:5/4;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+.step{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.step:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.step.locked{opacity:.5}
+.step h3{display:flex;gap:8px;align-items:center}
+.step h3 span.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:13px}
+.step.done h3 span.n{background:var(--good);color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-size:15px}
+.pick label{display:flex;gap:6px;align-items:center}
+.vt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-family:var(--font-math);font-size:19px}
+.vt input{width:96px}
+.locked-msg{padding:10px 12px;border:1.5px dashed var(--line);border-radius:8px;color:var(--muted);font-size:15px}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;background:transparent;border:0;border-radius:0;aspect-ratio:auto}
+#cheer{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:51;background:var(--panel);border:2px solid var(--good);color:var(--fg);padding:12px 22px;border-radius:12px;font:700 22px var(--font-display);text-align:center}
+.sr{position:absolute;left:-9999px}
+</style>
+
+<div class="wrap">
+<header>
+  <div><h1>Quadratic Calculator Lab</h1><p>Use your calculator. This page checks your work and never gives the answer.</p></div>
+  <div class="tabs" role="tablist" aria-label="Parts">
+    <button class="tab" role="tab" id="tab-p1" aria-selected="true" data-part="p1">Part 1 · Find the equation</button>
+    <button class="tab" role="tab" id="tab-p2" aria-selected="false" data-part="p2">Part 2 · Solve for x</button>
+    <button class="tab" role="tab" id="tab-p3" aria-selected="false" data-part="p3">Part 3 · Put it together</button>
+  </div>
+</header>
+
+<div class="streak" aria-live="polite"><span id="streakLabel">Correct in a row:</span><span class="dots" id="dots"></span><span id="streakNote"></span></div>
+<div style="height:10px"></div>
+
+<!-- ============ PART 1 ============ -->
+<section id="p1">
+  <div class="sub" role="group" aria-label="Part 1 method">
+    <button id="m-ply" aria-pressed="true">PlySmlt2 solver</button>
+    <button id="m-reg" aria-pressed="false">Quadratic regression</button>
+    <button id="m-car" aria-pressed="false">Car jump</button>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card" id="p1card">
+        <p class="lead" id="p1lead"></p>
+        <table class="pts" id="p1pts"></table>
+        <div id="plyBox">
+          <p class="note" style="margin-top:8px">PlySmlt2: Simult Eqn Solver, 3 equations. Each point gives one row: the <span class="ca">x²</span> value, the <span class="cb">x</span> value, a <span class="cc">1</span>, then the y-value.</p>
+          <div class="rows" id="plyRows"></div>
+        </div>
+        <div id="regBox" hidden><p class="note">Enter the x-values in L1 and the y-values in L2, then run QuadReg.</p></div>
+        <p class="note" style="margin-top:8px">Your quadratic:</p>
+        <div class="abc" id="abc1">
+          <span class="math">y =</span>
+          <label><input type="text" id="a1" inputmode="decimal" autocomplete="off" aria-label="a"><span class="ca">x²</span></label>
+          <label>+ <input type="text" id="b1" inputmode="decimal" autocomplete="off" aria-label="b"><span class="cb">x</span></label>
+          <label>+ <input type="text" id="c1" inputmode="decimal" autocomplete="off" aria-label="c"></label>
+        </div>
+        <div class="btns"><button class="btn" id="chk1">Check my work</button><button class="btn ghost" id="new1">New problem</button></div>
+        <div class="fb" id="fb1" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card" id="carBox" hidden>
+        <p class="lead" id="carLead"></p>
+        <table class="pts" id="carPts"></table>
+        <p class="note">Use either calculator method. Then run your car.</p>
+        <div class="abc">
+          <span class="math">y =</span>
+          <label><input type="text" id="ac" inputmode="decimal" autocomplete="off" aria-label="a"><span class="ca">x²</span></label>
+          <label>+ <input type="text" id="bc" inputmode="decimal" autocomplete="off" aria-label="b"><span class="cb">x</span></label>
+          <label>+ <input type="text" id="cc" inputmode="decimal" autocomplete="off" aria-label="c"></label>
+        </div>
+        <div class="btns"><button class="btn" id="chkC">Check my work</button><button class="btn ghost" id="runC">Run with chair</button><button class="btn ghost" id="runC2">Run without chair</button><button class="btn ghost" id="newC">New jump</button></div>
+        <div class="fb" id="fbC" role="status" aria-live="polite"></div>
+      </div>
+      <div class="locked-msg" id="carLock" hidden>Get one problem correct in PlySmlt2 or regression to unlock the car jump.</div>
+    </div>
+    <div class="sticky"><canvas id="cv1" aria-label="Graph of your equation and the three points"></canvas><p class="note">Your curve is drawn as you type. It should pass through all three points.</p></div>
+  </div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section id="p2" hidden>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <p class="lead" id="p2lead"></p>
+        <p class="math" id="p2eq" style="font-size:22px;margin:4px 0 8px"></p>
+        <p class="note">Use the method from class: formula, graph (intersect) or PlySmlt2. <span id="p2round"></span></p>
+        <div class="abc" id="p2in">
+          <label><span id="p2v1" class="math">x₁ =</span><input type="text" id="s1" inputmode="decimal" autocomplete="off"></label>
+          <label><span id="p2v2" class="math">x₂ =</span><input type="text" id="s2" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <div class="pick" id="p2none"><label><input type="checkbox" id="none"> There is no real solution</label></div>
+        <div class="pick" id="p2keep"><span id="keepQ"></span>
+          <label><input type="checkbox" id="k1"> <span id="k1l">x₁ makes sense</span></label>
+          <label><input type="checkbox" id="k2"> <span id="k2l">x₂ makes sense</span></label>
+        </div>
+        <div class="btns"><button class="btn" id="chk2">Check my work</button><button class="btn ghost" id="new2">New problem</button></div>
+        <div class="fb" id="fb2" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="sticky"><canvas id="cv2" aria-label="Graph of the path and the cup height"></canvas><p class="note" id="p2note">After you check, your answers are marked on the graph. A correct solution sits where the path crosses the dashed line.</p></div>
+  </div>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section id="p3" hidden>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <p class="lead" id="p3lead"></p>
+        <table class="pts" id="p3pts"></table>
+        <div class="step" id="st1"><h3><span class="n">1</span>Find the equation</h3>
+          <div class="abc"><span class="math">y =</span>
+            <label><input type="text" id="a3" inputmode="decimal" autocomplete="off" aria-label="a"><span class="ca">x²</span></label>
+            <label>+ <input type="text" id="b3" inputmode="decimal" autocomplete="off" aria-label="b"><span class="cb">x</span></label>
+            <label>+ <input type="text" id="c3" inputmode="decimal" autocomplete="off" aria-label="c"></label></div>
+          <p class="note">Enter at least four digits after the decimal point for a, so your curve lands on the points.</p>
+          <div class="btns"><button class="btn" id="chk31">Check equation</button></div><div class="fb" id="fb31" role="status" aria-live="polite"></div></div>
+        <div class="step locked" id="st2"><h3><span class="n">2</span>Find the vertex (the highest point)</h3>
+          <div class="vt">( <input type="text" id="vx" inputmode="decimal" autocomplete="off" aria-label="vertex x"> , <input type="text" id="vy" inputmode="decimal" autocomplete="off" aria-label="vertex y"> )</div>
+          <p class="note">Round to the nearest tenth.</p>
+          <div class="btns"><button class="btn" id="chk32" disabled>Check vertex</button></div><div class="fb" id="fb32" role="status" aria-live="polite"></div></div>
+        <div class="step locked" id="st3"><h3><span class="n">3</span>Where does the cup go?</h3>
+          <p class="lead" id="p3cup" style="margin:6px 0"></p>
+          <div class="vt">x = <input type="text" id="cx" inputmode="decimal" autocomplete="off" aria-label="cup x"> cm</div>
+          <p class="note">Solve with any method, then choose the solution that makes sense. Round to the nearest tenth.</p>
+          <div class="btns"><button class="btn" id="chk33" disabled>Check cup location</button></div><div class="fb" id="fb33" role="status" aria-live="polite"></div></div>
+        <div class="step locked" id="st4"><h3><span class="n">4</span>Run the car</h3>
+          <p class="note" style="margin-top:6px">The cart goes at your cup location. The car follows the real path.</p>
+          <div class="btns"><button class="btn" id="run3" disabled>Run the car</button><button class="btn ghost" id="new3">New problem</button></div><div class="fb" id="fb34" role="status" aria-live="polite"></div></div>
+      </div>
+    </div>
+    <div class="sticky"><canvas id="cv3" aria-label="Graph of the jump, chair and cart"></canvas><p class="note">Your curve is drawn as you type in step 1.</p></div>
+  </div>
+</section>
+</div>
+<canvas id="fw" aria-hidden="true"></canvas>
+<div id="cheer" hidden role="status">5 in a row!</div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const M="−";
+function num(s){ s=String(s==null?"":s).trim().replace(/−/g,"-").replace(/,/g,""); if(!s) return NaN;
+  if(/^-?\d*\.?\d+\s*\/\s*-?\d*\.?\d+$/.test(s)){const p=s.split("/");return parseFloat(p[0])/parseFloat(p[1]);}
+  if(!/^-?\d*\.?\d*(e-?\d+)?$/i.test(s)||s==="-"||s===".") return NaN; return parseFloat(s); }
+const sh=(v,d=3)=>{ const t=+(+v).toFixed(d); return (t<0?M:"")+Math.abs(t); };
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f3=(a,b,c)=>x=>a*x*x+b*x+c;
+function coefs(P){ // exact parabola through 3 points
+  const [[x1,y1],[x2,y2],[x3,y3]]=P; const d=(x1-x2)*(x1-x3)*(x2-x3);
+  const a=(x3*(y2-y1)+x2*(y1-y3)+x1*(y3-y2))/d;
+  const b=(x3*x3*(y1-y2)+x2*x2*(y3-y1)+x1*x1*(y2-y3))/d;
+  const c=(x2*x3*(x2-x3)*y1+x3*x1*(x3-x1)*y2+x1*x2*(x1-x2)*y3)/d; return {a,b,c}; }
+function roots(a,b,c){ const d=b*b-4*a*c; if(d<0) return null; const s=Math.sqrt(d); return [(-b-s)/(2*a),(-b+s)/(2*a)].sort((u,v)=>u-v); }
+function poly(a,b,c,d=4){ const t=(v,x,first)=>{ if(Math.abs(v)<1e-12) return ""; const ab=Math.abs(+v.toFixed(d)); const n=(ab===1&&x)?"":String(ab);
+  return first?((v<0?M:"")+n+x):((v<0?" "+M+" ":" + ")+n+x); }; let s=t(a,"x²",true); s+=t(b,"x",!s); s+=t(c,"",!s); return s||"0"; }
+
+/* ---------- plot ---------- */
+function niceStep(r){ const raw=r/6, p=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/p; return (m<1.5?1:m<3?2:m<7?5:10)*p; }
+function plot(cv,o){
+  const dpr=Math.min(window.devicePixelRatio||1,2), r=cv.getBoundingClientRect(), w=Math.max(r.width,50), h=Math.max(r.height,50);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+  const ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  const pl=40,pb=24,pt=10,pr=12, W=w-pl-pr, H=h-pt-pb; let {xmin,xmax,ymin,ymax}=o;
+  let sx=W/(xmax-xmin), sy=H/(ymax-ymin);
+  if(o.square){ const s=Math.min(sx,sy), cx=(xmin+xmax)/2, cy=(ymin+ymax)/2; xmin=cx-W/s/2; xmax=cx+W/s/2; ymin=cy-H/s/2; ymax=cy+H/s/2; sx=sy=s; }
+  const X=x=>pl+(x-xmin)*sx, Y=y=>pt+H-(y-ymin)*sy;
+  const fg=css("--fg"), mu=css("--muted"), gr=css("--grid"), ln=css("--line");
+  ctx.save(); ctx.beginPath(); ctx.rect(pl,pt,W,H); ctx.clip();
+  const gx=niceStep(xmax-xmin), gy=niceStep(ymax-ymin);
+  ctx.lineWidth=1; ctx.strokeStyle=gr; ctx.beginPath();
+  for(let x=Math.ceil(xmin/gx)*gx;x<=xmax;x+=gx){ctx.moveTo(X(x),pt);ctx.lineTo(X(x),pt+H);}
+  for(let y=Math.ceil(ymin/gy)*gy;y<=ymax;y+=gy){ctx.moveTo(pl,Y(y));ctx.lineTo(pl+W,Y(y));} ctx.stroke();
+  ctx.strokeStyle=mu; ctx.lineWidth=1.5; ctx.beginPath();
+  if(xmin<0&&xmax>0){ctx.moveTo(X(0),pt);ctx.lineTo(X(0),pt+H);} if(ymin<0&&ymax>0){ctx.moveTo(pl,Y(0));ctx.lineTo(pl+W,Y(0));} ctx.stroke();
+  if(o.under) o.under(ctx,X,Y);
+  (o.hlines||[]).forEach(L=>{ctx.save();ctx.strokeStyle=L.color;ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(pl,Y(L.y));ctx.lineTo(pl+W,Y(L.y));ctx.stroke();ctx.restore();});
+  (o.curves||[]).forEach(C=>{ ctx.save(); ctx.strokeStyle=C.color; ctx.lineWidth=C.width||3; if(C.dash) ctx.setLineDash(C.dash); ctx.beginPath(); let on=false;
+    const x0=Math.max(xmin,C.from===undefined?xmin:C.from), x1=Math.min(xmax,C.to===undefined?xmax:C.to);
+    for(let i=0;i<=320;i++){ const x=x0+(x1-x0)*i/320, y=C.f(x); if(!isFinite(y)){on=false;continue;} on?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)); on=true; } ctx.stroke(); ctx.restore(); });
+  if(o.over) o.over(ctx,X,Y);
+  ctx.restore();
+  ctx.fillStyle=mu; ctx.font="11px Inter,system-ui,sans-serif"; ctx.textAlign="center";
+  for(let x=Math.ceil(xmin/gx)*gx;x<=xmax;x+=gx) ctx.fillText(sh(x,2),X(x),h-8);
+  ctx.textAlign="right"; for(let y=Math.ceil(ymin/gy)*gy;y<=ymax;y+=gy) ctx.fillText(sh(y,2),pl-5,Y(y)+4);
+  (o.pts||[]).forEach(p=>{ if(p.x<xmin||p.x>xmax) return; ctx.fillStyle=p.color||css("--fg"); ctx.strokeStyle=css("--panel"); ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(p.x),Y(p.y),5.5,0,7); ctx.fill(); ctx.stroke();
+    if(p.label){ ctx.fillStyle=fg; ctx.font="600 12px Inter,system-ui,sans-serif"; ctx.textAlign=p.left?"right":"left"; ctx.fillText(p.label,X(p.x)+(p.left?-9:9),Y(p.y)-8);} });
+}
+
+/* ---------- streaks + fireworks ---------- */
+const streak={p1:0,p2:0,p3:0}; let part="p1";
+function dots(){ $("#dots").innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<streak[part]?"on":""}"></i>`).join(""); $("#streakNote").textContent=streak[part]+" of 5"; }
+function right(p){ streak[p]++; if(streak[p]>=5){ streak[p]=5; dots(); celebrate(); setTimeout(()=>{streak[p]=0;dots();},2600);} else dots(); }
+function wrong(p){ streak[p]=0; dots(); }
+let fwRaf=null;
+function celebrate(){
+  const cv=$("#fw"), ctx=cv.getContext("2d"), dpr=Math.min(window.devicePixelRatio||1,2); const W=innerWidth,H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cheer=$("#cheer"); cheer.hidden=false; setTimeout(()=>cheer.hidden=true,2800);
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; const parts=[]; const cols=["#ff5d73","#ffc247","#4fd8c0","#7aa7ff","#ff8c42","#c77dff"]; let t=0,burst=0;
+  function boom(){ const cx=W*(.15+Math.random()*.7), cy=H*(.12+Math.random()*.4), col=pick(cols); const n=reduce?18:60; for(let i=0;i<n;i++){ const a=Math.PI*2*i/n, s=2+Math.random()*4.5; parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,col}); } }
+  cancelAnimationFrame(fwRaf);
+  (function loop(){ t++; if(t%16===1&&burst<(reduce?3:9)){boom();burst++;}
+    ctx.clearRect(0,0,W,H); for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.vx*=.985; p.life-=.011; if(p.life>0){ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill();} }
+    ctx.globalAlpha=1; if(t<190) fwRaf=requestAnimationFrame(loop); else ctx.clearRect(0,0,W,H); })();
+}
+
+/* ---------- generators ---------- */
+function genPoly(){
+  const x0=Math.random()<.5;
+  for(let k=0;k<500;k++){
+    const a=pick([1,2,3,-1,-2,-3,.5,-.5,.25,-.25,1.5,-1.5]), b=ri(-8,8), c=ri(-10,10); const xs=x0?[0]:[]; while(xs.length<3){const x=ri(-6,8); if(!xs.includes(x)) xs.push(x);} xs.sort((p,q)=>p-q);
+    const ys=xs.map(x=>a*x*x+b*x+c); if(ys.some(y=>Math.abs(y-Math.round(y))>1e-9||Math.abs(y)>40)) continue; if(new Set(ys).size<2) continue;
+    return {a,b,c,pts:xs.map((x,i)=>[x,Math.round(ys[i])]),x0}; }
+}
+function genJump(){ // launch at x=0, chair seat at 48, floor at 0
+  for(let k=0;k<500;k++){
+    const c=+(84+Math.random()*14).toFixed(1), x1=+(118+Math.random()*30).toFixed(1), x2=+(160+Math.random()*30).toFixed(1);
+    if(x2-x1<22) continue; const P=[[0,c],[x1,48],[x2,0]]; const q=coefs(P); if(q.a>=0) continue; const vx=-q.b/(2*q.a); if(vx<20||vx>x1-25) continue;
+    return {P,q,c,x1,x2,vx,top:q.c-q.b*q.b/(4*q.a)}; }
+}
+function genCup(){
+  for(let k=0;k<500;k++){
+    const a=pick([-.005,-.005,-.01,-.0075,-.004]), vx=ri(25,60), c=pick([80,85,90,95,100]), b=-2*a*vx, top=c-b*b/(4*a); const cart=pick([60,65,70,75]), cup=5, H=cart+cup;
+    if(H>=c-5||H<=52) continue; return {a,b,c,cart,cup,H,top,vx}; }
+}
+
+/* ---------- common checks ---------- */
+function fieldNums(ids){ return ids.map(i=>num($("#"+i).value)); }
+function userCurve(ids){ const v=fieldNums(ids); if(v.every(isNaN)) return null; if(v.some(x=>!isNaN(x))&&v.every(x=>!isNaN(x)||$("#"+ids[v.indexOf(x)]).value.trim()==="")){ return {a:isNaN(v[0])?0:v[0],b:isNaN(v[1])?0:v[1],c:isNaN(v[2])?0:v[2]}; } return null; }
+function missFeedback(P,u,tol,ptNames){
+  const f=f3(u.a,u.b,u.c), msgs=[]; let miss=0, near=true;
+  P.forEach((p,i)=>{ const yh=f(p[0]); if(Math.abs(yh-p[1])>tol){ miss++; if(Math.abs(yh-p[1])>1.5) near=false; msgs.push(`${ptNames(i)}: your curve gives y = ${sh(yh,2)} at x = ${sh(p[0],1)}, but the point has a different y-value.`); } });
+  const extra=[]; if(miss===P.length) extra.push("Check the sign of each value you copied from the calculator."); else if(miss>0&&P[0][0]===0&&Math.abs(f(0)-P[0][1])>tol) extra.push("The point with x = 0 tells you c directly.");
+  if(miss>0&&near) extra.push("You are very close. Use more decimal places.");
+  return {miss,msgs:msgs.concat(extra)};
+}
+const esc=s=>s;
+function show(el,ok,title,list){ el.className="fb "+(ok?"ok":"no"); el.innerHTML=`<b class="t">${title}</b>`+(list&&list.length?"<ul>"+list.map(x=>`<li>${x}</li>`).join("")+"</ul>":""); }
+const markInputs=(ids,cls)=>ids.forEach(i=>{const e=$("#"+i); e.classList.remove("good","bad"); if(cls) e.classList.add(cls);});
+
+/* ================= PART 1 ================= */
+let m1="ply", P1=null, p1done=false, p1correct=0, p1res=null; const unlockHash=location.hash==="#unlock";
+function winFor(P,q,pad){ const xs=P.map(p=>p[0]); let xmin=Math.min(...xs)-1.5,xmax=Math.max(...xs)+1.5; if(xmax-xmin<8){const m=(xmin+xmax)/2;xmin=m-4;xmax=m+4;}
+  let ymin=Infinity,ymax=-Infinity; for(let i=0;i<=60;i++){const y=f3(q.a,q.b,q.c)(xmin+(xmax-xmin)*i/60); ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);} P.forEach(p=>{ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);}); const py=(ymax-ymin)*.12+2; return {xmin,xmax,ymin:ymin-py,ymax:ymax+py}; }
+function newP1(){
+  P1=genPoly(); p1done=false; p1res=null; $("#fb1").className="fb"; $("#fb1").innerHTML=""; markInputs(["a1","b1","c1"],null);
+  ["a1","b1","c1"].forEach(i=>$("#"+i).value=""); $$("#plyRows input").forEach(e=>{e.value="";e.classList.remove("good","bad");});
+  $("#chk1").disabled=false;
+  $("#p1lead").innerHTML=m1==="ply"?"Here are three points on a parabola. Set up the PlySmlt2 equations, solve, then enter the quadratic.":"Here are three points on a parabola. Run quadratic regression, then enter the quadratic.";
+  $("#p1pts").innerHTML="<tr><th></th>"+P1.pts.map((p,i)=>`<th>${m1==="ply"?"Point "+(i+1):(i===0?"":"")+"Point "+(i+1)}</th>`).join("")+"</tr><tr><th>x</th>"+P1.pts.map(p=>`<td>${sh(p[0],0)}</td>`).join("")+"</tr><tr><th>y</th>"+P1.pts.map(p=>`<td>${sh(p[1],0)}</td>`).join("")+"</tr>";
+  draw1(); }
+function buildRows(){ let h='<span></span><span class="h ca">x² (a)</span><span class="h cb">x (b)</span><span class="h cc">1 (c)</span><span class="h">y</span>';
+  for(let i=0;i<3;i++){ h+=`<span class="h">Row ${i+1}</span>`; for(let j=0;j<4;j++) h+=`<input type="text" id="r${i}${j}" inputmode="decimal" autocomplete="off" aria-label="Row ${i+1} column ${j+1}">`; } $("#plyRows").innerHTML=h; $$("#plyRows input").forEach(e=>e.addEventListener("input",()=>e.classList.remove("good","bad"))); }
+function draw1(){ if(!P1) return; const q=coefs(P1.pts), W=winFor(P1.pts,q); const u=userCurve(["a1","b1","c1"]);
+  const col=p1res===true?css("--good"):p1res===false?css("--bad"):css("--accent");
+  plot($("#cv1"),{...W,curves:u?[{f:f3(u.a,u.b,u.c),color:col,width:3.5,dash:p1res===false?[7,5]:null}]:[],pts:P1.pts.map(p=>({x:p[0],y:p[1],color:css("--car"),label:`(${sh(p[0],0)}, ${sh(p[1],0)})`}))}); }
+function check1(){
+  if(p1done) return; const u0=fieldNums(["a1","b1","c1"]); const msgs=[]; let rowsOk=true;
+  if(m1==="ply"){ const names=["x² entry","x entry","constant (the 1)","y-value"];
+    for(let i=0;i<3;i++){ const got=[0,1,2,3].map(j=>num($(`#r${i}${j}`).value)), p=P1.pts[i], exp=[p[0]*p[0],p[0],1,p[1]];
+      if(got.some(isNaN)){ rowsOk=false; msgs.push(`Row ${i+1}: fill in all four boxes.`); [0,1,2,3].forEach(j=>$(`#r${i}${j}`).classList.toggle("bad",isNaN(got[j]))); continue; }
+      const bad=[0,1,2,3].filter(j=>Math.abs(got[j]-exp[j])>1e-6); [0,1,2,3].forEach(j=>{const e=$(`#r${i}${j}`);e.classList.remove("good","bad");e.classList.add(bad.includes(j)?"bad":"good");});
+      if(bad.length===1){ rowsOk=false; msgs.push(`Row ${i+1} uses Point ${i+1}: the ${names[bad[0]]} is off.`); }
+      else if(bad.length>1){ rowsOk=false; msgs.push(`Row ${i+1} uses Point ${i+1}: ${bad.length} entries are off. Put the point into <span class="math">ax² + bx + c = y</span>.`); } } }
+  let curveOk=false;
+  if(u0.some(isNaN)) msgs.push("Enter a, b and c for your quadratic.");
+  else { const r=missFeedback(P1.pts,{a:u0[0],b:u0[1],c:u0[2]},0.06,i=>`Point ${i+1}`); curveOk=r.miss===0; if(!curveOk) msgs.push(...r.msgs); else if(m1==="ply"&&!rowsOk) msgs.push("Your quadratic is right, but fix the rows above."); }
+  p1res=curveOk&&rowsOk; markInputs(["a1","b1","c1"],curveOk?"good":"bad"); const el=$("#fb1");
+  if(p1res){ p1done=true; p1correct++; show(el,true,"Correct. Your curve goes through all three points.",[]); $("#chk1").disabled=true; right("p1"); updateLock(); }
+  else { show(el,false,"Not yet. Look at these:",msgs); wrong("p1"); } draw1(); }
+
+/* ---------- car jump (Part 1) ---------- */
+let J=null, carAnim=null, carRaf=null;
+function newJump(){ J=genJump(); stopCar(); carAnim=null; $("#fbC").className="fb"; $("#fbC").innerHTML=""; ["ac","bc","cc"].forEach(i=>$("#"+i).value=""); markInputs(["ac","bc","cc"],null);
+  $("#carLead").innerHTML="A car leaves the table at height "+sh(J.c,1)+" cm. It lands on a chair seat (48 cm high) and, in a second run with no chair, on the floor. All numbers are in cm.";
+  $("#carPts").innerHTML="<tr><th></th><th>Launch</th><th>Chair seat</th><th>Floor</th></tr><tr><th>x</th><td>0</td><td>"+sh(J.x1,1)+"</td><td>"+sh(J.x2,1)+"</td></tr><tr><th>y</th><td>"+sh(J.c,1)+"</td><td>48</td><td>0</td></tr>"; drawCar(); }
+function boxes(){ return {chair:{x1:J.x1-12,x2:J.x1+12,top:48}}; }
+function simulate(f,o){ // returns {path end}
+  let px=0,py=f(0); const step=.25;
+  for(let x=step;x<=420;x+=step){ const y=f(x), desc=y<py;
+    if(o.cart&&desc){ const c=o.cart, H=c.h+c.cup; if(py>H&&y<=H&&Math.abs(x-c.x)<=c.cupHalf) return {x,y:H,end:"cup"}; }
+    for(const bx of [o.cart&&{x1:o.cart.x-14,x2:o.cart.x+14,top:o.cart.h,name:"cart"},o.chair&&{x1:o.chair.x-12,x2:o.chair.x+12,top:o.chair.seat,name:"chair"}]){ if(!bx) continue;
+      if(x>=bx.x1&&x<=bx.x2&&y<=bx.top&&desc){ return px<bx.x1?{x:bx.x1,y,end:bx.name+"side"}:{x,y:bx.top,end:bx.name}; } }
+    if(y<=0&&x>2) return {x,y:0,end:"floor"}; px=x;py=y; }
+  return {x:420,y:0,end:"away"}; }
+function carView(){ return {xmin:-50,xmax:205,ymin:-8,ymax:128,square:true}; }
+function sceneUnder(c0,chair,cart,tbl){ return (ctx,X,Y)=>{ ctx.fillStyle="#b9824a"; ctx.fillRect(X(-50),Y(tbl),X(0)-X(-50),Y(tbl-4)-Y(tbl)); ctx.fillRect(X(-45),Y(tbl-4),X(-40)-X(-45),Y(0)-Y(tbl-4));
+  if(chair){ ctx.fillStyle="#5b7fa8"; ctx.fillRect(X(chair.x-12),Y(chair.seat),X(chair.x+12)-X(chair.x-12),Y(chair.seat-3)-Y(chair.seat)); ctx.fillRect(X(chair.x-11),Y(chair.seat-3),X(chair.x-8)-X(chair.x-11),Y(0)-Y(chair.seat-3)); ctx.fillRect(X(chair.x+8),Y(chair.seat-3),X(chair.x+11)-X(chair.x+8),Y(0)-Y(chair.seat-3)); }
+  if(cart){ ctx.fillStyle="#8a97a6"; ctx.fillRect(X(cart.x-14),Y(cart.h),X(cart.x+14)-X(cart.x-14),Y(0)-Y(cart.h)); ctx.fillStyle="#6f7c8b"; ctx.fillRect(X(cart.x-16),Y(cart.h),X(cart.x+16)-X(cart.x-16),Y(cart.h-3)-Y(cart.h));
+    ctx.strokeStyle=css("--fg"); ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(X(cart.x-cart.cupHalf-1),Y(cart.h+cart.cup)); ctx.lineTo(X(cart.x-cart.cupHalf+1),Y(cart.h)); ctx.lineTo(X(cart.x+cart.cupHalf-1),Y(cart.h)); ctx.lineTo(X(cart.x+cart.cupHalf+1),Y(cart.h+cart.cup)); ctx.stroke(); } }; }
+function carDot(ctx,X,Y,x,y){ ctx.fillStyle=css("--car"); ctx.beginPath(); ctx.arc(X(x),Y(y)-7,9,0,7); ctx.fill(); ctx.fillStyle=css("--panel"); ctx.beginPath(); ctx.arc(X(x)-5,Y(y)+1,3,0,7); ctx.arc(X(x)+5,Y(y)+1,3,0,7); ctx.fill(); }
+function drawCar(){ if(!J) return; const u=userCurve(["ac","bc","cc"]); const chair=(carAnim&&carAnim.noChair)?null:{x:J.x1,seat:48};
+  const ok=carAnim&&carAnim.done&&carAnim.good; const col=ok?css("--good"):css("--accent");
+  plot($("#cv1"),{...carView(),under:sceneUnder(J.c,chair,null,J.c),curves:u?[{f:f3(u.a,u.b,u.c),color:col,width:3,dash:[7,5],from:0}]:[],
+    over:(ctx,X,Y)=>{ if(carAnim&&u){ const f=f3(u.a,u.b,u.c); ctx.save(); ctx.strokeStyle=css("--car"); ctx.lineWidth=4; ctx.beginPath(); for(let x=0;x<=carAnim.x;x+=.5){ const y=Math.max(0,f(x)); x?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)); } ctx.stroke(); ctx.restore(); carDot(ctx,X,Y,carAnim.x,Math.max(0,f(carAnim.x))); } },
+    pts:J.P.map((p,i)=>({x:p[0],y:p[1],color:css("--accent"),label:i===0?"":"("+sh(p[0],1)+", "+sh(p[1],1)+")",left:i>=1}))}); }
+function stopCar(){ if(carRaf) cancelAnimationFrame(carRaf); carRaf=null; }
+function checkJump(){ const u0=fieldNums(["ac","bc","cc"]); const el=$("#fbC"); if(u0.some(isNaN)){ show(el,false,"Enter a, b and c for your quadratic.",[]); return false; }
+  const r=missFeedback(J.P,{a:u0[0],b:u0[1],c:u0[2]},1.0,i=>["Launch","Chair seat","Floor"][i]); markInputs(["ac","bc","cc"],r.miss===0?"good":"bad");
+  if(r.miss===0){ show(el,true,"Your curve passes through the launch, the chair seat and the floor. Press Run to watch your car.",[]); return true; } show(el,false,"Not yet. Look at these:",r.msgs); return false; }
+function runJump(noChair){ const u0=fieldNums(["ac","bc","cc"]); const el=$("#fbC"); if(u0.some(isNaN)){ show(el,false,"Enter a, b and c first.",[]); return; }
+  stopCar(); const f=f3(u0[0],u0[1],u0[2]); const res=simulate(f,{chair:noChair?null:{x:J.x1,seat:48}}); carAnim={x:0,noChair,done:false}; let t0=null;
+  function step(ts){ if(t0===null) t0=ts; const x=Math.min((ts-t0)/1000*70,res.x); carAnim.x=x;
+    if(x>=res.x){ carAnim.done=true; carAnim.x=res.x; let good=false, msg="";
+      if(!noChair){ if(res.end==="chair"){ good=true; msg=`The car landed on the chair seat. Now try it without the chair.`; } else if(res.end==="chairside") msg="The car hit the front of the chair, below the seat."; else if(res.end==="floor") msg=`The car flew over the chair and landed on the floor at x = ${sh(res.x,1)}.`; else msg="The car did not come down."; }
+      else { if(res.end==="floor"&&Math.abs(res.x-J.x2)<=2.5){ good=true; msg=`The car landed on the floor at x = ${sh(res.x,1)}.`; } else if(res.end==="floor") msg=`The car landed on the floor at x = ${sh(res.x,1)}.`; else msg="The car did not reach the floor in the expected place."; }
+      carAnim.good=good; show(el,good,good?"Yes! "+msg:"Not quite. "+msg,[]); drawCar(); carRaf=null; return; }
+    drawCar(); carRaf=requestAnimationFrame(step); } carRaf=requestAnimationFrame(step); }
+function updateLock(){ const open=p1correct>0||unlockHash; $("#m-car").disabled=!open; $("#m-car").textContent=open?"Car jump":"Car jump (locked)"; }
+function setM1(m){ m1=m; $("#m-ply").setAttribute("aria-pressed",m==="ply"); $("#m-reg").setAttribute("aria-pressed",m==="reg"); $("#m-car").setAttribute("aria-pressed",m==="car");
+  const car=m==="car"; $("#p1card").hidden=car; $("#carBox").hidden=!car; $("#carLock").hidden=true; $("#plyBox").hidden=m!=="ply"; $("#regBox").hidden=m!=="reg"; if(car){ if(!J) newJump(); drawCar(); } else newP1(); }
+
+/* ================= PART 2 ================= */
+let Q2=null, p2done=false;
+function newP2(){
+  p2done=false; $("#fb2").className="fb"; $("#fb2").innerHTML=""; ["s1","s2"].forEach(i=>{$("#"+i).value="";$("#"+i).classList.remove("good","bad");}); ["none","k1","k2"].forEach(i=>$("#"+i).checked=false); $("#chk2").disabled=false; $("#p2note").textContent="After you check, your answers are marked on the graph. A correct solution sits where the path crosses the dashed line.";
+  const kind=pick(["car","car","car","ball","ball","none"]);
+  if(kind==="car"||kind==="none"){ const g=genCup(); let H=g.H, nonreal=false; if(kind==="none"){ H=Math.ceil(g.top+2+Math.random()*6); nonreal=true; }
+    const s=roots(g.a,g.b,g.c-H); Q2={kind:nonreal?"none":"car",a:g.a,b:g.b,c:g.c,H,roots:s,tol:.06,unit:"cm",v:"x",f:f3(g.a,g.b,g.c),cart:g.cart};
+    $("#p2lead").innerHTML=nonreal?`A car's path is shown below. A cup's opening is <b>${H} cm</b> high. Can the car land in it? Find x when y = ${H}.`:`A car's path is shown below. A cup sits on a cart so its opening is <b>${H} cm</b> high (cart ${g.cart} cm + cup 5 cm). Where does the cup go? Find x when y = ${H}.`;
+    $("#p2eq").innerHTML="y = "+poly(g.a,g.b,g.c); $("#p2round").textContent="Round to the nearest tenth."; }
+  else { const v=pick([10,12,15,18,20,25]), h0=pick([1.5,2,2.5,10,12]), ground=Math.random()<.55; const H=ground?0:pick([4,5,6,8]);
+    const mx=h0+v*v/(2*9.8); let HH=H; if(!ground&&HH>=mx-1) HH=Math.max(3,Math.floor(mx-3)); const s=roots(-4.9,v,h0-HH);
+    Q2={kind:"ball",a:-4.9,b:v,c:h0,H:HH,roots:s,tol:.02,unit:"s",v:"t",f:f3(-4.9,v,h0)};
+    $("#p2lead").innerHTML=HH===0?`A ball's height (m) after t seconds is given below. When does it hit the ground (h = 0)?`:`A ball's height (m) after t seconds is given below. When is the ball ${HH} m high?`;
+    $("#p2eq").innerHTML="h = "+poly(-4.9,v,h0).replace(/x²/g,"t²").replace(/x/g,"t"); $("#p2round").textContent="Round to the nearest hundredth."; }
+  const vn=Q2.v; $("#p2v1").textContent=vn+"₁ ="; $("#p2v2").textContent=vn+"₂ ="; $("#k1l").textContent=vn+"₁ makes sense"; $("#k2l").textContent=vn+"₂ makes sense"; $("#keepQ").textContent="Which solutions make sense in this story?";
+  $("#p2none").hidden=false; draw2(); }
+function draw2(marks){ if(!Q2) return; const Qd=Q2, rs=Qd.roots||[]; const vx=-Qd.b/(2*Qd.a), top=Qd.f(vx); let xmin,xmax;
+  if(Qd.kind==="ball"){ xmin=-.6; xmax=Math.max(...(rs.length?rs:[3]),vx*2)+.4; } else { xmin=-30; xmax=Math.max(rs.length?rs[1]:vx*2,vx*2)+25; }
+  const ymin=Qd.kind==="ball"?-3:-6, ymax=Math.max(top,Qd.H)+ (Qd.kind==="ball"?4:12);
+  plot($("#cv2"),{xmin,xmax,ymin,ymax,hlines:[{y:Qd.H,color:css("--car")}],curves:[{f:Qd.f,color:css("--accent"),width:3.5}],pts:(marks||[]),
+    });
+}
+function check2(){ if(p2done) return; const Qd=Q2, el=$("#fb2"); const none=$("#none").checked; const n1=num($("#s1").value), n2=num($("#s2").value); const msgs=[]; let ok=false; const marks=[];
+  if(!Qd.roots){ // no real solution
+    if(none&&isNaN(n1)&&isNaN(n2)){ ok=true; } else if(!none) msgs.push("The two solution boxes are not enough. Does the path ever reach that height? Look at the graph and at b² − 4ac."); else msgs.push("You said no real solution, so leave the two boxes empty."); }
+  else { if(none) msgs.push("The path does reach that height, so there is at least one real solution."); 
+    if(isNaN(n1)||isNaN(n2)) msgs.push("Enter both solutions."); else { const used=[false,false]; let hit=0; [n1,n2].forEach(v=>{ const idx=Qd.roots.findIndex((r,i)=>!used[i]&&Math.abs(r-v)<=Qd.tol); if(idx>=0){used[idx]=true;hit++;} });
+      const dup=Math.abs(n1-n2)<1e-9; const mk=(v,good)=>{ const y=Qd.f(v); if(isFinite(y)) marks.push({x:v,y,color:good?css("--good"):css("--bad"),label:sh(v,2)}); };
+      if(hit===2){ [n1,n2].forEach(v=>mk(v,true)); const kp=[ $("#k1").checked,$("#k2").checked ]; // keep flags by order entered
+        const sel=[{v:n1,k:kp[0]},{v:n2,k:kp[1]}]; const wrongKeep=sel.filter(s=>(s.v>0)!==s.k); 
+        if(wrongKeep.length){ msgs.push("Both solutions are correct. Now think about the story: "+(Qd.kind==="ball"?"can a time be negative?":"can the cup be behind the launch point?")+" Re-check which ones make sense."); } else ok=true; }
+      else if(hit===1){ msgs.push("One of your solutions is right. Check the other one."); [n1,n2].forEach(v=>mk(v,Qd.roots.some(r=>Math.abs(r-v)<=Qd.tol))); msgs.push("Put the equation in the form <span class='math'>ax² + bx + c = 0</span> before using the formula or PlySmlt2, or graph both sides and use intersect."); }
+      else { msgs.push(dup?"Your two solutions are the same.":"Neither solution matches yet."); msgs.push("Make sure you are solving y = "+Qd.H+" (subtract "+Qd.H+" from both sides for the formula or PlySmlt2)."); [n1,n2].forEach(v=>mk(v,false)); } } }
+  markInputs(["s1","s2"],ok?"good":null); if(!ok){ if(!isNaN(n1)) $("#s1").classList.add(Qd.roots&&Qd.roots.some(r=>Math.abs(r-n1)<=Qd.tol)?"good":"bad"); if(!isNaN(n2)) $("#s2").classList.add(Qd.roots&&Qd.roots.some(r=>Math.abs(r-n2)<=Qd.tol)?"good":"bad"); }
+  if(ok){ p2done=true; $("#chk2").disabled=true; show(el,true,Qd.roots?"Correct. Both solutions are right and you chose the ones that make sense.":"Correct. The path never reaches that height, so there is no real solution.",[]); right("p2"); } else { show(el,false,"Not yet. Look at these:",msgs); wrong("p2"); }
+  draw2(marks); }
+
+/* ================= PART 3 ================= */
+let T=null, t3stage=0, t3anim=null, t3raf=null, t3cup=null;
+function lock3(n,lockedFlag){ const st=$("#st"+n); st.classList.toggle("locked",lockedFlag); const b=$(n===1?"#chk31":n===2?"#chk32":n===3?"#chk33":"#run3"); if(b) b.disabled=lockedFlag; }
+function newP3(){ T=genJump(); const cart=pick([60,65,70,75,80]); let tries=0; while(T.q.c-cart-5<8&&tries++<20) T.cart=cart; T.cart=cart; T.H=cart+5; T.cupRoots=roots(T.q.a,T.q.b,T.q.c-T.H); T.cupX=T.cupRoots[1];
+  stopT3(); t3anim=null; t3stage=0; t3cup=null; $("#p3lead").innerHTML="Team Delta measured their jump (cm from the table edge). Use their three points to plan the cup placement.";
+  $("#p3pts").innerHTML="<tr><th></th><th>Launch</th><th>Chair seat</th><th>Floor</th></tr><tr><th>x</th><td>0</td><td>"+sh(T.x1,1)+"</td><td>"+sh(T.x2,1)+"</td></tr><tr><th>y</th><td>"+sh(T.c,1)+"</td><td>48</td><td>0</td></tr>";
+  $("#p3cup").innerHTML=`The cup sits on an AV cart that is <b>${T.cart} cm</b> tall. The cup is 5 cm tall, so the cup opening is at <b>${T.H} cm</b>.`;
+  ["a3","b3","c3","vx","vy","cx"].forEach(i=>{$("#"+i).value="";$("#"+i).classList.remove("good","bad");}); ["fb31","fb32","fb33","fb34"].forEach(i=>{$("#"+i).className="fb";$("#"+i).innerHTML="";});
+  lock3(1,false); lock3(2,true); lock3(3,true); lock3(4,true); $$(".step").forEach(s=>s.classList.remove("done")); draw3(); }
+function userEq3(){ const v=fieldNums(["a3","b3","c3"]); return v.some(isNaN)?null:{a:v[0],b:v[1],c:v[2]}; }
+function draw3(){ if(!T) return; const u=userCurve(["a3","b3","c3"]); const q=T.q, chair={x:T.x1,seat:48}; const cart=t3cup!==null?{x:t3cup,h:T.cart,cup:5,cupHalf:5}:null;
+  plot($("#cv3"),{...carView(),under:sceneUnder(T.c,chair,cart,T.c),curves:[(t3anim?null:null)].filter(Boolean).concat(u?[{f:f3(u.a,u.b,u.c),color:css("--accent"),width:3,dash:[7,5],from:0}]:[]),
+    over:(ctx,X,Y)=>{ if(t3anim){ const f=f3(q.a,q.b,q.c); ctx.save(); ctx.strokeStyle=css("--car"); ctx.lineWidth=4; ctx.beginPath(); for(let x=0;x<=t3anim.x;x+=.5){ const y=Math.max(0,f(x)); x?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)); } ctx.stroke(); ctx.restore(); carDot(ctx,X,Y,t3anim.x,Math.max(0,f(t3anim.x))); } },
+    pts:[[0,T.c],[T.x1,48],[T.x2,0]].map((p,i)=>({x:p[0],y:p[1],color:css("--accent"),label:i===0?"":"("+sh(p[0],1)+", "+sh(p[1],1)+")",left:i>=1}))}); }
+function stopT3(){ if(t3raf) cancelAnimationFrame(t3raf); t3raf=null; }
+function check31(){ const u=userEq3(), el=$("#fb31"); if(!u){ show(el,false,"Enter a, b and c.",[]); wrong("p3"); return; }
+  const r=missFeedback([[0,T.c],[T.x1,48],[T.x2,0]],u,1.0,i=>["Launch","Chair seat","Floor"][i]); markInputs(["a3","b3","c3"],r.miss===0?"good":"bad");
+  if(r.miss===0){ show(el,true,"Correct. Your curve goes through all three points.",[]); $("#st1").classList.add("done"); lock3(1,true); lock3(2,false); t3stage=1; right("p3"); } else { show(el,false,"Not yet. Look at these:",r.msgs); wrong("p3"); } draw3(); }
+function check32(){ const vx=num($("#vx").value), vy=num($("#vy").value), el=$("#fb32"); if(isNaN(vx)||isNaN(vy)){ show(el,false,"Enter both coordinates.",[]); wrong("p3"); return; }
+  const q=T.q, tx=-q.b/(2*q.a), ty=q.c-q.b*q.b/(4*q.a); const u=userEq3(); let ux=NaN,uy=NaN; if(u&&u.a!==0){ ux=-u.b/(2*u.a); uy=u.c-u.b*u.b/(4*u.a); }
+  const okTrue=Math.abs(vx-tx)<=1&&Math.abs(vy-ty)<=.6, okOwn=Math.abs(vx-ux)<=.15&&Math.abs(vy-uy)<=.15; const msgs=[];
+  if(okTrue||okOwn){ show(el,true,"Correct. That is the highest point of the jump.",[]); markInputs(["vx","vy"],"good"); $("#st2").classList.add("done"); lock3(2,true); lock3(3,false); t3stage=2; right("p3"); }
+  else { const xo=Math.abs(vx-tx)>1&&Math.abs(vx-ux)>.15, yo=Math.abs(vy-ty)>.6&&Math.abs(vy-uy)>.15;
+    if(xo) msgs.push("The x-coordinate is off. The vertex is at x = −b ÷ 2a."); if(yo&&!xo) msgs.push("The x-coordinate is right. For the y-coordinate, put that x back into your equation."); if(xo&&yo) msgs.push("Then put that x into your equation to get y.");
+    show(el,false,"Not yet.",msgs); markInputs(["vx","vy"],"bad"); wrong("p3"); } }
+function check33(){ const x=num($("#cx").value), el=$("#fb33"); if(isNaN(x)){ show(el,false,"Enter the cup location.",[]); wrong("p3"); return; } const rs=T.cupRoots, msgs=[];
+  if(Math.abs(x-rs[1])<=1.0){ show(el,true,"Correct. The cart goes there. Now run the car.",[]); markInputs(["cx"],"good"); t3cup=rs[1]; $("#st3").classList.add("done"); lock3(3,true); lock3(4,false); t3stage=3; right("p3"); }
+  else if(Math.abs(x-rs[0])<=1.0){ show(el,false,"That solution is correct math, but it does not fit the jump. Where is that point compared to the launch?",[]); markInputs(["cx"],"bad"); wrong("p3"); }
+  else { msgs.push("Solve y = "+T.H+" using your equation. Write it as = 0 first for the formula or PlySmlt2, or graph y = "+T.H+" and use intersect."); if(x<T.vx) msgs.push("Think about where the car is going down, not up."); show(el,false,"Not yet.",msgs); markInputs(["cx"],"bad"); wrong("p3"); } draw3(); }
+function run3(){ stopT3(); const q=T.q, f=f3(q.a,q.b,q.c); const cartObj={x:t3cup,h:T.cart,cup:5,cupHalf:5}; const res=simulate(f,{chair:{x:T.x1,seat:48},cart:cartObj}); t3anim={x:0}; let t0=null; const el=$("#fb34"); el.className="fb"; el.innerHTML="";
+  function step(ts){ if(t0===null) t0=ts; const x=Math.min((ts-t0)/1000*70,res.x); t3anim.x=x;
+    if(x>=res.x){ let good=res.end==="cup", msg=good?"In the cup! Your plan works.":res.end==="cart"?"The car landed on the cart, beside the cup.":res.end==="cartside"?"The car hit the front of the cart.":res.end==="chair"?"The car flew past the cup and landed on the chair.":res.end==="chairside"?"The car hit the front of the chair.":"The car landed on the floor at x = "+sh(res.x,1)+".";
+      show(el,good,good?"Yes! "+msg:"Not this time. "+msg,[]); draw3(); t3raf=null; if(good){ $("#st4").classList.add("done"); } return; }
+    draw3(); t3raf=requestAnimationFrame(step); } t3raf=requestAnimationFrame(step); }
+
+/* ================= wiring ================= */
+function setPart(p){ part=p; $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.part===p)); ["p1","p2","p3"].forEach(id=>$("#"+id).hidden=id!==p); dots(); redraw(); if(p==="p2"&&!Q2) newP2(); if(p==="p3"&&!T) newP3(); redraw(); }
+function redraw(){ if(part==="p1"){ if(m1==="car") drawCar(); else draw1(); } else if(part==="p2") draw2(); else draw3(); }
+$$(".tab").forEach(t=>t.addEventListener("click",()=>setPart(t.dataset.part)));
+$("#m-ply").onclick=()=>setM1("ply"); $("#m-reg").onclick=()=>setM1("reg"); $("#m-car").onclick=()=>{ if(!$("#m-car").disabled) setM1("car"); };
+$("#chk1").onclick=check1; $("#new1").onclick=newP1; ["a1","b1","c1"].forEach(i=>$("#"+i).addEventListener("input",()=>{p1res=null;$("#"+i).classList.remove("good","bad");draw1();}));
+$("#chkC").onclick=()=>{ const ok=checkJump(); drawCar(); }; $("#runC").onclick=()=>runJump(false); $("#runC2").onclick=()=>runJump(true); $("#newC").onclick=newJump;
+["ac","bc","cc"].forEach(i=>$("#"+i).addEventListener("input",()=>{ if(carAnim&&!carRaf){carAnim=null;} $("#"+i).classList.remove("good","bad"); drawCar(); }));
+$("#chk2").onclick=check2; $("#new2").onclick=newP2; $("#none").addEventListener("change",()=>{});
+$("#chk31").onclick=check31; $("#chk32").onclick=check32; $("#chk33").onclick=check33; $("#run3").onclick=run3; $("#new3").onclick=newP3;
+["a3","b3","c3"].forEach(i=>$("#"+i).addEventListener("input",()=>{$("#"+i).classList.remove("good","bad");draw3();}));
+$$("input[type=text]").forEach(i=>i.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const part3=i.closest("#p3"); const btn=i.closest(".card,.step")&&(i.closest(".step")?i.closest(".step").querySelector(".btn:not(.ghost)"):i.closest(".card").querySelector(".btn:not(.ghost)")); if(btn&&!btn.disabled) btn.click(); } }));
+let rz; addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(redraw,80); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw);
+buildRows(); updateLock(); newP1(); dots();
+// test hook for the teacher/dev console
+window.__lab={get P1(){return P1;},get J(){return J;},get Q2(){return Q2;},get T(){return T;},setM1,setPart,newP2,newP3,newJump,check1,check2,check31,check32,check33,run3,runJump,simulate,streak};
+})();
+</script>
+
+</body></html>
