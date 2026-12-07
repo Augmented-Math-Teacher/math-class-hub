@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Stats Units 1–2 Reviewer</title>
+<style>
+:root{--navy:#1b2a41;--teal:#2a7f8f;--teal-l:#d9e7ec;--ink:#1d2430;--muted:#5b6675;--line:#d5dbe3;--bg:#f4f6f8;--card:#fff;--good:#1d7a46;--good-l:#e3f4ea;--bad:#b3261e;--bad-l:#fbe7e6;--warn:#a05a00;--warn-l:#fff3df}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .wrap{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:1.35rem;letter-spacing:.01em}
+header p{margin:4px 0 0;color:#c8d3e0;font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 4px;font-size:1.1rem;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.qbtn{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;cursor:pointer;font:inherit}
+.qbtn:hover,.qbtn:focus-visible{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-l)}
+.qbtn b{display:block;color:var(--navy)}
+.qbtn span{font-size:.85rem;color:var(--muted)}
+.unit{margin:14px 0 6px;padding:6px 10px;background:var(--teal-l);border-radius:8px;font-weight:700;color:var(--navy)}
+.skill{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid #eef1f4}
+.skill input{width:18px;height:18px}
+.skill .txt{font-size:.95rem}
+.skill .go{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem;white-space:nowrap}
+.badge{display:inline-block;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.b-none{background:#eef1f4;color:var(--muted)}.b-weak{background:var(--bad-l);color:var(--bad)}.b-mid{background:var(--warn-l);color:var(--warn)}.b-strong{background:var(--good-l);color:var(--good)}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;background:var(--teal);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.plain{background:#eef1f4;color:var(--ink)}
+.weak li{margin:4px 0}
+#practice .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#practice .title{font-weight:700;color:var(--navy)}
+.score{font-size:.9rem;color:var(--muted)}
+.chip{display:inline-block;background:var(--teal-l);color:var(--navy);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.stem{font-size:1.02rem}
+.fig{display:block;width:100%;max-width:560px;height:auto;margin:10px auto}
+.fig .ax{stroke:#333;stroke-width:1.2}.fig .gr{stroke:#e1e5ea;stroke-width:1}.fig .tk{font-size:12px;text-anchor:middle;fill:#333}.fig .lb{font-size:13px;text-anchor:middle;fill:#222}
+.fig .dt{fill:#1b2a41}.fig .dto{fill:#fff;stroke:#1b2a41}.fig .bar{fill:#cfdde3;stroke:#333;stroke-width:1}.fig .box{fill:#d9e7ec;stroke:#333;stroke-width:1.2}.fig .med{stroke:#1b2a41;stroke-width:2.6}
+.fig .crv{fill:none;stroke:#1b2a41;stroke-width:2}.fig .shade{fill:#2a7f8f;opacity:.35}.fig .dash{stroke:#b3261e;stroke-dasharray:5 4;stroke-width:1.4}
+.dt-table{border-collapse:collapse;margin:10px auto;font-size:.95rem}
+.dt-table th,.dt-table td{border:1px solid #9aa6b2;padding:4px 10px;text-align:center}
+.dt-table th{background:#eef3f6}
+.datalist{margin:8px 0;padding:8px 10px;background:#f4f7f9;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;word-spacing:2px}
+.stem table{border-collapse:collapse}
+.stem .s{text-align:right;padding-right:6px;border-right:2px solid #333;font-family:ui-monospace,monospace}.stem .l{padding-left:8px;font-family:ui-monospace,monospace;letter-spacing:3px}
+ol.roman{list-style:upper-roman;margin:8px 0 0 10px}
+.choices{list-style:none;padding:0;margin:12px 0}
+.choices label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.choices label:hover{border-color:var(--teal)}
+.choices input{margin-top:4px}
+.choices .L{font-weight:700;color:var(--navy);min-width:22px}
+.choices label.right{border-color:var(--good);background:var(--good-l)}
+.choices label.wrong{border-color:var(--bad);background:var(--bad-l)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.numrow input{font:inherit;padding:9px 12px;border:1px solid #9aa6b2;border-radius:10px;width:180px}
+.note{font-size:.85rem;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fb{margin-top:12px;border-radius:10px;padding:10px 12px;display:none}
+.fb.ok{display:block;background:var(--good-l);color:var(--good);font-weight:600}
+.fb.no{display:block;background:var(--bad-l);color:var(--bad)}
+.box2{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:none;background:#fbfcfd}
+.box2.show{display:block}
+.box2 h3{margin:0 0 4px;font-size:.95rem;color:var(--navy)}
+.tech{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tech span{background:#eef3f6;border-radius:8px;padding:4px 10px;font-size:.88rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.hidden{display:none!important}
+.vids{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.vids ul{margin:4px 0 2px;padding-left:0;list-style:none}.vids li{margin:2px 0}.vids a{color:var(--teal);text-decoration:none}.vids a:hover{text-decoration:underline}
+.foot{color:var(--muted);font-size:.82rem;margin:18px 0 6px;text-align:center}
+@media (max-width:560px){.skill{grid-template-columns:24px 1fr}.skill .go{grid-column:2;justify-self:start}.numrow input{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>AP Statistics · Units 1 &amp; 2 Reviewer</h1>
+  <p>Unlimited practice that matches the comprehensive review sheet. Every problem has new numbers, a hint, and a worked solution.</p>
+</div></header>
+<main>
+  <section id="home">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="sheet" aria-selected="true">From the review sheet</button>
+      <button class="tab" role="tab" data-tab="ican" aria-selected="false">From the “I can” checklist</button>
+      <button class="tab" role="tab" data-tab="weak" aria-selected="false">My weakest topics</button>
+    </div>
+    <div class="panel" id="tab-sheet">
+      <h2>Pick a review sheet question</h2>
+      <p class="sub">Choose a question you struggled with to get more problems like it.</p>
+      <div class="grid" id="sheetGrid"></div>
+    </div>
+    <div class="panel hidden" id="tab-ican">
+      <h2>“I can” checklist</h2>
+      <p class="sub">Practice one skill, or check several and practice them mixed together. Badges show how you’ve done on this device.</p>
+      <div id="skillList"></div>
+      <div class="bar"><button class="btn" id="practiceSelected" disabled>Practice selected (0)</button><button class="btn plain" id="clearSel">Clear</button></div>
+    </div>
+    <div class="panel hidden" id="tab-weak">
+      <h2>My weakest topics</h2>
+      <p class="sub" id="weakIntro"></p>
+      <ol class="weak" id="weakList"></ol>
+      <div class="actions"><button class="btn" id="startWeak">Start mixed practice</button><button class="btn ghost" id="startAll">Mixed practice on everything</button></div>
+      <p class="note" style="margin-top:14px">Your results are saved only in this browser on this device. <button class="btn plain" id="resetBtn" style="padding:4px 10px;font-size:.82rem">Reset my progress</button> <span id="resetMsg"></span></p>
+    </div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <div class="top">
+      <button class="btn plain" id="backBtn">← Back</button>
+      <div class="title" id="pTitle"></div>
+      <div class="score" id="pScore"></div>
+    </div>
+    <div class="panel" id="card">
+      <span class="chip" id="pChip"></span>
+      <div class="stem" id="pStem"></div>
+      <div id="pFig"></div>
+      <div id="pAnswer"></div>
+      <div class="actions">
+        <button class="btn" id="checkBtn">Check</button>
+        <button class="btn ghost" id="hintBtn">Hint</button>
+        <button class="btn ghost" id="solBtn">Show solution</button>
+        <button class="btn plain" id="nextBtn">Next problem →</button>
+      </div>
+      <div class="fb" id="pFb" role="status" aria-live="polite"></div>
+      <div class="box2" id="pHint"><h3>Hint</h3><div id="pHintTxt"></div></div>
+      <div class="box2" id="pSol"><h3>Solution</h3><div id="pSolTxt"></div></div>
+    </div>
+  </section>
+  <p class="foot">Made for the AP Statistics Units 1–2 comprehensive review (TPS 8e). Calculator steps show TI-84 and Desmos. Hint videos by <a href="https://mathispower4u.com/statistics.php" target="_blank" rel="noopener">Mathispower4u</a>.</p>
+</main>
+<script>
+/* ===== core: random helpers, stats math, formatting, figures ===== */
+const R = {
+  int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  pick: a => a[Math.floor(Math.random() * a.length)],
+  shuffle: a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  sample: (a, k) => R.shuffle(a).slice(0, k),
+  normal: () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); },
+  chance: p => Math.random() < p,
+};
+
+const S = {
+  sum: a => a.reduce((s, x) => s + x, 0),
+  mean: a => S.sum(a) / a.length,
+  sd: a => { const m = S.mean(a); return Math.sqrt(S.sum(a.map(x => (x - m) ** 2)) / (a.length - 1)); },
+  median: a => { const b = a.slice().sort((x, y) => x - y), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; },
+  // TI-84 quartiles: halves exclude the median when n is odd
+  quart: a => { const b = a.slice().sort((x, y) => x - y), n = b.length, h = Math.floor(n / 2);
+    return [S.median(b.slice(0, h)), S.median(b), S.median(b.slice(n - h))]; },
+  skew: a => { const m = S.mean(a), s = S.sd(a); return S.mean(a.map(x => ((x - m) / s) ** 3)); },
+  // standard normal CDF (W. J. Cody erf-based; |error| < 1e-9)
+  erf: x => { const t = 1 / (1 + 0.5 * Math.abs(x));
+    const y = 1 - t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? y : -y; },
+  phi: z => 0.5 * (1 + S.erf(z / Math.SQRT2)),
+  ncdf: (a, b, mu, sd) => S.phi((b - mu) / sd) - S.phi((a - mu) / sd),
+  // inverse standard normal (Acklam)
+  invphi: p => {
+    const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239],
+      b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1],
+      c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
+    const pl = 0.02425; let q, r;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  },
+  choose: (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; },
+  bpdf: (n, p, k) => S.choose(n, k) * p ** k * (1 - p) ** (n - k),
+  bcdf: (n, p, k) => { let s = 0; for (let i = 0; i <= k; i++) s += S.bpdf(n, p, i); return Math.min(1, s); },
+};
+
+const F = {
+  r: (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(v, -0) ? 0 : v).toFixed(d); },
+  g: x => String(Math.round(x * 1e6) / 1e6),        // compact general number
+  pct: (x, d = 0) => (x * 100).toFixed(d) + '%',
+  money: x => '$' + x.toFixed(2),
+};
+
+/* ---------- figures (SVG strings) ---------- */
+const FIG = {
+  _ticks(lo, hi, step) { const t = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) t.push(Math.round(v * 1e6) / 1e6); return t; },
+  _axis(x0, x1, y, lo, hi, step, sx, label, W) {
+    let s = `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" class="ax"/>`;
+    for (const v of FIG._ticks(lo, hi, step)) { const X = sx(v); s += `<line x1="${X}" y1="${y}" x2="${X}" y2="${y + 5}" class="ax"/><text x="${X}" y="${y + 18}" class="tk">${F.g(v)}</text>`; }
+    if (label) s += `<text x="${(x0 + x1) / 2}" y="${y + 36}" class="lb">${label}</text>`;
+    return s;
+  },
+  dotplot(vals, { label = '', lo, hi, step = 1, tick, unitStep, W = 520, dot = 5, mark } = {}) {
+    unitStep = unitStep || step;
+    const rounded = vals.map(v => Math.round(v / unitStep) * unitStep);
+    lo = lo ?? Math.min(...rounded); hi = hi ?? Math.max(...rounded);
+    const cnt = new Map(); rounded.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
+    const maxc = Math.max(...cnt.values()), dy = Math.min(2 * dot + 2, 150 / maxc), H = 40 + maxc * dy + 50;
+    const pad = 30, sx = v => pad + (v - lo) / (hi - lo) * (W - 2 * pad), base = H - 52;
+    let s = '';
+    for (const [v, c] of cnt) for (let i = 0; i < c; i++) {
+      const filled = mark === undefined || v < mark;
+      s += `<circle cx="${sx(v)}" cy="${base - 8 - i * dy}" r="${dot}" class="${filled ? 'dt' : 'dto'}"/>`;
+    }
+    s += FIG._axis(pad - 10, W - pad + 10, base, lo, hi, tick || step, sx, label, W);
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Dotplot">${s}</svg>`;
+  },
+  histogram(edges, freqs, { label = '', ylabel = 'Frequency', W = 460, H = 260 } = {}) {
+    const L = 50, B = H - 48, T = 14, Rr = W - 16, maxf = Math.max(...freqs), top = Math.ceil(maxf / 5) * 5 + (maxf % 5 === 0 ? 5 : 0);
+    const sx = v => L + (v - edges[0]) / (edges[edges.length - 1] - edges[0]) * (Rr - L), sy = f => B - f / top * (B - T);
+    const ystep = top > 30 ? 10 : 5;
+    let s = '';
+    for (let f = 0; f <= top; f += ystep) s += `<line x1="${L}" y1="${sy(f)}" x2="${Rr}" y2="${sy(f)}" class="gr"/><text x="${L - 6}" y="${sy(f) + 4}" class="tk" text-anchor="end">${f}</text>`;
+    freqs.forEach((f, i) => { s += `<rect x="${sx(edges[i])}" y="${sy(f)}" width="${sx(edges[i + 1]) - sx(edges[i])}" height="${B - sy(f)}" class="bar"/>`; });
+    s += `<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" class="ax"/>`;
+    edges.forEach(e => { s += `<text x="${sx(e)}" y="${B + 16}" class="tk">${e}</text>`; });
+    s += `<text x="${(L + Rr) / 2}" y="${B + 36}" class="lb">${label}</text><text x="14" y="${(B + T) / 2}" class="lb" transform="rotate(-90 14 ${(B + T) / 2})">${ylabel}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Histogram">${s}</svg>`;
+  },
+  probHist(xs, ps, { label = '', W = 420, H = 240 } = {}) {
+    const L = 50, B = H - 46, T = 16, Rr = W - 16, top = Math.ceil((Math.max(...ps) + 0.05) * 10) / 10;
+    const n = xs.length, bw = (Rr - L) / n, sy = p => B - p / top * (B - T);
+    let s = '';
+    for (let p = 0; p <= top + 1e-9; p += 0.1) s += `<line x1="${L}" y1="${sy(p)}" x2="${Rr}" y2="${sy(p)}" class="gr"/><text x="${L - 6}" y="${sy(p) + 4}" class="tk" text-anchor="end">${p.toFixed(1)}</text>`;
+    xs.forEach((x, i) => { s += `<rect x="${L + i * bw}" y="${sy(ps[i])}" width="${bw}" height="${B - sy(ps[i])}" class="bar"/><text x="${L + (i + 0.5) * bw}" y="${B + 16}" class="tk">${x}</text><text x="${L + (i + 0.5) * bw}" y="${sy(ps[i]) - 4}" class="tk">${ps[i].toFixed(2)}</text>`; });
+    s += `<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" class="ax"/>`;
+    s += `<text x="${(L + Rr) / 2}" y="${B + 36}" class="lb">${label}</text><text x="14" y="${(B + T) / 2}" class="lb" transform="rotate(-90 14 ${(B + T) / 2})">Probability</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Probability histogram">${s}</svg>`;
+  },
+  boxplots(groups, { label = '', lo, hi, step, W = 520 } = {}) {
+    const all = groups.flatMap(g => g.f);
+    lo = lo ?? Math.min(...all); hi = hi ?? Math.max(...all);
+    const L = 80, Rr = W - 20, row = 56, H = groups.length * row + 60, sx = v => L + (v - lo) / (hi - lo) * (Rr - L);
+    let s = '';
+    groups.forEach((g, i) => {
+      const y = 24 + i * row + 14, [mn, q1, md, q3, mx] = g.f;
+      s += `<text x="${L - 16}" y="${y + 4}" class="tk" text-anchor="end">${g.name}</text>`;
+      s += `<line x1="${sx(mn)}" y1="${y}" x2="${sx(q1)}" y2="${y}" class="ax"/><line x1="${sx(q3)}" y1="${y}" x2="${sx(mx)}" y2="${y}" class="ax"/>`;
+      s += `<line x1="${sx(mn)}" y1="${y - 8}" x2="${sx(mn)}" y2="${y + 8}" class="ax"/><line x1="${sx(mx)}" y1="${y - 8}" x2="${sx(mx)}" y2="${y + 8}" class="ax"/>`;
+      s += `<rect x="${sx(q1)}" y="${y - 15}" width="${sx(q3) - sx(q1)}" height="30" class="box"/><line x1="${sx(md)}" y1="${y - 15}" x2="${sx(md)}" y2="${y + 15}" class="med"/>`;
+    });
+    const base = H - 40;
+    for (const v of FIG._ticks(lo, hi, step)) s += `<line x1="${sx(v)}" y1="14" x2="${sx(v)}" y2="${base}" class="gr"/>`;
+    s += FIG._axis(L - 6, Rr + 6, base, lo, hi, step, sx, label, W);
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Boxplots">${s}</svg>`;
+  },
+  normal(mu, sd, { label = '', shade, W = 480, H = 190 } = {}) {
+    const L = 20, Rr = W - 20, B = H - 44, lo = mu - 3.6 * sd, hi = mu + 3.6 * sd, sx = v => L + (v - lo) / (hi - lo) * (Rr - L);
+    const pdf = x => Math.exp(-0.5 * ((x - mu) / sd) ** 2), sy = y => B - y * (B - 12);
+    let path = '', sh = '';
+    for (let i = 0; i <= 200; i++) { const x = lo + (hi - lo) * i / 200; path += (i ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + sy(pdf(x)).toFixed(1); }
+    if (shade) { const [a, b] = [Math.max(shade[0], lo), Math.min(shade[1], hi)]; sh = `M${sx(a)} ${B}`;
+      for (let i = 0; i <= 80; i++) { const x = a + (b - a) * i / 80; sh += `L${sx(x).toFixed(1)} ${sy(pdf(x)).toFixed(1)}`; } sh += `L${sx(b)} ${B}Z`; }
+    let s = (shade ? `<path d="${sh}" class="shade"/>` : '') + `<path d="${path}" class="crv"/><line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/>`;
+    for (let k = -3; k <= 3; k++) { const v = mu + k * sd; s += `<line x1="${sx(v)}" y1="${B}" x2="${sx(v)}" y2="${B + 5}" class="ax"/><text x="${sx(v)}" y="${B + 18}" class="tk">${F.g(v)}</text>`; }
+    s += `<text x="${(L + Rr) / 2}" y="${B + 36}" class="lb">${label}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Normal curve">${s}</svg>`;
+  },
+  stacked(rows, param, { label = '', lo, hi, step, unitStep, W = 560 } = {}) {
+    // several dotplots stacked with a dashed line at the parameter
+    const pad = 90, sx = v => pad + (v - lo) / (hi - lo) * (W - pad - 20);
+    let y = 10, s = '';
+    rows.forEach(r => {
+      const rounded = r.vals.map(v => Math.round(v / unitStep) * unitStep), cnt = new Map();
+      rounded.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
+      const maxc = Math.max(...cnt.values()), dy = Math.min(5, 60 / maxc), h = maxc * dy + 14;
+      s += `<text x="8" y="${y + h - 6}" class="tk" text-anchor="start" font-weight="700">${r.name}</text>`;
+      for (const [v, c] of cnt) for (let i = 0; i < c; i++) s += `<circle cx="${sx(v)}" cy="${y + h - 6 - i * dy}" r="2.2" class="dt"/>`;
+      s += `<line x1="${pad - 6}" y1="${y + h - 1}" x2="${W - 14}" y2="${y + h - 1}" class="ax"/>`;
+      y += h + 10;
+    });
+    s += `<line x1="${sx(param)}" y1="4" x2="${sx(param)}" y2="${y - 8}" class="dash"/>`;
+    s += FIG._axis(pad - 6, W - 14, y, lo, hi, step, sx, label, W);
+    return `<svg viewBox="0 0 ${W} ${y + 44}" class="fig" role="img" aria-label="Dotplots">${s}</svg>`;
+  },
+  table(rows, { firstColHead = true } = {}) {
+    let h = '<table class="dt-table">';
+    rows.forEach((r, i) => { h += '<tr>' + r.map((c, j) => (i === 0 || (firstColHead && j === 0)) ? `<th>${c}</th>` : `<td>${c}</td>`).join('') + '</tr>'; });
+    return h + '</table>';
+  },
+  stemplot(data, key) {
+    const st = new Map(); data.slice().sort((a, b) => a - b).forEach(v => { const k = Math.floor(v / 10); if (!st.has(k)) st.set(k, []); st.get(k).push(v % 10); });
+    const ks = [...st.keys()], lo = Math.min(...ks), hi = Math.max(...ks);
+    let h = '<div class="stem"><table>';
+    for (let k = lo; k <= hi; k++) h += `<tr><td class="s">${k}</td><td class="l">${(st.get(k) || []).join(' ')}</td></tr>`;
+    return h + `</table><div class="key">Key: ${key}</div></div>`;
+  },
+};
+
+/* ---------- problem builders ---------- */
+function MC(stem, correct, distractors, extra = {}) {
+  const opts = [correct, ...distractors.filter(d => d !== correct)];
+  const uniq = [...new Set(opts)].slice(0, 4);
+  if (uniq.length < 4) throw new Error('MC needs 4 unique options: ' + stem);
+  const ordered = extra.keepOrder ? uniq : (extra.sortNum ? uniq.slice().sort((a, b) => parseFloat(String(a).replace(/[^\d.\-]/g, '')) - parseFloat(String(b).replace(/[^\d.\-]/g, ''))) : R.shuffle(uniq));
+  return { type: 'mc', stem, choices: ordered, answer: ordered.indexOf(correct), ...extra };
+}
+function NUM(stem, answer, tol, extra = {}) {
+  if (!isFinite(answer)) throw new Error('bad numeric answer: ' + stem);
+  return { type: 'num', stem, answer, tol, ...extra };
+}
+function parseAnswer(s) {
+  s = String(s).trim().replace(/,/g, '').replace(/−/g, '-').replace(/^\$/, '');
+  if (!s) return NaN;
+  let pct = false; if (s.endsWith('%')) { pct = true; s = s.slice(0, -1); }
+  let v;
+  if (/^-?\d*\.?\d+\s*\/\s*-?\d*\.?\d+$/.test(s)) { const [a, b] = s.split('/').map(Number); v = a / b; }
+  else if (/^-?\d*\.?\d+(e-?\d+)?$/i.test(s)) v = Number(s);
+  else return NaN;
+  return pct ? v / 100 : v;
+}
+function checkNum(prob, input) {
+  const v = parseAnswer(input);
+  if (isNaN(v)) return { ok: false, bad: true };
+  if (Math.abs(v - prob.answer) <= prob.tol) return { ok: true };
+  // a proportion typed as a percent without the % sign (e.g. 52 for 0.52)
+  if (prob.isProb && Math.abs(v / 100 - prob.answer) <= prob.tol) return { ok: true, note: 'Tip: write probabilities as decimals between 0 and 1.' };
+  return { ok: false };
+}
+
+/* ===== skills (same wording as the review sheet's "I can" checklist) ===== */
+const UNITS = [
+  { id: '1A', name: 'Unit 1A: Analyzing data' }, { id: '1B', name: 'Unit 1B: Collecting data' },
+  { id: '2A', name: 'Unit 2A: Probability' }, { id: '2B', name: 'Unit 2B: Random variables and probability distributions' }];
+const SKILLS = [
+  ['s1', '1A', 'I can tell whether a question is a valid investigative question (answered with data that vary).', 'Investigative questions'],
+  ['s2', '1A', 'I can identify the population, sample, parameter, and statistic in a study.', 'Population, sample, parameter, statistic'],
+  ['s3', '1A', 'I can identify observational units and classify variables as categorical or quantitative.', 'Units and variables'],
+  ['s4', '1A', 'I can read histograms, dotplots, and stem-and-leaf plots, and describe shape, outliers, center, and variability.', 'Reading graphs'],
+  ['s5', '1A', 'I can find the five-number summary and use the 1.5 × IQR rule to identify outliers.', 'Five-number summary and outliers'],
+  ['s6', '1A', 'I can interpret the standard deviation and choose the mean or median as the better measure of center.', 'SD and choosing mean or median'],
+  ['s7', '1A', 'I can describe how adding or multiplying by a constant changes the mean and the SD.', 'Transforming data'],
+  ['s8', '1A', 'I can calculate and interpret z-scores and percentiles.', 'z-scores'],
+  ['s9', '1A', 'I can compare distributions using boxplots.', 'Comparing boxplots'],
+  ['s10', '1B', 'I can tell an observational study from an experiment and explain confounding.', 'Observational study vs. experiment'],
+  ['s11', '1B', 'I can identify sampling methods (SRS, stratified, cluster, systematic).', 'Sampling methods'],
+  ['s12', '1B', 'I can identify sources of bias and explain whether an estimate will be too high or too low.', 'Bias'],
+  ['s13', '1B', 'I can identify experimental units, treatments, and the response variable, and describe a random assignment.', 'Units, treatments, response'],
+  ['s14', '1B', 'I can explain the purpose of random assignment, control, blocking, and blinding, and identify completely randomized, randomized block, and matched pairs designs.', 'Experimental design'],
+  ['s15', '1B', 'I can use a simulation to decide whether a result is statistically significant.', 'Statistical significance'],
+  ['s16', '1B', 'I can state the scope of inference (cause and effect? to whom?).', 'Scope of inference'],
+  ['s17', '2A', 'I can use a two-way table to find marginal, joint, and conditional probabilities and recognize association.', 'Two-way tables'],
+  ['s18', '2A', 'I can design a simulation and explain the law of large numbers.', 'Simulation and the law of large numbers'],
+  ['s19', '2A', 'I can use the addition rule and the complement rule.', 'Addition and complement rules'],
+  ['s20', '2A', 'I can check whether two events are independent.', 'Independence'],
+  ['s21', '2A', 'I can use the multiplication rule, including “at least one” problems.', 'Multiplication rule, “at least one”'],
+  ['s22', '2A', 'I can use a tree diagram to find a probability and a reverse conditional probability.', 'Tree diagrams'],
+  ['s23', '2B', 'I can find probabilities from a discrete probability distribution.', 'Discrete distributions'],
+  ['s24', '2B', 'I can calculate and interpret the mean (expected value) and standard deviation of a discrete random variable.', 'Mean and SD of a random variable'],
+  ['s25', '2B', 'I can decide whether a setting is binomial (BINS) and calculate binomial probabilities, mean, and SD.', 'Binomial distributions'],
+  ['s26', '2B', 'I can use the empirical rule and calculate normal probabilities (normalcdf).', 'Normal probabilities'],
+  ['s27', '2B', 'I can find a boundary value (invNorm) or a missing mean or SD for a normal distribution.', 'Normal boundary values (invNorm)'],
+  ['s28', '2B', 'I can describe the bias and variability of a statistic and how sample size affects variability.', 'Bias and variability of statistics'],
+].map(([id, unit, text, short]) => ({ id, unit, text, short }));
+
+/* review sheet question -> skills */
+const SHEET = {
+  'MC 1': ['s1'], 'MC 2': ['s2'], 'MC 3': ['s3'], 'MC 4': ['s4'], 'MC 5': ['s7'], 'MC 6': ['s8'], 'MC 7': ['s9'],
+  'MC 8': ['s10'], 'MC 9': ['s11'], 'MC 10': ['s12'], 'MC 11': ['s14'], 'MC 12': ['s17'], 'MC 13': ['s18'], 'MC 14': ['s19'],
+  'MC 15': ['s21'], 'MC 16': ['s25'], 'MC 17': ['s25'], 'MC 18': ['s26'], 'MC 19': ['s27'], 'MC 20': ['s28'],
+  'FRQ 1': ['s4', 's5', 's6'], 'FRQ 2': ['s13', 's14', 's15', 's16'], 'FRQ 3': ['s17', 's19', 's20'],
+  'FRQ 4': ['s21', 's22'], 'FRQ 5': ['s23', 's24'], 'FRQ 6': ['s26', 's27', 's25'],
+};
+const SHEET_TOPIC = {
+  'MC 1': 'Investigative question', 'MC 2': 'Parameter vs. statistic', 'MC 3': 'Categorical variable', 'MC 4': 'Histogram median', 'MC 5': 'Converting units',
+  'MC 6': 'z-score', 'MC 7': 'Boxplots', 'MC 8': 'Confounding', 'MC 9': 'Sampling method', 'MC 10': 'Bias', 'MC 11': 'Random assignment',
+  'MC 12': 'Association', 'MC 13': 'Law of large numbers', 'MC 14': 'Addition rule', 'MC 15': '“At least one”', 'MC 16': 'Binomial?', 'MC 17': 'Binomial mean & SD',
+  'MC 18': 'Empirical rule', 'MC 19': 'Missing mean', 'MC 20': 'Sample size', 'FRQ 1': 'Points scored', 'FRQ 2': 'Music and memory',
+  'FRQ 3': 'Study spots', 'FRQ 4': 'Late to school', 'FRQ 5': 'Taco truck', 'FRQ 6': 'Sunflowers',
+};
+
+const ti = (t, d) => `<div class="tech"><span><b>TI-84:</b> <code>${t}</code></span><span><b>Desmos:</b> <code>${d}</code></span></div>`;
+const PLACES = ['Rio Grande High School', 'Sandia High School', 'Mesa Vista High School', 'Valle Verde High School', 'Desert Ridge High School'];
+const CITIES = ['Albuquerque', 'Santa Fe', 'Las Cruces', 'Denver', 'Tucson', 'El Paso'];
+
+/* ---------- data generators ---------- */
+function makeData(shape, n, base, scale) {
+  for (let tries = 0; tries < 400; tries++) {
+    let v;
+    if (shape === 'right') v = Array.from({ length: n }, () => base + Math.round(-Math.log(Math.random()) * scale));
+    else if (shape === 'left') v = Array.from({ length: n }, () => base + 6 * scale - Math.round(-Math.log(Math.random()) * scale));
+    else v = Array.from({ length: n }, () => Math.round(base + 3 * scale + R.normal() * scale));
+    const k = S.skew(v), m = S.mean(v), md = S.median(v);
+    if (shape === 'right' && k > 0.9 && m > md + 0.1) return v;
+    if (shape === 'left' && k < -0.9 && m < md - 0.1) return v;
+    if (shape === 'sym' && Math.abs(k) < 0.2 && Math.abs(m - md) < 0.3 * scale) return v;
+  }
+  throw new Error('makeData failed');
+}
+
+const G = {};
+
+/* ===================== Unit 1A ===================== */
+G.s1 = () => {
+  const P = R.pick(PLACES), C = R.pick(CITIES);
+  const valid = [`What is the mean number of hours of sleep per night for students at ${P}?`, `What proportion of adults in ${C} have a library card?`,
+    `What is the median price of the used cars for sale in ${C} this month?`, `Is there a difference in the mean reaction time of students who play video games and students who do not?`,
+    `What percentage of households in ${C} own a dog?`, `What are plausible values for the mean commute time of workers in ${C}?`,
+    `Do students at ${P} who play a sport have a higher mean GPA than students who do not?`];
+  const invalid = [`How many students are enrolled at ${P} this year?`, `What was the high temperature at the ${C} airport yesterday?`,
+    `How tall is the tallest building in ${C}?`, `What is the name of the principal of ${P}?`, `In what year was ${P} founded?`,
+    `How many seats are in the ${P} gym?`];
+  if (R.chance(0.5)) {
+    const c = R.pick(valid);
+    return MC('Which of the following is a valid investigative question?', c, R.sample(invalid, 3),
+      { hint: 'A valid investigative question is answered with data that <i>vary</i> from individual to individual. Which question has a single, known answer and which needs data from many individuals?',
+        sol: `<p><b>${c}</b></p><p>This question is answered with data that vary from one individual to the next. Each of the other questions has a single answer that does not vary.</p>` });
+  }
+  const c = R.pick(invalid);
+  return MC('Which of the following is <u>not</u> a valid investigative question?', c, R.sample(valid, 3),
+    { hint: 'Look for the question that has one fixed answer, so there are no data that vary.', sol: `<p><b>${c}</b></p><p>This has a single answer, so there are no data that vary. The others are answered with data that vary between individuals.</p>` });
+};
+
+G.s2 = () => {
+  const ctx = R.pick([
+    { pop: 'all registered voters in New Mexico', unit: 'voters', what: 'support a new water conservation law', kind: 'p' },
+    { pop: 'all students at a large high school', unit: 'students', what: 'say they get at least 8 hours of sleep on school nights', kind: 'p' },
+    { pop: 'all customers of a streaming service', unit: 'customers', what: 'watched at least one documentary last month', kind: 'p' },
+    { pop: 'all adults in Colorado', unit: 'adults', what: 'own an electric car', kind: 'p' },
+    { pop: 'all teachers in Arizona', unit: 'teachers', mean: 'number of hours per week spent grading', kind: 'm' }]);
+  const n = R.pick([150, 200, 400, 500, 800, 1200]);
+  const val = ctx.kind === 'p' ? `${R.int(12, 78)}%` : `${R.int(4, 12)}.${R.int(1, 9)} hours`;
+  const desc = ctx.kind === 'p' ? `A researcher selects a random sample of ${n} ${ctx.unit} from ${ctx.pop} and finds that ${val} of them ${ctx.what}.`
+    : `A researcher selects a random sample of ${n} ${ctx.unit} from ${ctx.pop} and finds that their mean ${ctx.mean} is ${val}.`;
+  const v = R.int(0, 2);
+  if (v === 0) return MC(`${desc} What is the population?`, ctx.pop.replace(/^all/, 'All'), [`The ${n} ${ctx.unit} in the sample`, `The value ${val}`, `All ${ctx.unit} in the United States`],
+    { hint: 'The population is the entire group the researcher wants to learn about.', sol: `<p>The population is <b>${ctx.pop}</b>. The ${n} ${ctx.unit} are the sample, and ${val} is a statistic.</p>` });
+  if (v === 1) return MC(`${desc} What is the sample?`, `The ${n} ${ctx.unit} who were selected`, [ctx.pop.replace(/^all/, 'All'), `The value ${val}`, `All ${ctx.unit} who agree with the statement`],
+    { hint: 'The sample is the group the researcher actually collects data from.', sol: `<p>The sample is <b>the ${n} ${ctx.unit} who were selected</b>.</p>` });
+  return MC(`${desc} Which statement is correct?`, `${val} is a statistic, because it describes the sample.`,
+    [`${val} is a parameter, because it describes the population.`, `${val} is a parameter, because it describes the sample.`, `${val} is a statistic, because it describes the population.`],
+    { hint: 'Statistic ↔ Sample. Parameter ↔ Population. Was this value computed from the sample?', sol: `<p>${val} was computed from the ${n} ${ctx.unit} in the sample, so it is a <b>statistic</b>.</p>` });
+};
+
+G.s3 = () => {
+  const cat = ['ZIP code', 'eye color', 'favorite sport', 'type of phone (iPhone, Android, other)', 'whether the person has a driver’s license', 'blood type', 'jersey number', 'state of birth', 'grade level (9th, 10th, 11th, 12th)'];
+  const quant = ['height (in centimeters)', 'number of siblings', 'time to run a mile (in minutes)', 'monthly phone bill (in dollars)', 'number of texts sent yesterday', 'GPA', 'age (in years)', 'hours of sleep last night', 'distance from home to school (in miles)'];
+  const v = R.int(0, 2);
+  if (v === 0) { const c = R.pick(cat); return MC('Which of the following variables is <b>categorical</b>?', c, R.sample(quant, 3),
+    { hint: 'A categorical variable places individuals into groups. Would it make sense to average the values?', sol: `<p><b>${c}</b> places each individual into a group (averaging makes no sense). The others are numerical measurements or counts.</p>` }); }
+  if (v === 1) { const c = R.pick(quant); return MC('Which of the following variables is <b>quantitative</b>?', c, R.sample(cat, 3),
+    { hint: 'A quantitative variable takes number values that you could sensibly average.', sol: `<p><b>${c}</b> is a measured or counted number, so it is quantitative. The others are labels or groups.</p>` }); }
+  let k = R.int(1, 3), m = R.int(2, 4); if (k === m) m = k + 1;
+  const vars = R.shuffle([...R.sample(cat, k), ...R.sample(quant, m)]);
+  const who = R.pick([['school nurse', 'student athletes'], ['coach', 'players on the team'], ['counselor', 'seniors'], ['researcher', 'adults in a study']]);
+  const N = R.int(20, 60);
+  return MC(`A ${who[0]} records the following information about each of ${N} ${who[1]}: ${vars.join('; ')}. Which describes the observational units and variables?`,
+    `The ${N} ${who[1]} are the observational units; there ${k === 1 ? 'is 1 categorical variable' : `are ${k} categorical variables`} and ${m} quantitative variables.`,
+    [`The ${who[0]} is the observational unit; there ${k === 1 ? 'is 1 categorical variable' : `are ${k} categorical variables`} and ${m} quantitative variables.`,
+     `The ${N} ${who[1]} are the observational units; there ${m === 1 ? 'is 1 categorical variable' : `are ${m} categorical variables`} and ${k} quantitative variable${k === 1 ? '' : 's'}.`,
+     `The ${N} ${who[1]} are the observational units; there are ${k + m} quantitative variables.`],
+    { hint: 'Observational units are the individuals the data describe. Sort each variable: label/group (categorical) or number you could average (quantitative)?',
+      sol: `<p>Units: the ${N} ${who[1]}.</p><p>Categorical: ${vars.filter(x => cat.includes(x)).join('; ')}.<br>Quantitative: ${vars.filter(x => quant.includes(x)).join('; ')}.</p>` });
+};
+
+G.s4 = () => {
+  const v = R.int(0, 2);
+  if (v < 2) {
+    const shape = R.pick(['right', 'left', 'sym']);
+    const ctx = R.pick([
+      { lab: 'Number of books read last month', base: 0, scale: 2 }, { lab: 'Minutes spent on social media', base: 10, scale: 9 },
+      { lab: 'Score on a 20-point quiz', base: 2, scale: 2.5 }, { lab: 'Number of pets', base: 0, scale: 1.2 }, { lab: 'Age of cars in a parking lot (years)', base: 0, scale: 2.5 }]);
+    const n = R.int(22, 30), d = makeData(shape, n, ctx.base, ctx.scale), m = S.mean(d), md = S.median(d);
+    const lo = Math.min(...d), hi = Math.max(...d), step = Math.max(1, Math.round((hi - lo) / 10));
+    const fig = FIG.dotplot(d, { label: ctx.lab, lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step, step: 1, tick: step, dot: hi - lo > 40 ? 3.5 : 5 });
+    const opts = { right: 'Skewed to the right, so the mean is greater than the median.', left: 'Skewed to the left, so the mean is less than the median.', sym: 'Roughly symmetric, so the mean and median are about equal.' };
+    const wrong = shape === 'right' ? 'Skewed to the right, so the mean is less than the median.' : 'Skewed to the left, so the mean is greater than the median.';
+    return MC(`The dotplot shows the ${ctx.lab.toLowerCase()} for ${n} randomly selected people. Which best describes the distribution?`, opts[shape],
+      [...Object.values(opts).filter(o => o !== opts[shape]), wrong], {
+        fig, hint: 'Find the long tail. The tail points to the direction of the skew, and the mean is pulled toward the tail.',
+        sol: `<p>${opts[shape]}</p><p>Mean = ${F.r(m)}, median = ${F.g(md)}.${shape !== 'sym' ? ' The mean is pulled toward the tail.' : ''}</p>` });
+  }
+  const w = R.pick([5, 10]), k = 7, start = R.pick([0, 10, 20]);
+  const edges = Array.from({ length: k + 1 }, (_, i) => start + i * w);
+  let fr, N, cum, idx;
+  for (;;) { fr = Array.from({ length: k }, () => R.int(3, 25)); N = S.sum(fr); cum = fr.map((_, i) => S.sum(fr.slice(0, i + 1)));
+    idx = cum.findIndex(c => c >= N / 2 + 1); if (idx > 0 && cum[idx - 1] < N / 2 && N % 2 === 0) break; }
+  const lab = R.pick(['Time to finish a puzzle (minutes)', 'Wait time at the DMV (minutes)', 'Daily high temperature (°F)', 'Score on a quiz (points)']);
+  const iv = i => `${edges[i]} to less than ${edges[i + 1]}`;
+  const choices = [idx - 1, idx + 1, idx + 2, idx - 2].filter(i => i >= 0 && i < k).slice(0, 3);
+  return MC(`The histogram summarizes ${N} values of ${lab.replace(/ \(.*/, '').toLowerCase()}. Which interval contains the median?`, iv(idx), choices.map(iv),
+    { fig: FIG.histogram(edges, fr, { label: lab }), sortNum: true,
+      hint: `With n = ${N}, the median is the average of the ${N / 2}th and ${N / 2 + 1}th values. Add up the bar heights from the left until you reach them.`,
+      sol: `<p>Running totals: ${cum.map((c, i) => `${iv(i)}: ${c}`).join('; ')}.</p><p>The ${N / 2}th and ${N / 2 + 1}th values are both in the bar <b>${iv(idx)}</b>.</p>` });
+};
+
+G.s5 = () => {
+  const n = R.pick([13, 15, 16, 17, 19, 20]);
+  const ctx = R.pick([{ lab: 'Points scored per game', base: 40, sp: 6 }, { lab: 'Minutes to finish homework', base: 20, sp: 7 },
+    { lab: 'Number of push-ups', base: 15, sp: 5 }, { lab: 'Price of a used textbook (dollars)', base: 30, sp: 8 }]);
+  let d = Array.from({ length: n }, () => Math.max(0, Math.round(ctx.base + R.normal() * ctx.sp)));
+  if (R.chance(0.7)) { const [q1, , q3] = S.quart(d); d[R.int(0, n - 1)] = Math.round(q3 + (1.8 + Math.random()) * (q3 - q1)) + 1; }
+  if (R.chance(0.25)) { const [q1, , q3] = S.quart(d); const v = Math.round(q1 - (1.8 + Math.random()) * (q3 - q1)) - 1; if (v > 0) d[R.int(0, n - 1)] = v; }
+  d.sort((a, b) => a - b);
+  const [q1, md, q3] = S.quart(d), iqr = q3 - q1, lo = q1 - 1.5 * iqr, hi = q3 + 1.5 * iqr, outs = d.filter(x => x < lo || x > hi);
+  if (iqr === 0 || d.some(x => x === lo || x === hi)) return G.s5();
+  const stem = `Here are the data for ${ctx.lab.toLowerCase()} for ${n} randomly selected people:<div class="datalist">${d.join(', ')}</div>`;
+  const work = `<p>Sorted data (n = ${n}). Median = ${F.g(md)}. Q1 = median of the lower half = ${F.g(q1)}; Q3 = median of the upper half = ${F.g(q3)}.</p>
+    <p>IQR = ${F.g(q3)} − ${F.g(q1)} = ${F.g(iqr)}. Fences: ${F.g(q1)} − 1.5(${F.g(iqr)}) = ${F.g(lo)} and ${F.g(q3)} + 1.5(${F.g(iqr)}) = ${F.g(hi)}.</p>
+    <p>Outliers: ${outs.length ? outs.join(', ') : 'none'}.</p><div class="tech"><span><b>TI-84:</b> <code>STAT → EDIT (enter the data in L1), then STAT → CALC → 1-Var Stats L1</code> (scroll down for Q1, Med, Q3)</span></div>`;
+  const v = R.int(0, 3);
+  const hint = 'Find the median first. Q1 is the median of the values below it, and Q3 is the median of the values above it (when n is odd, leave the median out of both halves).';
+  if (v === 0) return NUM(`${stem}Find the interquartile range (IQR).`, iqr, 0.01, { hint, sol: work });
+  if (v === 1) return NUM(`${stem}Find the upper fence for outliers, Q3 + 1.5 × IQR.`, hi, 0.01, { hint, sol: work });
+  if (v === 2) return NUM(`${stem}How many outliers are there according to the 1.5 × IQR rule?`, outs.length, 0, { hint: hint + ' Then compute the fences Q1 − 1.5·IQR and Q3 + 1.5·IQR.', sol: work });
+  const cand = [outs.length ? outs.join(' and ') : 'There are no outliers.'];
+  const ds = ['There are no outliers.', `${d[n - 1]} and ${d[n - 2]}`, `${d[0]} and ${d[n - 1]}`, `${d[0]}`, `${d[n - 1]}`, `${d[n - 2]}`].filter(x => x !== cand[0] && x !== `${outs.join(' and ')}`);
+  return MC(`${stem}Which values are outliers according to the 1.5 × IQR rule?`, cand[0], R.sample([...new Set(ds)], 3), { hint, sol: work });
+};
+
+G.s6 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const ctx = R.pick([{ w: 'the weights of apples at a grocery store', u: 'grams', m: 182, s: 14 }, { w: 'the commute times of workers at a company', u: 'minutes', m: 26, s: 8.4 },
+      { w: 'the scores on a statistics test', u: 'points', m: 78, s: 9.6 }, { w: 'the heights of sunflowers in a garden', u: 'cm', m: 165, s: 18 }]);
+    return MC(`For ${ctx.w}, the mean is ${ctx.m} ${ctx.u} and the standard deviation is ${ctx.s} ${ctx.u}. Which is the correct interpretation of the standard deviation?`,
+      `The values typically vary from the mean of ${ctx.m} ${ctx.u} by about ${ctx.s} ${ctx.u}.`,
+      [`All of the values are within ${ctx.s} ${ctx.u} of the mean.`, `The difference between the largest and smallest values is ${ctx.s} ${ctx.u}.`, `About half of the values are between ${ctx.m - ctx.s} and ${ctx.m + ctx.s} ${ctx.u}.`],
+      { hint: 'SD measures the typical distance of the values from the mean.', sol: `<p>The SD is a typical distance from the mean: values typically vary from ${ctx.m} by about ${ctx.s} ${ctx.u}. It is not a maximum, a range, or a guarantee about half the data.</p>` });
+  }
+  const base = R.int(20, 40), d = Array.from({ length: 11 }, () => base + R.int(0, 10));
+  const big = Math.max(...d) + R.int(25, 60); d[R.int(0, 10)] = big; d.sort((a, b) => a - b);
+  const m = S.mean(d), md = S.median(d), lab = R.pick(['minutes spent on homework', 'dollars spent at lunch this week', 'pages read last night']);
+  if (v === 1) return MC(`Here are the ${lab} for 11 students:<div class="datalist">${d.join(', ')}</div>Which measure of center better describes a typical student, and why?`,
+    `The median, because it is resistant to the outlier of ${big}.`, [`The mean, because it uses every value.`, `The mean, because it is resistant to the outlier of ${big}.`, `The median, because it is always larger than the mean.`],
+    { hint: 'Is there an extreme value? Which measure of center is resistant (not pulled by extreme values)?', sol: `<p>Mean = ${F.r(m)} (pulled up by ${big}); median = ${F.g(md)}. The <b>median</b> is resistant to the outlier, so it better describes a typical value.</p>` });
+  const d2 = d.filter(x => x !== big), m2 = S.mean(d2), md2 = S.median(d2);
+  return MC(`Here are the ${lab} for 11 students:<div class="datalist">${d.join(', ')}</div>If the value ${big} is removed, what happens to the mean and median?`,
+    'The mean decreases a lot; the median changes little or not at all.', ['The median decreases a lot; the mean changes little or not at all.', 'Both decrease by the same amount.', 'Neither one changes.'],
+    { hint: 'Which measure of center is resistant to extreme values?', sol: `<p>Mean: ${F.r(m)} → ${F.r(m2)}. Median: ${F.g(md)} → ${F.g(md2)}. The mean is not resistant, so removing the outlier changes it much more.</p>` });
+};
+
+G.s7 = () => {
+  const ctx = R.pick([
+    { d: 'daily high temperatures in a city (°C)', m: R.int(12, 30), s: R.int(3, 7), a: 32, b: 1.8, how: 'converted to °F using F = 1.8C + 32', u: '°F' },
+    { d: 'lengths of fish caught in a lake (inches)', m: R.int(10, 18), s: R.int(2, 4), a: 0, b: 2.54, how: 'converted to centimeters (multiply by 2.54)', u: 'cm' },
+    { d: 'scores on a quiz (points)', m: R.int(60, 80), s: R.int(5, 12), a: 5, b: 1, how: 'raised by adding 5 bonus points to every score', u: 'points' },
+    { d: 'scores on a 50-point test', m: R.int(32, 44), s: R.int(3, 7), a: 0, b: 2, how: 'converted to percents (multiply by 2)', u: '%' },
+    { d: 'hourly wages at a store (dollars)', m: R.int(14, 20), s: R.int(1, 3), a: 1.5, b: 1, how: 'increased by $1.50 per hour for every worker', u: 'dollars' }]);
+  const nm = ctx.a + ctx.b * ctx.m, ns = Math.abs(ctx.b) * ctx.s, askSD = R.chance(0.5);
+  const stem = `The ${ctx.d} have a mean of ${ctx.m} and a standard deviation of ${ctx.s}. All of the values are ${ctx.how}. What is the new ${askSD ? 'standard deviation' : 'mean'}?`;
+  return NUM(stem, askSD ? ns : nm, 0.01, {
+    unit: ctx.u, hint: 'Adding a constant shifts the mean (and median) but does not change the SD. Multiplying by a constant multiplies both the mean and the SD.',
+    sol: `<p>New mean = ${ctx.a ? `${ctx.b === 1 ? '' : ctx.b + '·'}${ctx.m} + ${ctx.a}` : `${ctx.b}·${ctx.m}`} = <b>${F.g(nm)}</b>.</p><p>New SD = ${ctx.b === 1 ? `${ctx.s} (adding does not change spread)` : `${ctx.b}·${ctx.s}`} = <b>${F.g(ns)}</b>${ctx.a && ctx.b !== 1 ? ' (the +' + ctx.a + ' does not change spread)' : ''}.</p>` });
+};
+
+G.s8 = () => {
+  const ctx = R.pick([{ w: 'Scores on a history test', u: 'points', m: R.int(65, 80), s: R.int(6, 12) }, { w: 'Heights of 10th-grade boys', u: 'inches', m: R.int(66, 70), s: 3 },
+    { w: 'Times to run a mile for a track team', u: 'minutes', m: 7, s: 0.8 }, { w: 'Weights of bags of rice', u: 'pounds', m: 20, s: 0.4 }]);
+  const v = R.int(0, 2);
+  if (v === 0) { const z = R.pick([-2.5, -1.75, -1.25, -0.5, 0.75, 1.5, 2.25]), x = ctx.m + z * ctx.s;
+    return NUM(`${ctx.w} have a mean of ${ctx.m} ${ctx.u} and a standard deviation of ${ctx.s} ${ctx.u}. One value is ${F.g(x)} ${ctx.u}. What is its z-score?`, z, 0.011,
+      { hint: 'z = (value − mean) / SD.', sol: `<p>z = (${F.g(x)} − ${ctx.m}) / ${ctx.s} = <b>${F.g(z)}</b>. The value is ${Math.abs(z)} standard deviations ${z < 0 ? 'below' : 'above'} the mean.</p>` }); }
+  if (v === 1) { const z = R.pick([-2, -1.5, -0.8, 1.2, 1.75, 2.5]), x = ctx.m + z * ctx.s;
+    return NUM(`${ctx.w} have a mean of ${ctx.m} ${ctx.u} and a standard deviation of ${ctx.s} ${ctx.u}. A value has a z-score of ${z}. What is the value?`, x, 0.011,
+      { unit: ctx.u, hint: 'Solve z = (x − mean)/SD for x: x = mean + z·SD.', sol: `<p>x = ${ctx.m} + (${z})(${ctx.s}) = <b>${F.g(x)}</b> ${ctx.u}.</p>` }); }
+  const A = { m: R.int(70, 80), s: R.int(5, 9) }, B = { m: R.int(500, 560), s: R.int(60, 100) };
+  const xa = A.m + R.int(4, 14), xb = B.m + R.int(40, 160), za = (xa - A.m) / A.s, zb = (xb - B.m) / B.s;
+  if (Math.abs(za - zb) < 0.15) return G.s8();
+  const better = za > zb ? 'Maya' : 'Leo';
+  return MC(`Maya scored ${xa} on a test with mean ${A.m} and SD ${A.s}. Leo scored ${xb} on a different test with mean ${B.m} and SD ${B.s}. Who did better relative to the other students who took the same test?`,
+    `${better}, because ${better === 'Maya' ? 'her' : 'his'} z-score is greater.`, [`${better === 'Maya' ? 'Leo' : 'Maya'}, because ${better === 'Maya' ? 'his' : 'her'} z-score is greater.`, 'Leo, because his score is a larger number.', 'They did equally well, because both scored above the mean.'],
+    { hint: 'Compare standardized scores: z = (score − mean)/SD for each student.', sol: `<p>Maya: z = (${xa} − ${A.m})/${A.s} = ${F.r(za)}. Leo: z = (${xb} − ${B.m})/${B.s} = ${F.r(zb)}.</p><p><b>${better}</b> has the larger z-score.</p>` });
+};
+
+G.s9 = () => {
+  for (let t = 0; t < 200; t++) {
+    const mk = () => { const q1 = R.int(20, 40), md = q1 + R.int(2, 9), q3 = md + R.int(2, 9), mn = q1 - R.int(3, 14), mx = q3 + R.int(3, 16); return [mn, q1, md, q3, mx]; };
+    const A = mk(), B = mk(), nA = 'Group A', nB = 'Group B';
+    const st = [];
+    const rA = A[4] - A[0], rB = B[4] - B[0], iA = A[3] - A[1], iB = B[3] - B[1];
+    if (A[2] !== B[3]) st.push([`The median of ${nA} is greater than at least 75% of the values in ${nB}.`, A[2] > B[3]]);
+    if (B[2] !== A[3]) st.push([`The median of ${nB} is greater than at least 75% of the values in ${nA}.`, B[2] > A[3]]);
+    if (rA !== rB) st.push([`The range of ${nA} is greater than the range of ${nB}.`, rA > rB]);
+    if (iA !== iB) st.push([`The interquartile range of ${nB} is greater than the interquartile range of ${nA}.`, iB > iA]);
+    if (rA !== 2 * rB) st.push([`The range of ${nA} is twice the range of ${nB}.`, false]);
+    const x = B[1] + 1; if (x < B[2]) st.push([`At least half of the values in ${nB} are greater than ${x}.`, true]);
+    const y = B[2] + 1; if (y < B[3]) st.push([`At least half of the values in ${nB} are greater than ${y}.`, false]);
+    const T = st.filter(s => s[1]), Fa = st.filter(s => !s[1]);
+    if (!T.length || Fa.length < 3) continue;
+    const lo = Math.floor((Math.min(A[0], B[0]) - 1) / 5) * 5, hi = Math.ceil(Math.max(A[4], B[4]) / 5) * 5;
+    const lab = R.pick(['Time to complete a task (minutes)', 'Score on a test', 'Number of steps (hundreds)']);
+    const c = R.pick(T)[0];
+    return MC('The boxplots summarize two distributions. Which statement is supported by the boxplots?', c, R.sample(Fa, 3).map(s => s[0]),
+      { fig: FIG.boxplots([{ name: nA, f: A }, { name: nB, f: B }], { label: lab, lo, hi, step: 5 }),
+        hint: 'Read each five-number summary (min, Q1, median, Q3, max). 25% of values lie in each section of a boxplot. Range = max − min; IQR = Q3 − Q1.',
+        sol: `<p>${nA}: ${A.join(', ')} (range ${rA}, IQR ${iA}). ${nB}: ${B.join(', ')} (range ${rB}, IQR ${iB}).</p><p>Supported: <b>${c}</b></p>` });
+  }
+  throw new Error('s9');
+};
+
+/* Mathispower4u videos (titles and links copied from mathispower4u.com/statistics.php) */
+const V = (t, id) => ({ t, u: 'https://youtu.be/' + id });
+const VIDEOS = {
+  s2: [V('Introduction to Statistics', 'zgcx1bs_uVo')],
+  s3: [V('Describing Categorical Data Using a Bar Graph, Pareto Chart, Pie Chart, and Pictogram', 'plDCgJC0jfI'), V('Describing Quantitative Data Using a Histogram', 'RWP2q4wyRds')],
+  s4: [V('Introduction to the Shape of a Distribution of a Variable', 'Cw6PGX3CdPg'), V('Dot Plots, Histograms, and Box Plots Using Desmos', 'MSzVqjYau4s'), V('Create a Stem and Leaf Plot', 'ogvZjD7Ip98')],
+  s5: [V('Quartiles and the Five Number Summary', '50Ped_AWNvw'), V('Determine Outliers by Hand (Odd)', '5P2XhZHD3D0'), V('Determine Outliers by Hand (Even)', '3ulgfkDA5Yg')],
+  s6: [V('Interpret the Mean and Standard Deviation of Two Data Sets', 'T2gCe1O7xi8'), V('Describing Quantitative Data Using Mean, Median, and Mode', '5sQAod4-az8'), V('Calculate the Sample Standard Deviation', 'QaGoVm6ZTKQ')],
+  s8: [V('Normal Distribution: Z-Scores', '4dryDMS_6U4'), V('Introduction to Percentiles', '2MtmWtEiAdw')],
+  s9: [V('Describing Quantitative Data using a Box Plot', '4Y7Z7_1TrSI'), V('Ex 1: Compare Two Box Plot Values', '_b2xxjTgVUo'), V('Ex 2: Compare Two Box Plot Values', 'gItHTHsbNyI')],
+  s10: [V('Introduction to Experiments and Confounding', 'rbW9rs7rFis')],
+  s11: [V('Statistics: Sampling Methods', 's6ApdTvgvOs'), V('Statistics: Collecting Data Exercises', 'NnvN5gid-Mk')],
+  s12: [V('Statistics: Sources of Bias', 'j8sOuCo0ybY'), V('Statistics: Collecting Data Exercises', 'NnvN5gid-Mk')],
+  s13: [V('Introduction to Experiments and Confounding', 'rbW9rs7rFis')],
+  s14: [V('Introduction to Experiments and Confounding', 'rbW9rs7rFis'), V('Control Groups and the Placebo Effect', 'R8VB6MqH7cQ')],
+  s17: [V('Ex: Find Conditional Probability Using a Table', 'D6Xo2YiGKvk'), V('Conditional Probability Using a Table: Pass a Course and Doing Homework', 'SOeS9B326Fs')],
+  s18: [V('Introduction to Probability', 'YWt_u5l_jHs')],
+  s19: [V('Probability: Determine the Probability of the Union of Events', 'bHQoOPAgcpM'), V('Probability: Probability of Mutually Exclusive Events', 'zxhDOvS2c3k'), V('Probability: The Probability of the Complement of an Event', '7oDkPOE-Fek')],
+  s20: [V('Probability: The Probability of Independent Events', 'QsnfXUqsFPU'), V('Ex: Determine Conditional Probability from a Table', 'k2_nOTwOF8o')],
+  s21: [V('Probability: The Probability of Independent Events', 'QsnfXUqsFPU'), V('Probability of Two Independent Events: Two Rolls of a Fair Die', 'F-UhenTXM1g'), V('Probability: The Probability of the Complement of an Event', '7oDkPOE-Fek')],
+  s22: [V('Probability: Bayes’ Theorem', 'kYfXpOJtRFc'), V('Conditional Probability: Bayes’ Theorem – Disease Testing (Table and Formula)', 'QW08xJRNY94')],
+  s23: [V('Probability Distribution Function for a Discrete Random Variable', '8tzaV3RK53Y')],
+  s24: [V('Expected Value of a Discrete Probability Distribution', '5zwZNP1tLAQ'), V('Find the Expected Value (Mean) for a Discrete Random Variable Prob Dist - Full Table', '9OsOc6-fWFA')],
+  s25: [V('Determine Binomial Probabilities Using the TI-84', 'FpNxHOqC6bU'), V('Determine Binomial Probabilities Using Desmos', 'GQ3H9jubGLM'), V('Find the Mean and Standard Deviation of a Binomial Distribution (Desmos)', 'qL3EClCI2jY')],
+  s26: [V('Normal Distribution and Empirical Rule With Lesson', 'qG3TY_U-1Gs'), V('Use the Empirical Rule to Find Percentages from Graph', 'McAo1VwF9b4'), V('Normal Distribution: Find Probability of Data Values Using the TI84', 'uoQ_g9O7Ij4')],
+  s27: [V('Ex 1: Find a Data Value Given a Probability (Normal, TI-84)', 'gdO15dxWONI'), V('Ex 2: Find a Data Value Given a Probability (Normal, TI-84)', '3nb6E1M-bH8')],
+};
+
+/* ===================== Unit 1B ===================== */
+const OBS = [
+  { d: 'A survey of 900 randomly selected high school students found that students who sleep at least 8 hours a night have higher average GPAs than students who sleep less.', e: 'getting at least 8 hours of sleep', r: 'higher GPA', c: 'Students with fewer after-school jobs and activities may both sleep more and have more time to study.' },
+  { d: 'A study of 5,000 adults found that people who drink green tea every day tend to live longer than people who do not.', e: 'drinking green tea', r: 'living longer', c: 'People who drink green tea may also exercise more and eat healthier diets, which also affect how long they live.' },
+  { d: 'Data from 200 cities show that cities with more police officers have more crimes.', e: 'having more police officers', r: 'more crime', c: 'Population size: larger cities have both more police officers and more crimes.' },
+  { d: 'A study of elementary school students found that students with larger shoe sizes have higher reading scores.', e: 'having larger feet', r: 'higher reading scores', c: 'Age: older students have larger feet and also read better.' },
+  { d: 'A survey of 1,200 randomly selected seniors found that students who took more AP classes had higher average SAT scores.', e: 'taking AP classes', r: 'higher SAT scores', c: 'Students with stronger prior academic preparation are more likely to take AP classes and also tend to score higher on the SAT.' },
+  { d: 'A study of 400 homes found that homes with swimming pools have higher electric bills.', e: 'having a pool', r: 'higher electric bills', c: 'House size: larger homes are more likely to have pools and also use more electricity.' }];
+const EXPS = [
+  { d: 'Sixty tomato plants are randomly assigned to receive 0, 1, or 2 cups of compost per week. After 8 weeks, the number of tomatoes on each plant is counted.', u: 'the 60 tomato plants', t: '0, 1, and 2 cups of compost per week', r: 'the number of tomatoes on each plant', ex: 'amount of compost', x: 'the 8 weeks' },
+  { d: 'Forty volunteers are randomly assigned to chew gum or not chew gum while taking a 20-minute memory test. Each volunteer’s score on the test is recorded.', u: 'the 40 volunteers', t: 'chewing gum and not chewing gum', r: 'score on the memory test', ex: 'whether the volunteer chews gum', x: 'the 20-minute test length' },
+  { d: 'Twenty-four identical batteries are randomly assigned to be stored at 0°C, 20°C, or 40°C for one month. Then the percent of charge remaining in each battery is measured.', u: 'the 24 batteries', t: '0°C, 20°C, and 40°C storage temperatures', r: 'percent of charge remaining', ex: 'storage temperature', x: 'one month' },
+  { d: 'Thirty basketball players are randomly assigned to practice with shooting drill A or drill B for 3 weeks. Then each player’s free-throw percentage on 50 shots is recorded.', u: 'the 30 basketball players', t: 'drill A and drill B', r: 'free-throw percentage on 50 shots', ex: 'type of shooting drill', x: 'the 3 weeks of practice' },
+  { d: 'Thirty-six loaves of bread are randomly assigned to rise for 1, 2, or 3 hours before baking. The height of each loaf is measured after baking.', u: 'the 36 loaves of bread', t: '1, 2, and 3 hours of rising time', r: 'height of the baked loaf', ex: 'rising time', x: 'the baking temperature' }];
+
+G.s10 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) { const o = R.pick(OBS);
+    return MC(`${o.d} Which is the best explanation for why we cannot conclude that ${o.e} causes ${o.r}?`, `This is an observational study, and a confounding variable may explain the association. ${o.c}`,
+      ['The sample is too small to show any association.', 'This is an experiment, so the results only apply to the people in the study.', `Because the subjects were randomly selected, the association must be caused by ${o.e}.`],
+      { hint: 'Was a treatment imposed, or were individuals just observed? What other variable might be related to both variables?', sol: `<p>No treatment was imposed, so this is an observational study. <b>${o.c}</b> That variable is confounded with ${o.e}, so we cannot conclude cause and effect.</p>` }); }
+  if (v === 1) { const useExp = R.chance(0.5), x = useExp ? R.pick(EXPS).d : R.pick(OBS).d;
+    return MC(`${x} Is this an observational study or an experiment?`, useExp ? 'An experiment, because a treatment was imposed on the subjects.' : 'An observational study, because no treatment was imposed; the researchers only recorded data.',
+      [useExp ? 'An observational study, because no treatment was imposed; the researchers only recorded data.' : 'An experiment, because a treatment was imposed on the subjects.', 'An experiment, because the data were collected from many individuals.', 'An observational study, because it uses random selection.'],
+      { hint: 'In an experiment, researchers deliberately impose a treatment. In an observational study, they only observe.', sol: `<p>${useExp ? 'Researchers randomly assigned the treatments, so it is an <b>experiment</b>.' : 'The researchers did not assign anything, so it is an <b>observational study</b>.'}</p>` }); }
+  const o = R.pick(OBS), others = R.sample(OBS.filter(z => z !== o), 3).map(z => z.c.split(':')[0].replace(/ may.*| are more.*| with.*/, ''));
+  const conf = o.c;
+  return MC(`${o.d} Which is the best example of a confounding variable in this study?`, conf, ['The number of individuals in the study was too small.', `The response variable itself (${o.r}).`, 'The individuals were selected at random.'], {
+    hint: 'A confounding variable is related to the explanatory variable AND affects the response. Which option fits <i>this</i> context?', sol: `<p><b>${conf}</b></p>` });
+};
+
+G.s11 = () => {
+  const k = R.pick([10, 15, 20, 25]), n = R.pick([40, 60, 80]), N = k * n;
+  const T = {
+    'simple random sample': `A principal numbers the ${N} students at the school from 1 to ${N} and uses a random number generator to choose ${n} different numbers. The students with those numbers are surveyed.`,
+    'stratified random sample': `A city divides its residents by neighborhood (4 neighborhoods) and randomly selects ${n / 4} residents from each neighborhood to survey.`,
+    'cluster sample': `An airline randomly selects 4 of its ${R.int(60, 90)} flights on one day and surveys every passenger on those 4 flights.`,
+    'systematic random sample': `A store manager picks a random number from 1 to ${k}, surveys the customer in that position, and then surveys every ${k}th customer after that.`,
+    'convenience sample': `A reporter surveys the first ${n} people who walk past her on a downtown sidewalk.`,
+    'voluntary response sample': `A website posts a poll and invites visitors to vote. ${n * 20} visitors respond.` };
+  const keys = Object.keys(T), c = R.pick(keys.slice(0, 4));
+  return MC(`${T[c]} What type of sample is this?`, c, R.sample(keys.filter(x => x !== c), 3), {
+    hint: 'SRS: every group of n is equally likely. Stratified: random sample from EACH group. Cluster: randomly choose whole groups and survey everyone in them. Systematic: random start, then every kth.',
+    sol: `<p>This is a <b>${c}</b>.</p>` });
+};
+
+G.s12 = () => {
+  const B = [
+    { d: 'To estimate the average number of hours per week that students at a school study, a student surveys the people in the school library on a Saturday.', t: 'convenience sampling', dir: 'too high', why: 'Students in the library on a Saturday probably study more than typical students.' },
+    { d: 'To estimate the proportion of city residents who buy organic food, a researcher surveys shoppers at an organic grocery store.', t: 'convenience sampling', dir: 'too high', why: 'People at an organic store are more likely to buy organic food than typical residents.' },
+    { d: 'To estimate the proportion of city residents who think a new parking fee is fair, a news website asks visitors to vote in an online poll.', t: 'voluntary response', dir: 'too low', why: 'People who are angry about the fee are the most likely to bother voting.' },
+    { d: 'To estimate the proportion of city residents who ride the bus, a survey is mailed to a random sample of people from the list of registered car owners.', t: 'undercoverage', dir: 'too low', why: 'People without cars, who are more likely to ride the bus, are left out of the list.' },
+    { d: 'A school emails a survey about how many hours teachers work each week to all of its teachers. The teachers who feel most overworked are the least likely to find time to respond.', t: 'nonresponse', dir: 'too low', why: 'The teachers who work the most hours are the ones not responding.' },
+    { d: 'A police officer in uniform stops drivers and asks how often they drive above the speed limit, to estimate the proportion of drivers who speed.', t: 'response bias', dir: 'too low', why: 'Drivers are unlikely to admit speeding to a police officer.' },
+    { d: 'A survey asks a random sample of adults, “Don’t you agree that the dangerous intersection on Main Street needs a traffic light?” to estimate the proportion who support a new light.', t: 'response bias (question wording)', dir: 'too high', why: 'The leading wording pushes people to agree.' }];
+  const b = R.pick(B);
+  if (R.chance(0.5)) return MC(`${b.d} Which type of bias is most likely present?`, b.t,
+    R.sample(['convenience sampling', 'voluntary response', 'undercoverage', 'nonresponse', 'response bias'].filter(x => !b.t.startsWith(x) && !x.startsWith(b.t.split(' (')[0])), 3),
+    { hint: 'Ask: Who chose the sample? Who was left out? Who didn’t answer? Was anyone pushed toward an answer?', sol: `<p><b>${b.t[0].toUpperCase() + b.t.slice(1)}.</b> ${b.why}</p>` });
+  const other = b.dir === 'too high' ? 'too low' : 'too high';
+  return MC(`${b.d} How will this most likely affect the estimate?`, `The estimate will likely be ${b.dir}, because of ${b.t}.`,
+    [`The estimate will likely be ${other}, because of ${b.t}.`, 'The estimate will be accurate, because the sample is large.', `The estimate will likely be ${b.dir}, but only because the sample is too small.`],
+    { hint: 'Think about who ends up in the sample (or answering) and how they differ from the population.', sol: `<p><b>${b.dir[0].toUpperCase() + b.dir.slice(1)}</b> (${b.t}). ${b.why}</p>` });
+};
+
+G.s13 = () => {
+  const e = R.pick(EXPS), v = R.int(0, 3);
+  const all = { u: e.u, t: e.t, r: e.r, x: e.x };
+  const ask = [['experimental units', 'u'], ['treatments', 't'], ['response variable', 'r'], ['explanatory variable', 'ex']][v];
+  const correct = v === 3 ? e.ex : all[ask[1]];
+  const dis = (v === 3 ? [e.r, e.u, e.x] : Object.entries(all).filter(([k]) => k !== ask[1]).map(([, x]) => x));
+  return MC(`${e.d} What ${v === 1 ? 'are' : v === 0 ? 'are' : 'is'} the ${ask[0]}?`, correct, dis, {
+    hint: 'Experimental units: what the treatments are assigned to. Treatments: the conditions applied. Response: what is measured at the end. Explanatory variable: the variable whose levels are the treatments.',
+    sol: `<p>Units: ${e.u}. Treatments: ${e.t}. Explanatory variable: ${e.ex}. Response: ${e.r}.</p><p>So the answer is <b>${correct}</b>.</p>` });
+};
+
+G.s14 = () => {
+  const v = R.int(0, 1);
+  if (v === 0) {
+    const D = [
+      ['completely randomized', `Fifty volunteers are randomly assigned, 25 each, to use a new allergy medicine or a placebo, and their symptoms are compared.`],
+      ['randomized block (not matched pairs)', `A coach separates 40 runners into 20 sprinters and 20 distance runners. Within each group, she randomly assigns half to a new warm-up and half to the standard warm-up.`],
+      ['matched pairs', `Each of 30 students takes a reading test once with background music and once in silence, with the order decided by a coin flip.`],
+      ['matched pairs', `Twenty pairs of identical twins are recruited. In each pair, a coin flip decides which twin follows a new diet; the other follows the standard diet.`],
+      ['randomized block (not matched pairs)', `A farmer has 24 plots: 12 in a dry field and 12 in a wet field. In each field, he randomly assigns 6 plots to each of two seed varieties.`],
+      ['completely randomized', `Sixty plants are randomly divided into three groups of 20, and each group gets a different fertilizer.`]];
+    const [c, d] = R.pick(D);
+    return MC(`${d} What type of design is this?`, `A ${c} design`, ['A completely randomized design', 'A randomized block (not matched pairs) design', 'A matched pairs design', 'A stratified random sample'].filter(x => x !== `A ${c} design`),
+      { hint: 'Matched pairs: each subject gets both treatments, or very similar pairs are split. Block: subjects are first grouped by a variable, then randomized within each group. Completely randomized: one random assignment for everyone.',
+        sol: `<p>This is a <b>${c}</b> design.</p>` });
+  }
+  const P = [
+    ['What is the main purpose of random assignment in an experiment?', 'To create roughly equivalent groups, so that a difference in the response can be attributed to the treatments', ['To make sure the results can be generalized to a larger population', 'To make the study double-blind', 'To reduce the number of subjects needed']],
+    ['What is the main purpose of a control group in an experiment?', 'To provide a baseline for comparing the effects of the other treatment(s)', ['To make sure every subject receives the new treatment', 'To make the results apply to everyone in the population', 'To eliminate all variability in the response']],
+    ['Why might researchers use a placebo and keep subjects blind to their treatment?', 'So that subjects’ expectations about the treatment (the placebo effect) do not affect the response', ['To create roughly equivalent groups', 'To increase the number of treatments', 'To make sure the sample is random']],
+    ['What is the main purpose of blocking in an experiment?', 'To account for a variable that affects the response, which reduces variability and makes the treatment effect easier to detect', ['To make sure the subjects do not know which treatment they get', 'To allow the results to be generalized to a population', 'To replace random assignment']],
+    ['What is the purpose of replication (using many experimental units in each treatment group)?', 'So that the effects of chance variation in the random assignment average out and real treatment effects can be detected', ['So that each subject gets every treatment', 'So that the experiment is double-blind', 'So that no confounding variables exist']]];
+  const [q, c, d] = R.pick(P);
+  return MC(q, c, d, { hint: 'Think about what each design principle (random assignment, control, blinding, blocking, replication) does.', sol: `<p><b>${c}.</b></p>` });
+};
+
+G.s15 = () => {
+  const ctx = R.pick([
+    { s: 'Students who practiced with a new math app scored higher on a quiz than students who did not, by an average of', u: 'points', sd: R.pick([1.5, 2, 2.5]), step: 0.5, lab: 'Simulated difference in means (app − no app, points)', tick: 1 },
+    { s: 'Plants given a new fertilizer grew taller than plants given the standard fertilizer, by an average of', u: 'cm', sd: R.pick([0.8, 1, 1.2]), step: 0.2, lab: 'Simulated difference in means (new − standard, cm)', tick: 0.5 },
+    { s: 'The proportion of patients who improved was greater with a new treatment than with the standard treatment, by', u: '', sd: R.pick([0.08, 0.1, 0.12]), step: 0.02, lab: 'Simulated difference in proportions (new − standard)', tick: 0.1 }]);
+  const sim = Array.from({ length: 100 }, () => Math.round(R.normal() * ctx.sd / ctx.step) * ctx.step);
+  const sig = R.chance(0.5), sorted = sim.slice().sort((a, b) => b - a);
+  // choose observed so the tail count is clearly small (<= 3) or clearly not (>= 12)
+  let obs = sig ? sorted[R.int(0, 2)] + ctx.step : sorted[R.int(11, 25)];
+  obs = Math.round(obs / ctx.step) * ctx.step; if (obs <= 0) obs = ctx.step;
+  const k = sim.filter(x => x >= obs - 1e-9).length; if (sig ? k > 3 : k < 12) return G.s15();
+  const os = F.g(obs), lo = -Math.ceil(3.6 * ctx.sd / ctx.tick) * ctx.tick;
+  const fig = FIG.dotplot(sim, { label: ctx.lab, lo, hi: -lo, step: ctx.step, unitStep: ctx.step, tick: ctx.tick, dot: 3.4 });
+  const yes = k === 0 ? `Yes. A difference of ${os} or more never happened in the 100 trials, so it is unlikely to happen by chance alone.` : `Yes. A difference of ${os} or more happened in only ${k} of the 100 trials, so it is unlikely to happen by chance alone.`;
+  const no = `No. A difference of ${os} or more happened in ${k} of the 100 trials, so a difference this large could plausibly happen by chance alone.`;
+  return MC(`In a randomized experiment, ${ctx.s.toLowerCase().startsWith('the') ? ctx.s[0].toLowerCase() + ctx.s.slice(1) : ctx.s[0].toLowerCase() + ctx.s.slice(1)} ${os}${ctx.u ? ' ' + ctx.u : ''}. To see what differences could happen by chance alone, 100 trials of a simulation of the random assignment were done, assuming the treatment has no effect. Is the observed difference statistically significant?`,
+    sig ? yes : no, [sig ? no : yes, 'Yes, because the simulated differences are centered at 0.', 'No, because the simulated differences are centered at 0.'],
+    { fig, hint: `Count the dots at ${os} or greater. If a difference this large rarely happens by chance (only a few out of 100), the result is statistically significant.`,
+      sol: `<p>${k} of the 100 simulated differences were ${os} or greater (about ${k}%).</p><p><b>${sig ? yes : no}</b></p>` });
+};
+
+G.s16 = () => {
+  const rs = R.chance(0.5), ra = R.chance(0.5);
+  const pop = R.pick(['adults in Albuquerque', 'students at a large high school', 'employees at a large company']);
+  const study = R.pick([['use a standing desk', 'complete more work', 'Using a standing desk'], ['take a short walk after lunch', 'report better focus', 'Taking a short walk after lunch'], ['use a planner app', 'turn in more assignments on time', 'Using a planner app']]);
+  const how = `${rs ? `A random sample of 120 ${pop}` : `One hundred twenty volunteers from ${pop}`} ${ra ? `were randomly assigned to ${study[0]} or not` : `were asked whether they ${study[0]}`}. Those who ${study[0]} were significantly more likely to ${study[1]}.`;
+  const C = {
+    'TT': `${study[2]} causes people to ${study[1]}, and this applies to all ${pop}.`,
+    'FT': `${study[2]} causes people to ${study[1]}, but only for people like the volunteers in this study.`,
+    'TF': `People who ${study[0]} are more likely to ${study[1]} among all ${pop}, but we cannot conclude cause and effect.`,
+    'FF': `People who ${study[0]} were more likely to ${study[1]}, but only for these 120 people, and we cannot conclude cause and effect.` };
+  const key = (rs ? 'T' : 'F') + (ra ? 'T' : 'F');
+  return MC(`${how} Which conclusion is appropriate?`, C[key], Object.entries(C).filter(([k]) => k !== key).map(([, x]) => x), {
+    hint: 'Random <b>sampling</b> → you can generalize to the population. Random <b>assignment</b> → you can conclude cause and effect.',
+    sol: `<p>Random sampling: <b>${rs ? 'yes' : 'no'}</b> → ${rs ? `generalize to all ${pop}` : 'only people like these volunteers'}. Random assignment: <b>${ra ? 'yes' : 'no'}</b> → ${ra ? 'cause and effect' : 'association only'}.</p><p>${C[key]}</p>` });
+};
+
+/* ===================== Unit 2A ===================== */
+function twoWay() {
+  const ctx = R.pick([
+    { rows: ['Junior', 'Senior'], cols: ['Pizza', 'Salad', 'Tacos'], rv: 'grade', cv: 'favorite lunch', who: 'students' },
+    { rows: ['Under 30', '30 or older'], cols: ['Phone', 'Laptop', 'TV'], rv: 'age group', cv: 'main device for streaming', who: 'adults' },
+    { rows: ['Plays a sport', 'No sport'], cols: ['Under 7 h', '7–8 h', 'Over 8 h'], rv: 'sport participation', cv: 'hours of sleep', who: 'students' },
+    { rows: ['Dog owner', 'Not a dog owner'], cols: ['Walk', 'Bike', 'Drive'], rv: 'dog ownership', cv: 'way of commuting', who: 'adults' }]);
+  const T = ctx.rows.map(() => ctx.cols.map(() => R.int(8, 60)));
+  return { ...ctx, T, rt: T.map(r => S.sum(r)), ct: ctx.cols.map((_, j) => S.sum(T.map(r => r[j]))), N: S.sum(T.flat()) };
+}
+function twoWayHTML(w) {
+  return FIG.table([['', ...w.cols, 'Total'], ...w.rows.map((r, i) => [r, ...w.T[i], w.rt[i]]), ['Total', ...w.ct, w.N]]);
+}
+G.s17 = () => {
+  const w = twoWay(), i = R.int(0, 1), j = R.int(0, 2), v = R.int(0, 3);
+  const intro = `A random sample of ${w.N} ${w.who} were classified by ${w.rv} and ${w.cv}. Suppose one of them is selected at random.`;
+  const tab = twoWayHTML(w), base = { fig: tab, isProb: true, hint: 'Decide what the “total” is: the whole table (marginal or joint) or one row/column (conditional, “given”).' };
+  if (v === 0) return NUM(`${intro} Find P(${w.cols[j]}).`, w.ct[j] / w.N, 0.0015, { ...base, sol: `<p>P(${w.cols[j]}) = ${w.ct[j]}/${w.N} = <b>${F.r(w.ct[j] / w.N, 3)}</b></p>` });
+  if (v === 1) return NUM(`${intro} Find P(${w.rows[i]} and ${w.cols[j]}).`, w.T[i][j] / w.N, 0.0015, { ...base, sol: `<p>P(${w.rows[i]} and ${w.cols[j]}) = ${w.T[i][j]}/${w.N} = <b>${F.r(w.T[i][j] / w.N, 3)}</b></p>` });
+  if (v === 2) return NUM(`${intro} Find P(${w.cols[j]} | ${w.rows[i]}), the probability of ${w.cols[j]} given ${w.rows[i]}.`, w.T[i][j] / w.rt[i], 0.0015,
+    { ...base, sol: `<p>Restrict to the ${w.rows[i]} row: ${w.T[i][j]}/${w.rt[i]} = <b>${F.r(w.T[i][j] / w.rt[i], 3)}</b></p>` });
+  return NUM(`${intro} Find P(${w.rows[i]} | ${w.cols[j]}), the probability of ${w.rows[i]} given ${w.cols[j]}.`, w.T[i][j] / w.ct[j], 0.0015,
+    { ...base, sol: `<p>Restrict to the ${w.cols[j]} column: ${w.T[i][j]}/${w.ct[j]} = <b>${F.r(w.T[i][j] / w.ct[j], 3)}</b></p>` });
+};
+
+G.s18 = () => {
+  if (R.chance(0.45)) {
+    const ctx = R.pick([['A basketball player makes', 'of her free throws'], ['A coin-operated machine gives a prize to', 'of players'], ['A weather model says it rains on', 'of days in April']]);
+    const p = R.pick([0.2, 0.3, 0.4, 0.6, 0.7, 0.75, 0.8]);
+    return MC(`${ctx[0]} ${F.pct(p)} ${ctx[1]} in the long run. Which statement is correct?`, `Over many, many trials, the proportion of successes will tend to get closer to ${p}.`,
+      [`If there are three failures in a row, a success is more likely on the next trial.`, `In any 10 trials, there will be exactly ${p * 10} successes.`, `In 100 trials, there will be exactly ${Math.round(p * 100)} successes.`],
+      { hint: 'The law of large numbers is about the long run. Short-run results vary, and chance has no memory.', sol: '<p><b>Law of large numbers:</b> the proportion of successes settles near the true probability over many trials. Short runs vary and past results do not make an outcome “due.”</p>' });
+  }
+  const p = R.pick([0.2, 0.25, 0.3, 0.4, 0.6, 0.7, 0.75]);
+  const asg = [];
+  const mk = (good) => {
+    const opts = [];
+    if (Math.abs(p * 10 - Math.round(p * 10)) < 1e-9) { const k = Math.round(p * 10) + (good ? 0 : 1); opts.push(`Generate a random digit from 0 to 9. Let 0–${k - 1} represent a success and ${k}–9 a failure.`); }
+    const k100 = Math.round(p * 100) + (good ? 0 : R.pick([-5, 5])); opts.push(`Generate a random integer from 1 to 100. Let 1–${k100} represent a success and ${k100 + 1}–100 a failure.`);
+    for (const m of [4, 5, 8, 20]) if (Math.abs(p * m - Math.round(p * m)) < 1e-9 && p * m >= 1) { const k = Math.round(p * m) + (good ? 0 : 1); if (k < m) opts.push(`Generate a random integer from 1 to ${m}. Let 1–${k} represent a success and ${k + 1}–${m} a failure.`.replace('1–1 ', '1 ')); }
+    return R.pick(opts);
+  };
+  const truth = [R.chance(0.6), R.chance(0.6), R.chance(0.6)];
+  const items = truth.map(t => mk(t));
+  if (new Set(items).size < 3) return G.s18();
+  const label = ['I', 'II', 'III'], subsets = ['I only', 'II only', 'III only', 'I and II only', 'I and III only', 'II and III only', 'I, II, and III', 'None of them'];
+  const key = truth.map((t, i) => t ? label[i] : null).filter(Boolean);
+  const ans = key.length === 0 ? 'None of them' : key.length === 3 ? 'I, II, and III' : key.length === 1 ? `${key[0]} only` : `${key[0]} and ${key[1]} only`;
+  return MC(`An event has probability ${p}. Which of the following could be used to simulate one trial?<ol class="roman"><li>${items[0]}</li><li>${items[1]}</li><li>${items[2]}</li></ol>`, ans,
+    R.sample(subsets.filter(s => s !== ans), 3), { hint: `For each one, compute (number of success outcomes) ÷ (total number of outcomes) and compare it with ${p}.`,
+      sol: '<ol class="roman">' + items.map((it, i) => `<li>${truth[i] ? '✔ works' : '✘ does not work'}: the share of outcomes that count as a success ${truth[i] ? 'equals' : 'does not equal'} ${p}.</li>`).join('') + `</ol><p>Answer: <b>${ans}</b></p>` });
+};
+
+G.s19 = () => {
+  const ctx = R.pick([['has a library card', 'plays a school sport', 'does not play a school sport', 'have a library card', 'play a school sport'], ['owns a bike', 'has a part-time job', 'does not have a part-time job', 'own a bike', 'have a part-time job'], ['takes Spanish', 'is in the band', 'is not in the band', 'take Spanish', 'are in the band'], ['drinks coffee', 'eats breakfast every day', 'does not eat breakfast every day', 'drink coffee', 'eat breakfast every day']]);
+  const pA = R.int(20, 60) / 100, pB = R.int(15, 50) / 100, pAB = R.int(3, Math.round(Math.min(pA, pB) * 100) - 3) / 100;
+  const por = pA + pB - pAB, v = R.int(0, 2);
+  if (por > 0.92) return G.s19();
+  const intro = `At a large school, ${F.pct(pA)} of students ${ctx[3]}, ${F.pct(pB)} ${ctx[4]}, and ${F.pct(pAB)} do both. A student is selected at random.`;
+  const hint = 'Addition rule: P(A or B) = P(A) + P(B) − P(A and B). Complement: P(not A) = 1 − P(A). A Venn diagram helps.';
+  if (v === 0) return NUM(`${intro} Find the probability that the student ${ctx[0]} or ${ctx[1]}.`, por, 0.0015, { isProb: true, hint, sol: `<p>${pA} + ${pB} − ${pAB} = <b>${F.r(por, 2)}</b></p>` });
+  if (v === 1) return NUM(`${intro} Find the probability that the student does neither.`, 1 - por, 0.0015, { isProb: true, hint, sol: `<p>P(A or B) = ${pA} + ${pB} − ${pAB} = ${F.r(por, 2)}. P(neither) = 1 − ${F.r(por, 2)} = <b>${F.r(1 - por, 2)}</b></p>` });
+  return NUM(`${intro} Find the probability that the student ${ctx[0]} but ${ctx[2]}.`, pA - pAB, 0.0015,
+    { isProb: true, hint: 'Draw a Venn diagram. The “A only” region is P(A) − P(A and B).', sol: `<p>${pA} − ${pAB} = <b>${F.r(pA - pAB, 2)}</b></p>` });
+};
+
+G.s20 = () => {
+  if (R.chance(0.5)) {
+    const pA = R.pick([0.2, 0.3, 0.4, 0.5, 0.6]), pB = R.pick([0.25, 0.4, 0.5, 0.7]), ind = R.chance(0.5);
+    const pAB = ind ? Math.round(pA * pB * 1000) / 1000 : Math.round((pA * pB + R.pick([-1, 1]) * R.int(3, 8) / 100) * 1000) / 1000;
+    if (pAB <= 0) return G.s20();
+    return MC(`Events A and B have P(A) = ${pA}, P(B) = ${pB}, and P(A and B) = ${pAB}. Are A and B independent?`,
+      ind ? 'Yes, because P(A) × P(B) = P(A and B).' : 'No, because P(A) × P(B) ≠ P(A and B).',
+      [ind ? 'No, because P(A) × P(B) ≠ P(A and B).' : 'Yes, because P(A) × P(B) = P(A and B).', 'No, because A and B can happen at the same time.', 'Yes, because A and B are mutually exclusive.'],
+      { hint: 'Independent means P(A and B) = P(A)·P(B) (equivalently P(A | B) = P(A)).', sol: `<p>P(A)·P(B) = ${pA}·${pB} = ${F.g(pA * pB)}, and P(A and B) = ${pAB}. ${ind ? 'Equal' : 'Not equal'}, so <b>${ind ? '' : 'not '}independent</b>.</p>` });
+  }
+  const ind = R.chance(0.45), w = twoWay();
+  if (ind) { const colp = w.cols.map(() => R.int(2, 6)), rowt = [R.int(4, 10) * 10, R.int(4, 10) * 10], s = S.sum(colp);
+    if (rowt.some(t => (t * colp[0]) % s || (t * colp[1]) % s || (t * colp[2]) % s)) return G.s20();
+    w.T = rowt.map(t => colp.map(c => t * c / s)); w.rt = w.T.map(r => S.sum(r)); w.ct = w.cols.map((_, j) => S.sum(w.T.map(r => r[j]))); w.N = S.sum(w.T.flat()); }
+  const i = 0, j = R.int(0, 2), cond = w.T[i][j] / w.rt[i], marg = w.ct[j] / w.N;
+  if (!ind && Math.abs(cond - marg) < 0.04) return G.s20();
+  const isInd = Math.abs(cond - marg) < 1e-9;
+  return MC(`A random sample of ${w.N} ${w.who} were classified by ${w.rv} and ${w.cv}. Are the events “${w.rows[i]}” and “${w.cols[j]}” independent? Calculate the probabilities you need.`,
+    isInd ? `Yes, because P(${w.cols[j]} | ${w.rows[i]}) = P(${w.cols[j]}).` : `No, because P(${w.cols[j]} | ${w.rows[i]}) ≠ P(${w.cols[j]}).`,
+    [isInd ? `No, because P(${w.cols[j]} | ${w.rows[i]}) ≠ P(${w.cols[j]}).` : `Yes, because P(${w.cols[j]} | ${w.rows[i]}) = P(${w.cols[j]}).`, 'No, because the events can happen at the same time.', 'Yes, because the events are mutually exclusive.'],
+    { fig: twoWayHTML(w), hint: `Compare P(${w.cols[j]} | ${w.rows[i]}) (use only the ${w.rows[i]} row) with P(${w.cols[j]}) (use the whole table).`,
+      sol: `<p>P(${w.cols[j]} | ${w.rows[i]}) = ${w.T[i][j]}/${w.rt[i]} = ${F.r(cond, 3)}. P(${w.cols[j]}) = ${w.ct[j]}/${w.N} = ${F.r(marg, 3)}.</p><p>${isInd ? 'Equal → <b>independent</b>.' : 'Not equal → <b>not independent</b>.'}</p>` });
+};
+
+G.s21 = () => {
+  const ctx = R.pick([['a flight on this route is late', 'flights', 'is late'], ['a light bulb is defective', 'bulbs', 'is defective'], ['a student forgets their calculator', 'students', 'forgets their calculator'], ['a customer who tries a free sample buys the product', 'customers', 'buys the product'], ['a seed fails to sprout', 'seeds', 'fails to sprout']]);
+  const p = R.pick([0.04, 0.05, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25]), n = R.int(4, 15), v = R.int(0, 2);
+  const intro = `The probability that ${ctx[0]} is ${p}. Suppose ${n} ${ctx[1]} are selected at random, independently.`;
+  if (v === 0) { const a = 1 - (1 - p) ** n; return NUM(`${intro} Find the probability that at least one of them ${ctx[2]}.`, a, 0.0015,
+    { isProb: true, hint: 'P(at least one) = 1 − P(none). P(none) = (1 − p)^n.', sol: `<p>1 − (1 − ${p})<sup>${n}</sup> = 1 − ${F.r((1 - p) ** n, 4)} = <b>${F.r(a, 4)}</b></p>` }); }
+  if (v === 1) { const a = (1 - p) ** n; return NUM(`${intro} Find the probability that none of them ${ctx[2].replace(/^is /, 'are ').replace(/^forgets/, 'forget').replace(/^buys/, 'buy').replace(/^fails/, 'fail')}.`, a, 0.0015,
+    { isProb: true, hint: 'Multiply the probability of “not happening” for each independent trial.', sol: `<p>(1 − ${p})<sup>${n}</sup> = <b>${F.r(a, 4)}</b></p>` }); }
+  const a = p ** 2; return NUM(`${intro} Find the probability that the first two ${ctx[1]} selected both have this happen (each one ${ctx[2]}).`, a, 0.0005,
+    { isProb: true, hint: 'For independent events, P(A and B) = P(A)·P(B).', sol: `<p>${p} × ${p} = <b>${F.r(a, 4)}</b></p>` });
+};
+
+G.s22 = () => {
+  const ctx = R.pick([
+    { pr: 'they', noun: 'student', pre: 'A student at a large high school is selected at random.', A: 'drives to school', Ac: 'rides the bus', B: 'arrives late', b: [2, 15] },
+    { pr: 'it', noun: 'part', pre: 'A part made at a factory is selected at random.', A: 'was made by Machine A', Ac: 'was made by Machine B', B: 'is defective', b: [1, 9] },
+    { pr: 'it', noun: 'email', pre: 'An incoming email at a company is selected at random.', A: 'is spam', Ac: 'is not spam', B: 'is flagged by the filter', b: [2, 95] },
+    { pr: 'they', noun: 'student', pre: 'A student in a large class is selected at random.', A: 'studied for the quiz', Ac: 'did not study', B: 'passed the quiz', b: [40, 95] }]);
+  const a = R.int(20, 70) / 100, b1 = R.int(ctx.b[0], ctx.b[1]) / 100, b2 = R.int(ctx.b[0], ctx.b[1]) / 100;
+  if (Math.abs(b1 - b2) < (ctx.b[1] < 20 ? 0.02 : 0.1)) return G.s22();
+  const pB = a * b1 + (1 - a) * b2, post = a * b1 / pB, v = R.chance(0.5);
+  const stem = `${ctx.pre} The probability that the ${ctx.noun} ${ctx.A} is ${a}. If the ${ctx.noun} ${ctx.A}, the probability that ${ctx.pr} ${ctx.B} is ${b1}. If the ${ctx.noun} ${ctx.Ac}, the probability that ${ctx.pr} ${ctx.B} is ${b2}.`;
+  const sol = `<p>Tree: ${ctx.A} (${a}) → ${ctx.B} (${b1}); ${ctx.Ac} (${F.r(1 - a, 2)}) → ${ctx.B} (${b2}).</p><p>P(${ctx.B}) = (${a})(${b1}) + (${F.r(1 - a, 2)})(${b2}) = ${F.r(a * b1, 4)} + ${F.r((1 - a) * b2, 4)} = `;
+  if (v) return NUM(`${stem} Find the probability that the ${ctx.noun} ${ctx.B}.`, pB, 0.0015, { isProb: true, hint: 'Draw a tree. Multiply along each branch that ends in the event, then add those branches.', sol: sol + `<b>${F.r(pB, 4)}</b></p>` });
+  return NUM(`${stem} Given that the ${ctx.noun} ${ctx.B}, find the probability that ${ctx.pr} ${ctx.A}.`, post, 0.0015,
+    { isProb: true, hint: `Use the tree: P(${ctx.A} | ${ctx.B}) = P(${ctx.A} and ${ctx.B}) ÷ P(${ctx.B}).`, sol: sol + `${F.r(pB, 4)}</p><p>P(${ctx.A} | ${ctx.B}) = ${F.r(a * b1, 4)} / ${F.r(pB, 4)} = <b>${F.r(post, 4)}</b></p>` });
+};
+
+/* ===================== Unit 2B ===================== */
+function discrete() {
+  const ctx = R.pick([['X = the number of tacos ordered by a randomly selected customer', 1, 'number of tacos ordered per customer', 'customers'], ['X = the number of pets in a randomly selected household', 0, 'number of pets per household', 'households'], ['X = the number of cars owned by a randomly selected family', 0, 'number of cars per family', 'families'], ['X = the number of siblings of a randomly selected student', 0, 'number of siblings per student', 'students']]);
+  for (;;) { const xs = [0, 1, 2, 3, 4].map(x => x + ctx[1]); const raw = xs.map(() => R.int(1, 8)); const s = S.sum(raw);
+    const ps = raw.map(r => Math.round(r / s * 100) / 100); const diff = Math.round((1 - S.sum(ps)) * 100) / 100; ps[R.int(0, 4)] += diff;
+    if (ps.every(p => p >= 0.03) && Math.abs(S.sum(ps) - 1) < 1e-9) return { d: ctx[0], avg: ctx[2], who: ctx[3], xs, ps: ps.map(p => Math.round(p * 100) / 100) }; }
+}
+G.s23 = () => {
+  const D = discrete(), m = R.int(0, 4), v = R.int(0, 2), k = D.xs[R.int(1, 3)];
+  const showPs = D.ps.map((p, i) => (v === 0 && i === m) ? '?' : p.toFixed(2));
+  const tab = FIG.table([['x', ...D.xs], ['P(X = x)', ...showPs]]);
+  if (v === 0) return NUM(`Let ${D.d}. The table shows its probability distribution. Find the missing probability.`, D.ps[m], 0.001,
+    { fig: tab, isProb: true, hint: 'All the probabilities in a probability distribution add to 1.', sol: `<p>1 − (${D.ps.filter((_, i) => i !== m).map(p => p.toFixed(2)).join(' + ')}) = <b>${D.ps[m].toFixed(2)}</b></p>` });
+  const ge = R.chance(0.5), val = S.sum(D.ps.filter((_, i) => ge ? D.xs[i] >= k : D.xs[i] < k));
+  return NUM(`Let ${D.d}. The table shows its probability distribution. Find P(X ${ge ? '≥' : '<'} ${k}).`, val, 0.001,
+    { fig: tab, isProb: true, hint: `List the values of x that are ${ge ? `at least ${k}` : `less than ${k}`} and add their probabilities. Watch whether ${k} itself is included.`,
+      sol: `<p>${D.xs.map((x, i) => ({ x, p: D.ps[i] })).filter(o => ge ? o.x >= k : o.x < k).map(o => `P(${o.x})`).join(' + ')} = <b>${F.r(val, 2)}</b></p>` });
+};
+G.s24 = () => {
+  const D = discrete(), mu = S.sum(D.xs.map((x, i) => x * D.ps[i])), sd = Math.sqrt(S.sum(D.xs.map((x, i) => (x - mu) ** 2 * D.ps[i])));
+  const fig = R.chance(0.5) ? FIG.table([['x', ...D.xs], ['P(X = x)', ...D.ps.map(p => p.toFixed(2))]]) : FIG.probHist(D.xs, D.ps, { label: 'x' });
+  const v = R.int(0, 2), tech = ti('L1 = values, L2 = probabilities; 1-Var Stats L1, L2', `x = [${D.xs.join(',')}], p = [${D.ps.join(',')}], m = total(x*p), sqrt(total((x-m)^2*p))`);
+  if (v === 0) return NUM(`Let ${D.d}. Its probability distribution is shown. Find the mean (expected value) of X.`, mu, 0.006,
+    { fig, hint: 'E(X) = Σ x·P(x): multiply each value by its probability and add.', sol: `<p>E(X) = ${D.xs.map((x, i) => `${x}(${D.ps[i].toFixed(2)})`).join(' + ')} = <b>${F.r(mu, 2)}</b></p>${tech}` });
+  if (v === 1) return NUM(`Let ${D.d}. Its probability distribution is shown. Find the standard deviation of X.`, sd, 0.011,
+    { fig, hint: 'First find the mean μ. Then σ = √Σ (x − μ)²·P(x).', sol: `<p>μ = ${F.r(mu, 3)}. σ² = ${D.xs.map((x, i) => `(${x} − ${F.r(mu, 2)})²(${D.ps[i].toFixed(2)})`).join(' + ')} = ${F.r(sd ** 2, 4)}</p><p>σ = √${F.r(sd ** 2, 4)} = <b>${F.r(sd, 2)}</b></p>${tech}` });
+  return MC(`Let ${D.d}. Its mean is μ = ${F.r(mu, 2)}. Which is the best interpretation?`, `If many ${D.who} are selected at random, the average ${D.avg} will be about ${F.r(mu, 2)}.`,
+    [`Every one of the ${D.who} will have exactly ${F.r(mu, 2)}.`, `The most likely value of X is ${F.r(mu, 2)}.`, `There is a ${F.r(mu, 2)} probability that X is greater than its mean.`].map(s => s),
+    { fig, hint: 'Expected value is a long-run average over many repetitions.', sol: `<p>The mean of a random variable is the long-run average value over many, many repetitions: about ${F.r(mu, 2)}.</p>` });
+};
+
+G.s25 = () => {
+  const v = R.int(0, 3);
+  if (v === 0) {
+    const yes = [['Roll a fair die 30 times and count the number of 6s.', ''], ['Flip a coin 20 times and count the heads.', ''], ['Randomly select 15 people from a large city (where 30% are left-handed) and count the left-handed people.', ''], ['A 70% free-throw shooter takes 12 shots (independent); count the makes.', '']];
+    const no = [['Draw 5 cards without replacement from a deck of 12 and count the red cards.', 'trials are not independent (5 is more than 10% of 12)'], ['Roll a die until you get a 6 and count the rolls.', 'no fixed number of trials'],
+      ['Select 4 students without replacement from a class of 20 and count the seniors.', 'trials are not independent (4 is more than 10% of 20)'], ['Record the total of the numbers on 10 rolls of a die.', 'the variable is not a count of successes in binary trials']];
+    const y = R.pick(yes), ns = R.sample(no, 3);
+    return MC('Which of the following is a binomial setting?', y[0], ns.map(n => n[0]),
+      { hint: 'BINS: Binary outcomes, Independent trials, fixed Number of trials, Same probability of success.', sol: `<p><b>${y[0]}</b></p><ul>${ns.map(n => `<li>${n[0]} — not binomial: ${n[1]}.</li>`).join('')}</ul>` });
+  }
+  const ctx = R.pick([['adults in a large city are left-handed', 'adults', 'are left-handed'], ['customers at a large store use a coupon', 'customers', 'use a coupon'], ['students at a large school ride the bus', 'students', 'ride the bus'], ['seeds of a certain type sprout', 'seeds', 'sprout']]);
+  const p = R.pick([0.12, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45]), n = R.int(8, 20), k = R.int(Math.max(1, Math.round(n * p) - 2), Math.round(n * p) + 2);
+  const intro = `Suppose ${F.pct(p)} of ${ctx[0]}. In a random sample of ${n} ${ctx[1]}, let X = the number who ${ctx[2]}.`;
+  const hint = 'Check BINS, then use binompdf(n, p, k) for “exactly k” and binomcdf(n, p, k) for “at most k.” For “at least k,” use 1 − binomcdf(n, p, k − 1).';
+  if (v === 1) { const a = S.bpdf(n, p, k); return NUM(`${intro} Find P(X = ${k}).`, a, 0.0006, { isProb: true, hint, sol: `<p>X ~ binomial(n = ${n}, p = ${p}). P(X = ${k}) = <b>${F.r(a, 4)}</b></p>${ti(`binompdf(${n}, ${p}, ${k})`, `binomialdist(${n}, ${p}).pdf(${k})`)}` }); }
+  if (v === 2) { const atl = R.chance(0.5), a = atl ? 1 - S.bcdf(n, p, k - 1) : S.bcdf(n, p, k);
+    return NUM(`${intro} Find P(X ${atl ? '≥' : '≤'} ${k}).`, a, 0.0006, { isProb: true, hint, sol: `<p>X ~ binomial(n = ${n}, p = ${p}). ${atl ? `P(X ≥ ${k}) = 1 − P(X ≤ ${k - 1})` : `P(X ≤ ${k})`} = <b>${F.r(a, 4)}</b></p>${atl ? ti(`1 − binomcdf(${n}, ${p}, ${k - 1})`, `1 − binomialdist(${n}, ${p}).cdf(${k - 1})`) : ti(`binomcdf(${n}, ${p}, ${k})`, `binomialdist(${n}, ${p}).cdf(${k})`)}` }); }
+  const askSD = R.chance(0.5), mu = n * p, sd = Math.sqrt(n * p * (1 - p));
+  return NUM(`${intro} Find the ${askSD ? 'standard deviation' : 'mean'} of X.`, askSD ? sd : mu, askSD ? 0.011 : 0.006,
+    { hint: 'For a binomial random variable: μ = np and σ = √(np(1 − p)).', sol: `<p>μ = np = ${n}(${p}) = ${F.g(mu)}. σ = √(${n}·${p}·${F.g(1 - p)}) = ${F.r(sd, 3)}.</p><p>Answer: <b>${askSD ? F.r(sd, 2) : F.g(mu)}</b></p>` });
+};
+
+function normalCtx() {
+  return R.pick([{ w: 'weights of bags of chips', u: 'grams', mu: R.int(440, 460), sd: R.pick([4, 5, 6, 8]) }, { w: 'heights of adult women in a city', u: 'inches', mu: R.int(63, 66), sd: 2.5 },
+    { w: 'times to finish a 5K race', u: 'minutes', mu: R.int(24, 32), sd: R.pick([3, 3.5, 4]) }, { w: 'scores on a standardized test', u: 'points', mu: R.int(480, 520), sd: R.pick([80, 90, 100]) },
+    { w: 'lengths of trout in a lake', u: 'cm', mu: R.int(30, 40), sd: R.pick([4, 5, 6]) }]);
+}
+G.s26 = () => {
+  const c = normalCtx(), v = R.int(0, 2), intro = `The ${c.w} are approximately normally distributed with mean ${c.mu} ${c.u} and standard deviation ${c.sd} ${c.u}.`;
+  if (v === 0) {
+    const pairs = [[-1, 1, '68%'], [-2, 2, '95%'], [-3, 3, '99.7%'], [-1, 2, '81.5%'], [-2, 1, '81.5%'], [0, 2, '47.5%'], [1, 3, '15.85%'], [-1, 0, '34%'], [2, 99, '2.5%'], [-99, -1, '16%'], [1, 99, '16%']];
+    const [a, b, ans] = R.pick(pairs), x = k => F.g(c.mu + k * c.sd);
+    const q = a === -99 ? `less than ${x(b)}` : b === 99 ? `greater than ${x(a)}` : `between ${x(a)} and ${x(b)}`;
+    return MC(`${intro} Using the empirical rule, about what percent of values are ${q} ${c.u}?`, ans, R.sample(['68%', '95%', '99.7%', '81.5%', '47.5%', '34%', '2.5%', '16%', '13.5%', '84%'].filter(s => s !== ans && !(ans === '15.85%' && s === '16%') && !(ans === '16%' && s === '15.85%')), 3),
+      { fig: FIG.normal(c.mu, c.sd, { label: c.u }), hint: 'Mark μ ± 1σ, 2σ, 3σ. Between consecutive marks: 34%, 13.5%, 2.35%, 0.15% on each side.', sol: `<p>Convert to SDs from the mean and add the empirical-rule pieces: <b>${ans}</b>.</p>` });
+  }
+  const t = R.pick(['lt', 'gt', 'bt']), x1 = Math.round((c.mu + R.int(-20, 5) / 10 * c.sd) * 10) / 10, x2 = Math.round((x1 + R.int(8, 25) / 10 * c.sd) * 10) / 10;
+  let ans, q, ti84, des, sh;
+  if (t === 'lt') { ans = S.phi((x1 - c.mu) / c.sd); q = `less than ${F.g(x1)}`; ti84 = `normalcdf(−1E99, ${F.g(x1)}, ${c.mu}, ${c.sd})`; des = `normaldist(${c.mu}, ${c.sd}).cdf(${F.g(x1)})`; sh = [-1e9, x1]; }
+  else if (t === 'gt') { ans = 1 - S.phi((x2 - c.mu) / c.sd); q = `greater than ${F.g(x2)}`; ti84 = `normalcdf(${F.g(x2)}, 1E99, ${c.mu}, ${c.sd})`; des = `1 − normaldist(${c.mu}, ${c.sd}).cdf(${F.g(x2)})`; sh = [x2, 1e9]; }
+  else { ans = S.ncdf(x1, x2, c.mu, c.sd); q = `between ${F.g(x1)} and ${F.g(x2)}`; ti84 = `normalcdf(${F.g(x1)}, ${F.g(x2)}, ${c.mu}, ${c.sd})`; des = `normaldist(${c.mu}, ${c.sd}).cdf(${F.g(x1)}, ${F.g(x2)})`; sh = [x1, x2]; }
+  const zs = t === 'bt' ? `z = (${F.g(x1)} − ${c.mu})/${c.sd} = ${F.r((x1 - c.mu) / c.sd)} and z = (${F.g(x2)} − ${c.mu})/${c.sd} = ${F.r((x2 - c.mu) / c.sd)}` : `z = (${F.g(t === 'lt' ? x1 : x2)} − ${c.mu})/${c.sd} = ${F.r(((t === 'lt' ? x1 : x2) - c.mu) / c.sd)}`;
+  return NUM(`${intro} What proportion of values are ${q} ${c.u}?`, ans, 0.0015, { isProb: true, fig: FIG.normal(c.mu, c.sd, { label: c.u }),
+    hint: 'Sketch the curve and shade the area you want. Then use normalcdf(lower, upper, μ, σ).', sol: `<p>${zs}.</p><p>Area = <b>${F.r(ans, 4)}</b></p>${FIG.normal(c.mu, c.sd, { label: c.u, shade: sh })}${ti(ti84, des)}` });
+};
+G.s27 = () => {
+  const c = normalCtx(), v = R.int(0, 2);
+  if (v === 0) { const top = R.chance(0.5), p = R.pick([0.02, 0.05, 0.1, 0.15, 0.2, 0.25]), area = top ? 1 - p : p, x = c.mu + S.invphi(area) * c.sd;
+    return NUM(`The ${c.w} are approximately normally distributed with mean ${c.mu} ${c.u} and standard deviation ${c.sd} ${c.u}. What value separates the ${top ? 'top' : 'bottom'} ${F.pct(p)} from the rest?`, x, Math.max(0.06, c.sd * 0.004),
+      { unit: c.u, hint: 'invNorm uses the area to the LEFT of the value. For a top percent, use 1 − p.', sol: `<p>Area to the left = ${F.g(area)}. z = invNorm(${F.g(area)}) = ${F.r(S.invphi(area), 3)}.</p><p>x = ${c.mu} + (${F.r(S.invphi(area), 3)})(${c.sd}) = <b>${F.r(x, 1)}</b> ${c.u}</p>${ti(`invNorm(${F.g(area)}, ${c.mu}, ${c.sd})`, `normaldist(${c.mu}, ${c.sd}).inversecdf(${F.g(area)})`)}` }); }
+  const p = R.pick([0.02, 0.05, 0.1, 0.9, 0.95]), z = S.invphi(p);
+  if (v === 1) { const x = Math.round(c.mu + z * c.sd + R.int(-2, 2)), mu = x - z * c.sd;
+    return NUM(`The ${c.w} are approximately normal with standard deviation ${c.sd} ${c.u}. ${F.pct(p)} of values are less than ${x} ${c.u}. Find the mean.`, mu, Math.max(0.06, c.sd * 0.004),
+      { unit: c.u, hint: 'Find z with invNorm(area to the left). Then solve x = μ + zσ for μ.', sol: `<p>z = invNorm(${p}) = ${F.r(z, 3)}. ${x} = μ + (${F.r(z, 3)})(${c.sd}), so μ = ${x} − (${F.r(z * c.sd, 3)}) = <b>${F.r(mu, 2)}</b> ${c.u}</p>` }); }
+  const x = c.mu + (z > 0 ? 1 : -1) * R.int(Math.ceil(Math.abs(z) * c.sd * 0.7), Math.ceil(Math.abs(z) * c.sd * 1.4)), sd = (x - c.mu) / z;
+  if (sd <= 0) return G.s27();
+  return NUM(`The ${c.w} are approximately normal with mean ${c.mu} ${c.u}. ${F.pct(p)} of values are less than ${x} ${c.u}. Find the standard deviation.`, sd, Math.max(0.011, sd * 0.004),
+    { unit: c.u, hint: 'Find z with invNorm(area to the left). Then solve z = (x − μ)/σ for σ.', sol: `<p>z = invNorm(${p}) = ${F.r(z, 3)}. σ = (${x} − ${c.mu}) / ${F.r(z, 3)} = <b>${F.r(sd, 2)}</b> ${c.u}</p>` });
+};
+G.s28 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const par = R.pick([20, 50, 80]), names = R.shuffle(['Estimator A', 'Estimator B', 'Estimator C', 'Estimator D']).sort();
+    const specs = R.shuffle([['best', par, 0.04], ['wide', par, 0.12], ['biasedTight', par * (R.chance(0.5) ? 0.9 : 1.1), 0.04], ['biasedWide', par * (R.chance(0.5) ? 0.88 : 1.12), 0.11]]);
+    const rows = specs.map((s, i) => { const v2 = Array.from({ length: 80 }, () => s[1] + R.normal() * s[2] * par); const m = S.mean(v2); return { name: names[i], vals: v2.map(x => x - m + s[1]), kind: s[0] }; });
+    const best = rows.find(r => r.kind === 'best').name, step = par / 50;
+    const desc = { best: 'is unbiased and has low variability', wide: 'is unbiased', biasedTight: 'has low variability', biasedWide: 'has values spread out enough to include the parameter' };
+    return MC(`Four statistics are being considered to estimate a parameter whose value is ${par}. The dotplots show each statistic’s values in 80 random samples of the same size (dashed line = parameter). Which is the best estimator?`,
+      `${best}, because it ${desc.best}`, rows.filter(r => r.kind !== 'best').map(r => `${r.name}, because it ${desc[r.kind]}`),
+      { keepOrder: false, fig: FIG.stacked(rows, par, { label: 'Value of statistic', lo: par * 0.55, hi: par * 1.45, step: par / 10, unitStep: step }),
+        hint: 'A good estimator is unbiased (centered at the parameter) AND has low variability (tightly clustered).', sol: `<p>${rows.map(r => `${r.name}: ${r.kind === 'best' || r.kind === 'wide' ? 'unbiased' : 'biased'}, ${r.kind === 'best' || r.kind === 'biasedTight' ? 'low' : 'high'} variability`).join('; ')}.</p><p><b>${best}</b> is unbiased with low variability.</p>` });
+  }
+  if (v === 1) {
+    const p = R.pick([0.2, 0.3, 0.4, 0.6]), n1 = R.pick([15, 20, 25]), n2 = n1 * 4;
+    const sim = n => Array.from({ length: 100 }, () => { let c = 0; for (let i = 0; i < n; i++) if (Math.random() < p) c++; return c / n; });
+    const rows = [{ name: `n = ${n1}`, vals: sim(n1) }, { name: `n = ${n2}`, vals: sim(n2) }];
+    return MC(`The dotplots show the sample proportion of successes in 100 random samples of size ${n1} and 100 random samples of size ${n2} from a population with p = ${p}. Which statement is correct?`,
+      `Both are centered at about ${p}, and the samples of size ${n2} have less variability.`, [`The samples of size ${n2} have more variability because they include more people.`, `The samples of size ${n1} are biased because they are smaller.`, `Larger samples are centered farther from ${p}.`],
+      { fig: FIG.stacked(rows, p, { label: 'Sample proportion', lo: 0, hi: 1, step: 0.1, unitStep: 0.01 }), hint: 'Look at the center and the spread of each dotplot. What does a larger sample size change?',
+        sol: `<p>Both distributions are centered near ${p} (unbiased). Larger samples give <b>less variability</b>; sample size does not change the center.</p>` });
+  }
+  const q = R.pick([
+    ['A random sample of 50 students has mean height 66.2 inches. Which is the correct notation for this point estimate?', 'x̄ = 66.2', ['μ = 66.2', 'p̂ = 66.2', 'p = 66.2']],
+    ['In a random sample of 200 voters, 112 support a measure. Which is the correct notation and value of the point estimate?', 'p̂ = 0.56', ['p = 0.56', 'p̂ = 112', 'x̄ = 0.56']],
+    ['What does it mean for a statistic to be an unbiased estimator of a parameter?', 'The center (mean) of its sampling distribution is equal to the value of the parameter.', ['Every sample gives exactly the value of the parameter.', 'Its sampling distribution has low variability.', 'The sample was selected at random.']]]);
+  return MC(q[0], q[1], q[2], { hint: 'Statistics (from samples) use x̄ and p̂. Parameters (populations) use μ and p.', sol: `<p><b>${q[1]}</b></p>` });
+};
+
+/* ===================== UI ===================== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const KEY = 'apstatsU12Reviewer.v1';
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { stats = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(stats)); } catch (e) { /* storage unavailable: keep in memory */ } };
+  const st = id => stats[id] || { a: 0, c: 0 };
+  const strength = id => { const s = st(id); return (s.c + 1) / (s.a + 2); };
+  function badge(id) {
+    const s = st(id);
+    if (!s.a) return '<span class="badge b-none">not tried</span>';
+    const r = s.c / s.a, cls = s.a >= 3 && r >= 0.8 ? 'b-strong' : r >= 0.5 ? 'b-mid' : 'b-weak';
+    return `<span class="badge ${cls}">${s.c}/${s.a} first try</span>`;
+  }
+  const skill = id => SKILLS.find(s => s.id === id);
+
+  /* ---------- home: tabs ---------- */
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    ['sheet', 'ican', 'weak'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== t.dataset.tab));
+    if (t.dataset.tab === 'weak') renderWeak();
+    if (t.dataset.tab === 'ican') renderSkills();
+  }));
+
+  function renderSheet() {
+    $('sheetGrid').innerHTML = Object.keys(SHEET).map(k => `<button class="qbtn" data-q="${k}"><b>${k}</b><span>${SHEET_TOPIC[k]}${k.startsWith('FRQ') ? ` · ${SHEET[k].length} skills` : ''}</span></button>`).join('');
+    $('sheetGrid').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => start(SHEET[b.dataset.q], `Problems like review ${b.dataset.q}: ${SHEET_TOPIC[b.dataset.q]}`)));
+  }
+  const selected = new Set();
+  function renderSkills() {
+    let h = '';
+    for (const u of UNITS) {
+      h += `<div class="unit">${u.name}</div>`;
+      for (const s of SKILLS.filter(x => x.unit === u.id))
+        h += `<div class="skill"><input type="checkbox" aria-label="Select: ${s.short}" data-s="${s.id}" ${selected.has(s.id) ? 'checked' : ''}><div class="txt">${s.text} ${badge(s.id)}</div><button class="go" data-s="${s.id}">Practice</button></div>`;
+    }
+    $('skillList').innerHTML = h;
+    $('skillList').querySelectorAll('input').forEach(c => c.addEventListener('change', () => { c.checked ? selected.add(c.dataset.s) : selected.delete(c.dataset.s); updSel(); }));
+    $('skillList').querySelectorAll('.go').forEach(b => b.addEventListener('click', () => start([b.dataset.s], skill(b.dataset.s).short)));
+    updSel();
+  }
+  function updSel() { $('practiceSelected').textContent = `Practice selected (${selected.size})`; $('practiceSelected').disabled = !selected.size; }
+  $('practiceSelected').addEventListener('click', () => start([...selected], `Mixed: ${selected.size} selected skill${selected.size > 1 ? 's' : ''}`));
+  $('clearSel').addEventListener('click', () => { selected.clear(); renderSkills(); });
+
+  function weakest(k) {
+    return SKILLS.map(s => ({ s, w: strength(s.id) + Math.random() * 0.01 })).sort((a, b) => a.w - b.w).slice(0, k).map(o => o.s);
+  }
+  function renderWeak() {
+    const tried = SKILLS.filter(s => st(s.id).a).length;
+    $('weakIntro').textContent = tried ? `Based on your first-try results on this device (${tried} of ${SKILLS.length} skills tried), these need the most work. Skills you haven’t tried yet are included too.`
+      : 'You haven’t practiced yet, so these are a random mix. As you practice, this list will show the skills where you miss the most.';
+    $('weakList').innerHTML = weakest(5).map(s => `<li>${s.text} ${badge(s.id)}</li>`).join('');
+  }
+  $('startWeak').addEventListener('click', () => start(null, 'Mixed: my weakest topics', true));
+  $('startAll').addEventListener('click', () => start(SKILLS.map(s => s.id), 'Mixed: all Unit 1–2 skills'));
+  $('resetBtn').addEventListener('click', () => {
+    if ($('resetBtn').dataset.armed) { stats = {}; save(); renderWeak(); $('resetMsg').textContent = 'Progress cleared.'; delete $('resetBtn').dataset.armed; $('resetBtn').textContent = 'Reset my progress'; }
+    else { $('resetBtn').dataset.armed = 1; $('resetBtn').textContent = 'Click again to confirm'; }
+  });
+
+  /* ---------- practice ---------- */
+  let session = null, prob = null, state = null;
+  function start(ids, title, adaptive = false) {
+    session = { ids, title, adaptive, n: 0, ok: 0, last: null };
+    $('home').classList.add('hidden'); $('practice').classList.remove('hidden');
+    $('pTitle').textContent = title; next(); window.scrollTo(0, 0);
+  }
+  function pickSkill() {
+    let pool = session.adaptive ? weakest(4).map(s => s.id) : session.ids;
+    if (pool.length > 1) pool = pool.filter(id => id !== session.last);
+    return R.pick(pool);
+  }
+  function next() {
+    const id = pickSkill(); session.last = id;
+    for (let i = 0; i < 20; i++) { try { prob = G[id](); break; } catch (e) { prob = null; } }
+    if (!prob) { $('pStem').textContent = 'Something went wrong making that problem. Click Next problem.'; return; }
+    prob.skill = id; state = { tries: 0, done: false, counted: false };
+    $('pChip').textContent = skill(id).short;
+    $('pStem').innerHTML = prob.stem; $('pFig').innerHTML = prob.fig || '';
+    if (prob.type === 'mc') {
+      $('pAnswer').innerHTML = '<div class="choices" role="radiogroup">' + prob.choices.map((c, i) => `<label><input type="radio" name="ch" value="${i}"><span class="L">${'ABCD'[i]}</span><span>${c}</span></label>`).join('') + '</div>';
+    } else {
+      $('pAnswer').innerHTML = `<div class="numrow"><input id="numIn" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${prob.unit ? `<span>${prob.unit}</span>` : ''}</div>
+        <div class="note">${prob.isProb ? 'Give probabilities as decimals (round to 3 or 4 places). Fractions like 3/8 also work.' : 'Round to at least 2 decimal places when needed.'}</div>`;
+      $('numIn').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+    }
+    ['pFb'].forEach(x => { $(x).className = 'fb'; $(x).innerHTML = ''; });
+    $('pHint').classList.remove('show'); $('pSol').classList.remove('show');
+    const vids = VIDEOS[id] || [];
+    $('pHintTxt').innerHTML = prob.hint + (vids.length ? `<div class="vids"><b>Still stuck? Watch a short video:</b><ul>${vids.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener">▶ ${v.t}</a></li>`).join('')}</ul><span class="note">Videos by Mathispower4u (opens YouTube in a new tab).</span></div>` : ''); $('pSolTxt').innerHTML = prob.sol;
+    $('checkBtn').disabled = false; $('hintBtn').disabled = false; $('solBtn').disabled = false;
+    score();
+  }
+  function score() { $('pScore').textContent = session.n ? `This session: ${session.ok}/${session.n} right on the first try` : ''; }
+  function record(firstTryCorrect) {
+    if (state.counted) return; state.counted = true;
+    const s = st(prob.skill); s.a++; if (firstTryCorrect) s.c++; stats[prob.skill] = s; save();
+    session.n++; if (firstTryCorrect) session.ok++; score();
+  }
+  function reveal() {
+    state.done = true; $('pSol').classList.add('show'); $('checkBtn').disabled = true; $('solBtn').disabled = true;
+    if (prob.type === 'mc') document.querySelectorAll('.choices label').forEach((l, i) => { if (i === prob.answer) l.classList.add('right'); });
+  }
+  function check() {
+    if (state.done) return;
+    let ok, note = '';
+    if (prob.type === 'mc') {
+      const sel = document.querySelector('input[name=ch]:checked');
+      if (!sel) { $('pFb').className = 'fb no'; $('pFb').textContent = 'Choose an answer first.'; return; }
+      ok = +sel.value === prob.answer;
+      if (!ok) sel.closest('label').classList.add('wrong');
+    } else {
+      const r = checkNum(prob, $('numIn').value);
+      if (r.bad) { $('pFb').className = 'fb no'; $('pFb').textContent = 'Type a number (for example 0.42, 12.5, or 3/8).'; return; }
+      ok = r.ok; note = r.note || '';
+    }
+    state.tries++;
+    if (ok) {
+      record(state.tries === 1);
+      $('pFb').className = 'fb ok'; $('pFb').textContent = (state.tries === 1 ? 'Correct!' : 'Correct on the second try.') + (note ? ' ' + note : '');
+      reveal(); return;
+    }
+    if (state.tries === 1) {
+      record(false);
+      $('pFb').className = 'fb no'; $('pFb').textContent = 'Not quite. Read the hint and try once more.';
+      $('pHint').classList.add('show'); $('hintBtn').disabled = true;
+    } else {
+      $('pFb').className = 'fb no';
+      $('pFb').innerHTML = prob.type === 'mc' ? `Not this time. The answer is <b>${'ABCD'[prob.answer]}</b>. Study the solution, then try the next one.`
+        : `Not this time. The answer is <b>${F.r(prob.answer, Math.abs(prob.answer) < 1 ? 4 : 2)}</b>. Study the solution, then try the next one.`;
+      reveal();
+    }
+  }
+  $('checkBtn').addEventListener('click', check);
+  $('hintBtn').addEventListener('click', () => { $('pHint').classList.add('show'); $('hintBtn').disabled = true; });
+  $('solBtn').addEventListener('click', () => { record(false); reveal(); if (prob.type === 'num') { $('pFb').className = 'fb no'; $('pFb').innerHTML = `Answer: <b>${F.r(prob.answer, Math.abs(prob.answer) < 1 ? 4 : 2)}</b>`; } });
+  $('nextBtn').addEventListener('click', () => { next(); $('card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('backBtn').addEventListener('click', () => {
+    $('practice').classList.add('hidden'); $('home').classList.remove('hidden');
+    const t = document.querySelector('.tab[aria-selected=true]').dataset.tab; if (t === 'weak') renderWeak(); if (t === 'ican') renderSkills();
+  });
+  renderSheet(); renderSkills();
+})();
+
+</script>
+</body>
+</html>
