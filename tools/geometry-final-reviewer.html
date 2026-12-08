@@ -86,6 +86,7 @@ ol.roman{list-style:upper-roman;margin:8px 0 0 10px}
 .choices label.wrong{border-color:var(--bad);background:var(--bad-l)}
 .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
 .numrow input{font:inherit;padding:8px 12px;border:1px solid #9aa6b2;border-radius:10px;width:180px}
+.ins{font:inherit;font-size:1.05rem;min-width:44px;padding:7px 10px;border:1px solid var(--teal);border-radius:10px;background:#fff;color:var(--teal);cursor:pointer}.ins:disabled{opacity:.45;cursor:not-allowed}
 .calc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 2px;padding:10px;background:#1f2a33;border-radius:10px;color:#e9f1f5}
 .calc code{font-size:1rem;color:#e9f1f5}
 .ci{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;width:84px;padding:5px 6px;border:2px solid #9aa6b2;border-radius:6px;background:#fff;color:var(--ink)}
@@ -122,7 +123,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
 .vids{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.vids ul{margin:4px 0 2px;padding-left:0;list-style:none}.vids li{margin:2px 0}.vids a{color:var(--teal);text-decoration:none}.vids a:hover{text-decoration:underline}
 .foot{color:var(--muted);font-size:.82rem;margin:18px 0 6px;text-align:center}
 .foot a{color:var(--teal)}
-@media (max-width:640px){.chapbar{grid-template-columns:repeat(6,1fr);gap:4px}.chap b i{display:none}.chap{padding:7px 2px}.chap span{display:none}.chap{text-align:center}.skill{grid-template-columns:1fr}.go{justify-self:start}.levels{grid-template-columns:1fr}.numrow input{width:100%}.ci{width:64px}}
+@media (max-width:640px){.chapbar{grid-template-columns:repeat(6,1fr);gap:4px}.chap b i{display:none}.chap{padding:7px 2px}.chap span{display:none}.chap{text-align:center}.skill{grid-template-columns:1fr}.go{justify-self:start}.levels{grid-template-columns:1fr}.numrow input{width:auto;flex:1;min-width:110px}.ci{width:64px}}
 </style>
 </head>
 <body>
@@ -1444,7 +1445,7 @@ G.f12b = () => {
     prob = null;
     for (let i = 0; i < 25 && !prob; i++) { try { prob = G[id](variant); } catch (e) { prob = null; } }
     if (!prob) { $('pStem').textContent = 'Something went wrong making that problem. Click Next problem.'; $('pParts').innerHTML = ''; return; }
-    const tidy = t => typeof t === 'string' ? t.replace(/(in|ft|yd)\.\./g, '$1.') : t;
+    const tidy = t => typeof t === 'string' ? t.replace(/\b(in|ft|yd)\.([²³]?)\./g, '$1.$2') : t;
     prob.stem = tidy(prob.stem); prob.sol = tidy(prob.sol); prob.hint = tidy(prob.hint); prob.parts.forEach(p => { p.prompt = tidy(p.prompt); if (p.choices) p.choices = p.choices.map(tidy); });
     const sk = prob.skills || prob.parts.map(() => id);
     prob.parts.forEach((p, j) => { p.skill = sk[j] || sk[0]; });
@@ -1467,8 +1468,8 @@ G.f12b = () => {
   function partHTML(p, j) {
     let body;
     if (p.type === 'mc') body = '<div class="choices" role="radiogroup">' + p.choices.map((c, i) => `<label><input type="radio" name="ch${j}" value="${i}"><span class="L">${'ABCD'[i]}</span><span>${c}</span></label>`).join('') + '</div>';
-    else if (p.type === 'num') body = `<div class="numrow"><input id="n${j}" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${p.unit ? `<span>${p.unit}</span>` : ''}</div>
-        <div class="note">${p.tol >= 0.05 ? 'Round to the nearest tenth (round only at the end).' : 'Give the exact value.'} Exact forms like 12π or 7√3 also work.</div>`;
+    else if (p.type === 'num') body = `<div class="numrow"><input id="n${j}" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${p.unit ? `<span>${p.unit}</span>` : ''}<button type="button" class="ins" data-ins="π" aria-label="Insert pi">π</button><button type="button" class="ins" data-ins="√" aria-label="Insert square root">√</button></div>
+        <div class="note">${p.tol >= 0.05 ? 'Round to the nearest tenth (round only at the end).' : 'Type the exact number.'} You may also give an exact answer: tap π or √, or type <code>pi</code> or <code>sqrt</code>. Examples: <code>12π</code> or <code>12pi</code>, <code>7√3</code> or <code>7sqrt3</code>.</div>`;
     else if (p.type === 'self') body = `<textarea class="selfin" id="t${j}" rows="3" placeholder="Write your answer here (or on paper), then click “Show model answer.”" aria-label="Your written answer"></textarea>
         <div class="model hidden" id="m${j}"><b>Model answer:</b> ${p.model}<div class="selfrate">How did your answer compare?
           <button class="rb r-can" data-r="got">Got it</button><button class="rb r-think" data-r="partly">Partly</button><button class="rb r-help" data-r="not">Not yet</button></div></div>`;
@@ -1477,6 +1478,11 @@ G.f12b = () => {
       <div class="prow">${btn}<div class="fb" id="fb${j}" role="status" aria-live="polite"></div></div></div>`;
   }
   function wirePart(p, j) {
+    $('part' + j).querySelectorAll('.ins').forEach(bt => bt.addEventListener('click', () => {
+      const e = $('n' + j); if (e.disabled) return;
+      const a = e.selectionStart ?? e.value.length, z = e.selectionEnd ?? e.value.length;
+      e.value = e.value.slice(0, a) + bt.dataset.ins + e.value.slice(z); e.focus(); e.setSelectionRange(a + 1, a + 1);
+    }));
     $('chk' + j).addEventListener('click', () => checkPart(j));
     if (p.type === 'self') $('m' + j).querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => rateSelf(j, b.dataset.r)));
     else $('part' + j).querySelectorAll('input:not([type=radio])').forEach(e => e.addEventListener('keydown', ev => { if (ev.key === 'Enter') checkPart(j); }));
@@ -1498,7 +1504,7 @@ G.f12b = () => {
   }
   function finishPart(j) {
     ps[j].done = true; $('chk' + j).disabled = true;
-    $('part' + j).querySelectorAll('input,select,textarea').forEach(e => { e.disabled = true; });
+    $('part' + j).querySelectorAll('input,select,textarea,button.ins').forEach(e => { e.disabled = true; });
     if (ps.every(s => s.done)) allDone();
   }
   function checkPart(j) {
