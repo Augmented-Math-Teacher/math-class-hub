@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Final Reviewer</title>
+<style>
+:root{--navy:#1b2a41;--teal:#2a7f8f;--teal-l:#d9e7ec;--ink:#1d2430;--muted:#5b6675;--line:#d5dbe3;--bg:#f4f6f8;--card:#fff;--good:#1d7a46;--good-l:#e3f4ea;--bad:#b3261e;--bad-l:#fbe7e6;--warn:#a05a00;--warn-l:#fff3df}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .wrap{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;color:#c8d3e0;font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+.chapbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+.chap{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;font:inherit;cursor:pointer;text-align:left;color:var(--ink);min-width:0}
+.chap b{display:block;font-size:1.05rem;color:var(--navy)}.chap span{display:block;font-size:.76rem;color:var(--muted);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.chap b i{font-style:normal}.chap[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}.chap[aria-pressed=true] b,.chap[aria-pressed=true] span{color:#fff}
+.chaptitle{font-weight:700;color:var(--navy);margin:2px 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 4px;font-size:1.1rem;color:var(--navy)}
+.panel h3.sub2{margin:18px 0 4px;font-size:1.02rem;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.qbtn{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;cursor:pointer;font:inherit}
+.qbtn:hover,.qbtn:focus-visible{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-l)}
+.qbtn b{display:block;color:var(--navy)}.qbtn span{font-size:.85rem;color:var(--muted)}
+.chhead{margin:18px 0 4px;font-weight:800;color:var(--navy);font-size:1.02rem;border-bottom:2px solid var(--navy);padding-bottom:2px}
+.unit{margin:14px 0 6px;padding:6px 10px;background:var(--teal-l);border-radius:8px;font-weight:700;color:var(--navy)}
+.skill{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #eef1f4}
+.skill .txt{font-size:.95rem}
+.rate{display:flex;gap:4px;flex-wrap:wrap}
+.rb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--muted);white-space:nowrap}
+.rb.r-can[aria-checked=true]{background:var(--good);border-color:var(--good);color:#fff}
+.rb.r-think[aria-checked=true]{background:#c98a00;border-color:#c98a00;color:#fff}
+.rb.r-help[aria-checked=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.go{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem;white-space:nowrap}
+.badge{display:inline-block;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:4px;background:#eef1f4;color:var(--muted);white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;background:var(--teal);color:#fff}
+.btn.sm{padding:6px 14px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.plain{background:#eef1f4;color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.prog{margin:4px 0 12px}.progtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.95rem}
+.pbar{height:12px;background:#e6ebf0;border-radius:999px;overflow:hidden;margin:6px 0}.pbar div{height:100%;background:linear-gradient(90deg,var(--teal),var(--good));border-radius:999px;transition:width .4s}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}.steps span{padding:2px 10px;border-radius:999px;background:#eef1f4;color:var(--muted)}
+.steps span.now{background:var(--navy);color:#fff}.steps span.done{background:var(--good-l);color:var(--good)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.lvl{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.lvh{font-weight:700;margin-bottom:4px}.lvh span{color:var(--muted);font-weight:400}
+.l-help .lvh{color:var(--bad)}.l-think .lvh{color:var(--warn)}.l-can .lvh{color:var(--good)}
+.lvi{display:flex;justify-content:space-between;gap:6px;font-size:.88rem;padding:2px 0}.lvi.empty{color:var(--muted)}.lvi small{color:var(--muted);font-weight:700}
+.dots{letter-spacing:2px;color:var(--teal);white-space:nowrap}.chk{color:var(--good);font-size:.8rem;white-space:nowrap}
+.rules{font-size:.9rem;color:var(--muted);margin:6px 0 0;padding-left:18px}
+#practice .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#practice .title{font-weight:700;color:var(--navy)}
+.score{font-size:.9rem;color:var(--muted)}
+.chip{display:inline-block;background:var(--teal-l);color:var(--navy);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.stem{font-size:1.02rem}
+.fig{display:block;width:100%;max-width:560px;height:auto;margin:10px auto}
+.fig .ax{stroke:#333;stroke-width:1.2}.fig .gr{stroke:#e1e5ea;stroke-width:1}.fig .tk{font-size:12px;text-anchor:middle;fill:#333}.fig .lb{font-size:13px;text-anchor:middle;fill:#222}
+.fig .dt{fill:#1b2a41}.fig .bar{fill:#cfdde3;stroke:#333;stroke-width:1}.fig .box{fill:#d9e7ec;stroke:#333;stroke-width:1.2}.fig .med{stroke:#1b2a41;stroke-width:2.6}
+.fig .crv{fill:none;stroke:#1b2a41;stroke-width:2}.fig .shade{fill:#2a7f8f;opacity:.35}.fig .dash{stroke:#b3261e;stroke-dasharray:5 4;stroke-width:1.4}
+.fig .vbox{fill:#fff;stroke:#333}.fig .vc{fill:#2a7f8f;fill-opacity:.12;stroke:#1b2a41;stroke-width:1.5}
+.tscroll{overflow-x:auto}
+.dt-table{border-collapse:collapse;margin:10px auto;font-size:.95rem}
+.dt-table th,.dt-table td{border:1px solid #9aa6b2;padding:4px 10px;text-align:center}
+.dt-table th{background:#eef3f6}
+.datalist{margin:8px 0;padding:8px 10px;background:#f4f7f9;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;word-spacing:2px}
+.stem table{border-collapse:collapse;margin:10px auto}
+.stem .s{text-align:right;padding-right:6px;border-right:2px solid #333;font-family:ui-monospace,monospace}.stem .l{padding-left:8px;font-family:ui-monospace,monospace;letter-spacing:3px}
+.stem .key{text-align:center;font-size:.85rem;color:var(--muted)}
+ol.roman{list-style:upper-roman;margin:8px 0 0 10px}
+.part{border-top:1px solid #eef1f4;margin-top:12px;padding-top:10px}
+.pp{font-weight:600;color:var(--navy)}
+.choices{margin:8px 0}
+.choices label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.choices label:hover{border-color:var(--teal)}
+.choices input{margin-top:4px}
+.choices .L{font-weight:700;color:var(--navy);min-width:20px}
+.choices label.right{border-color:var(--good);background:var(--good-l)}
+.choices label.wrong{border-color:var(--bad);background:var(--bad-l)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.numrow input{font:inherit;padding:8px 12px;border:1px solid #9aa6b2;border-radius:10px;width:180px}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 2px;padding:10px;background:#1f2a33;border-radius:10px;color:#e9f1f5}
+.calc code{font-size:1rem;color:#e9f1f5}
+.ci{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;width:84px;padding:5px 6px;border:2px solid #9aa6b2;border-radius:6px;background:#fff;color:var(--ink)}
+.ci.sel{width:auto}
+.ci.good,.li.good{border-color:var(--good);background:var(--good-l)}.ci.bad,.li.bad{border-color:var(--bad);background:var(--bad-l)}
+.labwrap{position:relative;max-width:560px;margin:4px auto 0}
+.labwrap .fig{margin:0 auto}
+.labrow{position:relative;height:40px;margin-top:-6.5%}
+.li{position:absolute;transform:translateX(-50%);width:12.5%;min-width:44px;font:inherit;font-size:.85rem;padding:4px 2px;text-align:center;border:2px solid #9aa6b2;border-radius:6px}
+.selfin{width:100%;font:inherit;padding:8px 10px;border:1px solid #9aa6b2;border-radius:10px;margin:8px 0 2px;resize:vertical}
+.model{margin-top:8px;padding:10px 12px;border-left:4px solid var(--teal);background:#f3f8fa;border-radius:6px}
+.selfrate{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted)}
+.prow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.fb{border-radius:10px;padding:6px 12px;display:none;flex:1;min-width:200px}
+.fb.ok{display:block;background:var(--good-l);color:var(--good);font-weight:600}
+.fb.no{display:block;background:var(--bad-l);color:var(--bad)}
+.box2{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:none;background:#fbfcfd}
+.box2.show{display:block}
+.box2 h3{margin:0 0 4px;font-size:.95rem;color:var(--navy)}
+.tech{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tech span{background:#eef3f6;border-radius:8px;padding:4px 10px;font-size:.88rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.banner{display:none}.banner.b-up,.banner.b-down{display:block;margin:10px 0;padding:10px 12px;border-radius:10px}
+.b-up{background:var(--good-l);color:var(--good)}.b-down{background:var(--warn-l);color:var(--warn)}
+.hidden{display:none!important}
+.gfig{display:block;width:100%;height:auto;margin:10px auto}
+.gfig .g{stroke:#1d2430;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.gfig .gd{stroke-dasharray:5 4;stroke-width:1.3}.gfig .thin{stroke-width:1.2}
+.gfig .gl{font-size:15px;text-anchor:middle;fill:#1d2430;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.gfig .gsm{font-size:12.5px}.gfig .gs{font-size:13.5px}
+.gfig .gdot{fill:#1d2430}.gfig .ghl{stroke:#2a7f8f;stroke-width:5}.gfig .gwood{stroke:#8a5a2b}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.sol p{margin:6px 0}
+
+.vids{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.vids ul{margin:4px 0 2px;padding-left:0;list-style:none}.vids li{margin:2px 0}.vids a{color:var(--teal);text-decoration:none}.vids a:hover{text-decoration:underline}
+.foot{color:var(--muted);font-size:.82rem;margin:18px 0 6px;text-align:center}
+.foot a{color:var(--teal)}
+@media (max-width:640px){.chapbar{grid-template-columns:repeat(6,1fr);gap:4px}.chap b i{display:none}.chap{padding:7px 2px}.chap span{display:none}.chap{text-align:center}.skill{grid-template-columns:1fr}.go{justify-self:start}.levels{grid-template-columns:1fr}.numrow input{width:100%}.ci{width:64px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Geometry · Final Exam Reviewer</h1>
+  <p>Chapters 7, 8, 10, 11, and 12, by chapter. Rate your skills, follow your study plan, and practice with new numbers every time, with hints and worked solutions. Have a calculator (in degree mode) and paper ready.</p>
+</div></header>
+<main>
+  <section id="home">
+    <nav class="chapbar" id="chapBar" aria-label="Choose a chapter"></nav>
+    <div class="chaptitle" id="chapTitle"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="ican" aria-selected="true">1. Rate my skills</button>
+      <button class="tab" role="tab" data-tab="plan" aria-selected="false">2. My study plan</button>
+      <button class="tab" role="tab" data-tab="sheet" aria-selected="false">3. Mixed and multi-part practice</button>
+    </div>
+    <div class="panel" id="tab-ican">
+      <h2>How ready am I?</h2>
+      <p class="sub">For each skill, choose <b>I can</b>, <b>I think I can</b>, or <b>I need help</b>. Your ratings are saved on this device and set up your study plan. You can also practice any skill on its own.</p>
+      <div id="skillList"></div>
+      <div class="actions"><button class="btn" id="practiceHelp">Practice my “I need help” skills</button><span class="note" id="rateCount"></span></div>
+    </div>
+    <div class="panel hidden" id="tab-plan">
+      <h2>My study plan</h2>
+      <p class="sub">The plan covers the chapter you picked above (or all chapters). It starts with your “I need help” skills, then your “I think I can” skills, and ends with a final check of every “I can” skill.</p>
+      <ul class="rules">
+        <li>Get <b>3 problems in a row right on the first try</b> and the skill moves up a level.</li>
+        <li><b>2 misses in a row</b> moves the skill down a level.</li>
+        <li>In the final check, each “I can” skill needs one problem right on the first try.</li>
+      </ul>
+      <p class="note" id="planNote"></p>
+      <div id="planProg"></div>
+      <div class="levels" id="planLevels"></div>
+      <div class="actions"><button class="btn" id="planStart">Start my study plan</button><button class="btn plain" id="planReset">Restart this plan</button><button class="btn plain" id="clearAll">Clear all my ratings and progress</button><span class="note" id="planMsg"></span></div>
+    </div>
+    <div class="panel hidden" id="tab-sheet">
+      <h2>Mixed practice</h2>
+      <p class="sub">Problems from every skill in a chapter, in random order, like a test. Choose a chapter above (or All for the whole final).</p>
+      <div class="grid" id="sheetGrid"></div>
+      <h3 class="sub2" id="frqTitle">Multi-part problems</h3>
+      <p class="sub">Several questions about one figure, like the shared-figure problems on the final. Each part is checked for you.</p>
+      <div class="grid" id="frqGrid"></div>
+    </div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <div class="top">
+      <button class="btn plain" id="backBtn">← Back</button>
+      <div class="title" id="pTitle"></div>
+      <div class="score" id="pScore"></div>
+    </div>
+    <div id="planBox" class="panel hidden" style="margin-bottom:12px"></div>
+    <div class="panel hidden" id="doneBox"><h2>🎉 Study plan complete!</h2><p class="sub">Every skill in this plan is at “I can” and passed the final check. Try another chapter, or the All plan for the whole final.</p><button class="btn" id="doneBack">Back to my plan</button></div>
+    <div class="panel" id="card">
+      <div id="pChip"></div>
+      <div class="stem" id="pStem"></div>
+      <div id="pFig"></div>
+      <div id="pParts"></div>
+      <div class="banner" id="planBanner" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn ghost" id="hintBtn">Hint</button>
+        <button class="btn ghost" id="solBtn">Show solution</button>
+        <button class="btn plain" id="nextBtn">Next problem →</button>
+      </div>
+      <div class="box2" id="pHint"><h3>Hint</h3><div id="pHintTxt"></div></div>
+      <div class="box2" id="pSol"><h3>Solution</h3><div id="pSolTxt"></div></div>
+    </div>
+  </section>
+  <p class="foot">Made for the Geometry final review (7-1 to 7-5, 8-1 to 8-4, 10-1 to 10-7, 11-2 to 11-7, 12-1 to 12-3). Figures are not drawn to scale. Your ratings and progress are saved only in this browser. Hint videos by <a href="https://mathispower4u.com/geometry.php" target="_blank" rel="noopener">Mathispower4u</a>.</p>
+</main>
+<script>
+/* ===== core: random helpers, formatting, figures, problem builders ===== */
+const R = {
+  int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  pick: a => a[Math.floor(Math.random() * a.length)],
+  shuffle: a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  sample: (a, k) => R.shuffle(a).slice(0, k),
+  chance: p => Math.random() < p,
+};
+const S = { sum: a => a.reduce((s, x) => s + x, 0) };
+const F = {
+  r: (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(v, -0) ? 0 : v).toFixed(d); },
+  g: x => String(Math.round(x * 1e6) / 1e6),
+  pct: (x, d = 0) => (x * 100).toFixed(d) + '%',
+  cap: s => s[0].toUpperCase() + s.slice(1),
+};
+/* geometry helpers */
+const DEG = Math.PI / 180;
+const sinD = d => Math.sin(d * DEG), cosD = d => Math.cos(d * DEG), tanD = d => Math.tan(d * DEG);
+const asinD = x => Math.asin(x) / DEG, acosD = x => Math.acos(x) / DEG, atanD = x => Math.atan(x) / DEG;
+const r1 = x => F.r(x, 1);
+const nice = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;            // at most 2 decimals
+const piS = k => (Math.abs(k - 1) < 1e-9 ? '' : F.g(k)) + 'π';                 // 12π
+const radS = (a, r) => r === 1 ? F.g(a) : (Math.abs(a - 1) < 1e-9 ? '' : F.g(a)) + '√' + r; // 7√3
+const sq = x => x * x;
+const hyp = (a, b) => Math.sqrt(a * a + b * b);
+const ti = (cmd) => `<div class="tech"><span><b>Calculator:</b> <code>${cmd}</code></span></div>`;
+const frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+/* ---------- geometry figures (SVG strings) ----------
+   ops are in math coordinates (y up); the figure is scaled to fit.
+   poly{pts,fill,dash} seg{a,b,dash,w,cls} circ{c,r,fill,dash} wedge{c,r,a1,a2,fill} arc{c,r,a1,a2,cls}
+   ell{c,rx,ry,half:'front'|'back'|'full',dash} right{v,p1,p2} ang{v,p1,p2,s,r,n,tr}
+   side{a,b,s,away,off} text{p,s,dx,dy,cls,anchor} dot{p} par{a,b,n} tick{a,b,n}                       */
+const GF = {
+  draw(ops, { W = 330, H = 230, pad = 30, label = 'Figure', max = 360 } = {}) {
+    const P = [];
+    for (const o of ops) {
+      if (o.pts) P.push(...o.pts);
+      for (const k of ['a', 'b', 'p', 'v', 'p1', 'p2']) if (o[k] && o.t !== 'ang') P.push(o[k]);
+      if (o.t === 'ang') P.push(o.v);
+      if (o.c && o.r != null) P.push([o.c[0] - o.r, o.c[1] - o.r], [o.c[0] + o.r, o.c[1] + o.r]);
+      if (o.c && o.rx != null) P.push([o.c[0] - o.rx, o.c[1] - o.ry], [o.c[0] + o.rx, o.c[1] + o.ry]);
+    }
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const px = pad + 18, s = Math.min((W - 2 * px) / ((x1 - x0) || 1), (H - 2 * pad) / ((y1 - y0) || 1));
+    const VW = (x1 - x0) * s + 2 * px, VH = (y1 - y0) * s + 2 * pad;
+    const M = p => [px + (p[0] - x0) * s, pad + (y1 - p[1]) * s];
+    const f = n => Math.round(n * 10) / 10;
+    const pt = p => `${f(p[0])},${f(p[1])}`;
+    const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [dx / L, dy / L]; };
+    let out = '';
+    for (const o of ops) {
+      const st = `${o.fill ? `fill="${o.fill}"` : 'fill="none"'}`;
+      const cl = 'g' + (o.dash ? ' gd' : '') + (o.cls ? ' ' + o.cls : '');
+      if (o.t === 'poly') out += `<polygon points="${o.pts.map(p => pt(M(p))).join(' ')}" class="${cl}" ${st}/>`;
+      else if (o.t === 'seg') { const a = M(o.a), b = M(o.b); out += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" class="${cl}"${o.w ? ` style="stroke-width:${o.w}"` : ''}/>`; }
+      else if (o.t === 'circ') { const c = M(o.c); out += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(o.r * s)}" class="${cl}" ${st}/>`; }
+      else if (o.t === 'wedge' || o.t === 'arc') {
+        const p1 = M([o.c[0] + o.r * cosD(o.a1), o.c[1] + o.r * sinD(o.a1)]), p2 = M([o.c[0] + o.r * cosD(o.a2), o.c[1] + o.r * sinD(o.a2)]), c = M(o.c), R_ = f(o.r * s);
+        const large = ((o.a2 - o.a1 + 360) % 360) > 180 ? 1 : 0;
+        if (o.t === 'wedge') out += `<path d="M${pt(c)} L${pt(p1)} A${R_} ${R_} 0 ${large} 0 ${pt(p2)} Z" class="${cl}" ${st}/>`;
+        else out += `<path d="M${pt(p1)} A${R_} ${R_} 0 ${large} 0 ${pt(p2)}" class="${cl}" fill="none"/>`;
+      }
+      else if (o.t === 'ell') {
+        const c = M(o.c), rx = f(o.rx * s), ry = f(o.ry * s), L = `${f(c[0] - o.rx * s)},${f(c[1])}`, Rr = `${f(c[0] + o.rx * s)},${f(c[1])}`;
+        if (o.half === 'front') out += `<path d="M${L} A${rx} ${ry} 0 0 0 ${Rr}" class="${cl}" fill="none"/>`;
+        else if (o.half === 'back') out += `<path d="M${L} A${rx} ${ry} 0 0 1 ${Rr}" class="${cl}" fill="none"/>`;
+        else out += `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${rx}" ry="${ry}" class="${cl}" ${st}/>`;
+      }
+      else if (o.t === 'right') {
+        const v = M(o.v), u1 = unit(v, M(o.p1)), u2 = unit(v, M(o.p2)), k = o.size || 10;
+        out += `<path d="M${pt([v[0] + u1[0] * k, v[1] + u1[1] * k])} L${pt([v[0] + (u1[0] + u2[0]) * k, v[1] + (u1[1] + u2[1]) * k])} L${pt([v[0] + u2[0] * k, v[1] + u2[1] * k])}" class="g thin" fill="none"/>`;
+      }
+      else if (o.t === 'ang') {
+        const v = M(o.v), a = M(o.p1), b = M(o.p2);
+        let a1 = Math.atan2(a[1] - v[1], a[0] - v[0]), a2 = Math.atan2(b[1] - v[1], b[0] - v[0]);
+        let d = ((a2 - a1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+        if (d > Math.PI) { a1 = a2; d = 2 * Math.PI - d; }
+        const r = o.r || 18;
+        for (let i = 0; i < (o.n == null ? 1 : o.n); i++) {
+          const rr = r + i * 4;
+          const P1 = [v[0] + rr * Math.cos(a1), v[1] + rr * Math.sin(a1)], P2 = [v[0] + rr * Math.cos(a1 + d), v[1] + rr * Math.sin(a1 + d)];
+          out += `<path d="M${pt(P1)} A${rr} ${rr} 0 0 1 ${pt(P2)}" class="g thin" fill="none"/>`;
+        }
+        if (o.s != null) { const m = a1 + d / 2, tr = (o.tr || r + 15) + (d < 0.9 ? (0.9 - d) * 28 : 0); out += `<text x="${f(v[0] + tr * Math.cos(m))}" y="${f(v[1] + tr * Math.sin(m) + 5)}" class="gl gs">${o.s}</text>`; }
+      }
+      else if (o.t === 'side') {
+        const a = M(o.a), b = M(o.b), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        let n = [-(b[1] - a[1]), b[0] - a[0]]; const L = Math.hypot(...n) || 1; n = [n[0] / L, n[1] / L];
+        if (o.away) { const w = M(o.away); if ((w[0] - m[0]) * n[0] + (w[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]]; }
+        const off = o.off || 14;
+        out += `<text x="${f(m[0] + n[0] * off)}" y="${f(m[1] + n[1] * off + 5)}" class="gl${o.cls ? ' ' + o.cls : ''}">${o.s}</text>`;
+      }
+      else if (o.t === 'text') { const p = M(o.p); out += `<text x="${f(p[0] + (o.dx || 0))}" y="${f(p[1] + (o.dy || 0) + 5)}" class="gl${o.cls ? ' ' + o.cls : ''}"${o.anchor ? ` text-anchor="${o.anchor}"` : ''}>${o.s}</text>`; }
+      else if (o.t === 'dot') { const p = M(o.p); out += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${o.r || 3}" class="gdot"/>`; }
+      else if (o.t === 'par' || o.t === 'tick') {
+        const a = M(o.a), b = M(o.b), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], u = unit(a, b), nn = [-u[1], u[0]];
+        for (let i = 0; i < (o.n || 1); i++) {
+          const c = [m[0] + u[0] * (i - ((o.n || 1) - 1) / 2) * 6, m[1] + u[1] * (i - ((o.n || 1) - 1) / 2) * 6];
+          if (o.t === 'par') out += `<path d="M${pt([c[0] - u[0] * 6 + nn[0] * 5, c[1] - u[1] * 6 + nn[1] * 5])} L${pt(c)} L${pt([c[0] - u[0] * 6 - nn[0] * 5, c[1] - u[1] * 6 - nn[1] * 5])}" class="g thin" fill="none"/>`;
+          else out += `<line x1="${f(c[0] + nn[0] * 6)}" y1="${f(c[1] + nn[1] * 6)}" x2="${f(c[0] - nn[0] * 6)}" y2="${f(c[1] - nn[1] * 6)}" class="g thin"/>`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${f(VW)} ${f(VH)}" class="gfig" style="max-width:${Math.min(max, Math.round(VW * 1.15))}px;overflow:visible" role="img" aria-label="${label}">${out}</svg>`;
+  },
+  table(rows) { return `<div class="tscroll"><table class="dt-table">${rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`; },
+};
+/* triangle builders (math coords) */
+function triSides(a, b, c) { // BC=a, AC=b, AB=c; A at origin, B on x-axis
+  const x = (b * b - a * a + c * c) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x));
+  return { A: [0, 0], B: [c, 0], C: [x, y] };
+}
+function triAngles(base, al, be) { const t = base * sinD(be) / sinD(al + be); return { A: [0, 0], B: [base, 0], C: [t * cosD(al), t * sinD(al)] }; }
+const shift = (p, dx, dy = 0) => [p[0] + dx, p[1] + dy];
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const cent = (...p) => [S.sum(p.map(q => q[0])) / p.length, S.sum(p.map(q => q[1])) / p.length];
+const onC = (c, r, d) => [c[0] + r * cosD(d), c[1] + r * sinD(d)];
+const vlab = (p, s, from, off = 14) => { const d = [p[0] - from[0], p[1] - from[1]], L = Math.hypot(...d) || 1; return { t: 'text', p, s, dx: d[0] / L * off, dy: -d[1] / L * off }; };
+
+/* right triangle: right angle at C=(b,0), A=(0,0), B=(b,a). Optional mirror. */
+function rightTri(adj, opp, { mirror = false } = {}) {
+  let A = [0, 0], C = [adj, 0], B = [adj, opp];
+  if (mirror) { A = [adj, 0]; C = [0, 0]; B = [0, opp]; }
+  return { A, B, C };
+}
+
+/* ---------- part builders ----------
+   A problem is { stem, fig, parts:[...], hint, sol, skills? }. Part types:
+   mc {choices, answer} · num {answer, tol, unit, show} · self {model}                                   */
+function mcPart(prompt, correct, distractors, extra = {}) {
+  const uniq = [...new Set([correct, ...distractors.filter(d => d !== correct)])].slice(0, 4);
+  if (uniq.length < 4) throw new Error('MC needs 4 unique options: ' + prompt);
+  const num = s => parseFloat(String(s).replace(/[^\d.\-]/g, ''));
+  const ordered = extra.order ? extra.order.filter(o => uniq.includes(o)) : extra.sortNum ? uniq.slice().sort((a, b) => num(a) - num(b)) : R.shuffle(uniq);
+  return { type: 'mc', prompt, choices: ordered, answer: ordered.indexOf(correct), ...extra };
+}
+function numPart(prompt, answer, tol, extra = {}) {
+  if (!isFinite(answer)) throw new Error('bad numeric answer: ' + prompt);
+  return { type: 'num', prompt, answer, tol, ...extra };
+}
+function selfPart(prompt, model) { return { type: 'self', prompt, model }; }
+function one(part, extra) { const p = { ...part, prompt: '' }; return { stem: part.prompt, parts: [p], ...extra }; }
+function MC(stem, correct, distractors, extra = {}) { const { fig, hint, sol, ...rest } = extra; return one(mcPart(stem, correct, distractors, rest), { fig, hint, sol }); }
+function NUM(stem, answer, tol, extra = {}) { const { fig, hint, sol, ...rest } = extra; return one(numPart(stem, answer, tol, rest), { fig, hint, sol }); }
+/* answer rounded to the nearest tenth (accepts anything within 0.05) */
+const num1 = (prompt, ans, extra = {}) => numPart(prompt, ans, 0.051, { show: r1(ans), ...extra });
+const NUM1 = (stem, ans, extra = {}) => NUM(stem, ans, 0.051, { show: r1(ans), ...extra });
+const numX = (prompt, ans, extra = {}) => numPart(prompt, ans, 0.001, { show: F.g(ans), ...extra });
+const NUMX = (stem, ans, extra = {}) => NUM(stem, ans, 0.001, { show: F.g(ans), ...extra });
+
+function parseAnswer(s) {
+  s = String(s).trim().replace(/,/g, '').replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°/g, '')
+    .replace(/(cm|mm|m|in\.?|ft|yd|units?)(²|³|\^?[23])?$/i, '').replace(/pi/gi, 'π').replace(/sqrt/gi, '√').replace(/\*/g, '');
+  if (!s) return NaN;
+  let m = s.match(/^(-?\d*\.?\d*)π$/);
+  if (m) { const k = m[1] === '' ? 1 : m[1] === '-' ? -1 : Number(m[1]); return k * Math.PI; }
+  m = s.match(/^(-?\d*\.?\d*)√\(?(\d*\.?\d+)\)?$/);
+  if (m) { const k = m[1] === '' ? 1 : m[1] === '-' ? -1 : Number(m[1]); return k * Math.sqrt(Number(m[2])); }
+  if (/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)) { const [a, b] = s.split('/').map(Number); return a / b; }
+  if (/^-?\d*\.?\d+$/.test(s)) return Number(s);
+  return NaN;
+}
+function checkNum(part, input) {
+  const v = parseAnswer(input);
+  if (isNaN(v)) return { ok: false, bad: true };
+  if (Math.abs(v - part.answer) <= part.tol) return { ok: true };
+  if (part.tol >= 0.05 && Math.abs(v - part.answer) <= 0.15 && !/π|√|pi|sqrt/i.test(input)) return { ok: false, note: 'You are very close. Check your rounding: round only at the last step.' };
+  return { ok: false };
+}
+
+/* registries */
+const CHAPTERS = [], SKILLS = [], G = {}, VIDEOS = {}, FRQS = [];
+const V = (t, id) => ({ t, u: 'https://youtu.be/' + id });
+
+/* =====================================================================
+   Chapter 7 · Similarity
+   ===================================================================== */
+CHAPTERS.push({ id: '7', name: 'Similarity', secs: [['7-1', 'Ratios and proportions'], ['7-2', 'Similar polygons'], ['7-3', 'Proving triangles similar'], ['7-4', 'Similarity in right triangles'], ['7-5', 'Proportions in triangles']] });
+[
+  ['g1', '7-1', 'Ratios and proportions', 'I can solve proportions and use ratios to find angle measures and side lengths.'],
+  ['g2', '7-2', 'Similar polygons', 'I can use a scale factor to find a missing side or perimeter of similar figures.'],
+  ['g3', '7-3', 'Proving triangles similar', 'I can decide whether triangles are similar by AA~, SAS~, or SSS~.'],
+  ['g4', '7-4', 'Geometric mean in right triangles', 'I can use the altitude to the hypotenuse (geometric mean) to find missing lengths.'],
+  ['g5', '7-5', 'Side-Splitter Theorem', 'I can use a line parallel to a side of a triangle to find a missing length.'],
+  ['g6', '7-5', 'Triangle-Angle-Bisector Theorem', 'I can use an angle bisector of a triangle to find a missing length.'],
+].forEach(([id, sec, short, text]) => SKILLS.push({ id, ch: '7', sec, short, text }));
+Object.assign(VIDEOS, {
+  g1: [V('Ratios', '-YLWlPVEpbQ'), V('Proportions', 'j-va9qeYyOI')],
+  g2: [V('Scale Factor, Similar Triangles, and Proportions', 'ml1TM7Amj18'), V('Similar Triangles and Polygons', 'U4l-cwalgIE')],
+  g3: [V('Similar Triangles Using Angle-Angle', 'vqwXmupMpsA'), V('Similar Triangles Using Side-Side-Side and Side-Angle-Side', 'X6PVWlJn8C0')],
+  g4: [V('Solving for Unknown Values Using the Properties of Similar Triangles', 'ueYQII8Lous')],
+  g5: [V('The Triangle Proportionality Theorem', 'YLtQmuTY5rI'), V('Using the Triangle Proportionality Theorem to Solve for Unknown Values', '5w59-7mJ07Y')],
+  g6: [V('The Triangle Angle Bisector Theorem', '82qPgY5pYQg'), V('Using the Triangle Angle Bisector Theorem to Determine Unknown Values', 'kzjwpOy1j_8')],
+});
+
+G.g1 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const b = R.int(2, 9), d = R.int(2, 9), t = R.int(2, 6), a = R.int(1, 9), x = b * t - a, c = d * t;
+    if (x <= 0 || b === d) throw 0;
+    return NUMX(`Solve the proportion. ${frac(`x + ${a}`, b)} = ${frac(c, d)}`, x,
+      { hint: 'Cross-multiply: multiply each numerator by the other denominator and set the products equal. Then solve.', sol: `<p>${d}(x + ${a}) = ${b} · ${c}</p><p>${d}x + ${d * a} = ${b * c}</p><p>${d}x = ${b * c - d * a}, so x = <b>${x}</b>.</p>` });
+  }
+  if (v === 1) {
+    const r = R.pick([[1, 2, 3], [2, 3, 4], [2, 3, 5], [1, 4, 7], [3, 4, 5], [4, 5, 6], [1, 3, 5], [2, 3, 7], [1, 2, 6], [2, 5, 8], [3, 5, 7]]);
+    const k = 180 / S.sum(r), which = R.pick(['largest', 'smallest']);
+    const ans = (which === 'largest' ? r[2] : r[0]) * k;
+    return MC(`The measures of the angles of a triangle are in the ratio ${r.join(' : ')}. What is the measure of the ${which} angle?`, `${F.g(ans)}°`,
+      [`${F.g(k)}°`, `${F.g((which === 'largest' ? r[0] : r[2]) * k)}°`, `${F.g(r[1] * k)}°`, `${F.g((which === 'largest' ? r[2] : r[0]) * 360 / S.sum(r))}°`],
+      { sortNum: true, hint: 'Call the angles ' + r.map(q => q + 'x').join(', ') + '. The angles of a triangle add to 180°.', sol: `<p>${r.map(q => q + 'x').join(' + ')} = 180, so ${S.sum(r)}x = 180 and x = ${F.g(k)}.</p><p>The ${which} angle is ${which === 'largest' ? r[2] : r[0]}(${F.g(k)}) = <b>${F.g(ans)}°</b>.</p>` });
+  }
+  const p = R.int(2, 9), q = R.int(1, p - 1), k = R.int(2, 8), P = 2 * (p + q) * k;
+  const gcd = (x, y) => y ? gcd(y, x % y) : x; if (gcd(p, q) !== 1) throw 0;
+  return NUMX(`The ratio of the length to the width of a rectangle is ${p} : ${q}. The perimeter is ${P} cm. What is the length, in cm?`, p * k,
+    { hint: `Let the length be ${p}x and the width be ${q}x. Perimeter = 2(length + width).`, sol: `<p>2(${p}x + ${q}x) = ${P}, so ${2 * (p + q)}x = ${P} and x = ${k}.</p><p>Length = ${p}(${k}) = <b>${p * k} cm</b>.</p>` });
+};
+
+G.g2 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const base = R.pick([[5, 7, 8], [4, 6, 7], [6, 8, 9], [3, 5, 6], [4, 5, 7], [5, 6, 9]]), m = R.pick([1, 2]);
+    const s = base.map(x => x * m), k = R.pick([1.5, 2, 2.5, 3, 4]), L = s.map(x => x * k);
+    const t1 = triSides(s[0], s[1], s[2]), off = s[2] + 2;
+    const sc = 0.5 + 0.12 * k, t2 = triSides(s[0] * sc * 1.0, s[1] * sc, s[2] * sc);
+    const B2 = [t2.A, t2.B, t2.C].map(p => shift(p, off));
+    const [i, j] = R.sample([0, 1, 2], 2), bigUnknown = R.chance(0.6);
+    // side index: 0 = BC, 1 = AC, 2 = AB
+    const edge = (T, n) => n === 0 ? [T[1], T[2]] : n === 1 ? [T[0], T[2]] : [T[0], T[1]];
+    const T1 = [t1.A, t1.B, t1.C], T2 = B2;
+    const lab = (T, n, s_, cen) => ({ t: 'side', a: edge(T, n)[0], b: edge(T, n)[1], s: s_, away: cen });
+    const c1 = cent(...T1), c2 = cent(...T2);
+    const ops = [{ t: 'poly', pts: T1 }, { t: 'poly', pts: T2 },
+      vlab(T1[0], 'A', c1), vlab(T1[1], 'B', c1), vlab(T1[2], 'C', c1), vlab(T2[0], 'D', c2), vlab(T2[1], 'E', c2), vlab(T2[2], 'F', c2),
+      lab(T1, i, F.g(s[i]), c1), lab(T2, i, F.g(L[i]), c2),
+      bigUnknown ? lab(T2, j, 'x', c2) : lab(T1, j, 'x', c1)];
+    if (bigUnknown) ops.push(lab(T1, j, F.g(s[j]), c1)); else ops.push(lab(T2, j, F.g(L[j]), c2));
+    const ans = bigUnknown ? L[j] : s[j];
+    return NUMX(`△ABC ~ △DEF. Find x.`, ans, { fig: GF.draw(ops, { W: 400, H: 200 }),
+      hint: 'Find the scale factor from the pair of corresponding sides you know both lengths of. Then use it on the side marked x.',
+      sol: `<p>Scale factor (large to small) = ${F.g(L[i])}/${F.g(s[i])} = ${F.g(k)}.</p><p>${bigUnknown ? `x = ${F.g(s[j])} × ${F.g(k)}` : `x = ${F.g(L[j])} ÷ ${F.g(k)}`} = <b>${F.g(ans)}</b>.</p>` });
+  }
+  if (v === 1) {
+    const w = R.pick([3, 4, 5, 8]), h = R.pick([5, 6, 7, 10, 12].filter(x => x > w)), W2 = w * R.pick([2, 2.5, 3, 1.5]), H2 = h * W2 / w;
+    if (!nice(H2)) throw 0;
+    const item = R.pick(['photo', 'drawing', 'poster']);
+    return MC(`A ${w} in. by ${h} in. ${item} is enlarged so that the enlargement is similar to the original. The shorter side of the enlargement is ${F.g(W2)} in. How long is the longer side of the enlargement?`, `${F.g(H2)} in.`,
+      [`${F.g(h + (W2 - w))} in.`, `${F.r(w * W2 / h, 1)} in.`, `${F.r(w * h / W2, 1)} in.`, `${F.g(h * 2)} in.`],
+      { sortNum: true, hint: 'Write a proportion with matching sides in the same positions: short/long = short/long.', sol: `<p>${frac(w, h)} = ${frac(F.g(W2), 'x')}, so ${w}x = ${F.g(h * W2)} and x = <b>${F.g(H2)} in.</b></p>` });
+  }
+  const shape = R.pick(['pentagons', 'hexagons', 'quadrilaterals', 'triangles']), s = R.int(3, 12), k = R.pick([2, 3, 1.5, 2.5, 4]), P1 = R.int(4, 10) * s;
+  const ask = R.int(0, 1);
+  if (ask === 0) return NUMX(`Two ${shape} are similar. The smaller one has perimeter ${P1} cm and the larger one has perimeter ${F.g(P1 * k)} cm. A side of the smaller one is ${s} cm. How long is the corresponding side of the larger one, in cm?`, s * k,
+    { hint: 'The ratio of the perimeters equals the scale factor.', sol: `<p>Scale factor = ${F.g(P1 * k)}/${P1} = ${F.g(k)}. Side = ${s} × ${F.g(k)} = <b>${F.g(s * k)} cm</b>.</p>` });
+  return NUMX(`Two ${shape} are similar with a scale factor of ${F.g(k * 2)} : 2 (larger : smaller). The perimeter of the smaller one is ${P1} cm. What is the perimeter of the larger one, in cm?`, P1 * k,
+    { hint: 'Perimeters of similar figures have the same ratio as their sides.', sol: `<p>${F.g(k * 2)} : 2 = ${F.g(k)} : 1, so the perimeter is ${P1} × ${F.g(k)} = <b>${F.g(P1 * k)} cm</b>.</p>` });
+};
+
+G.g3 = () => {
+  const ORDER = ['Similar by AA~', 'Similar by SAS~', 'Similar by SSS~', 'Not similar'];
+  const kind = R.pick(['AA', 'SAS', 'SSS', 'notAA', 'notSAS', 'notSSS']);
+  const ans = kind.startsWith('not') ? 'Not similar' : `Similar by ${kind}~`;
+  let fig, sol, hint = 'AA~: two pairs of congruent angles. SAS~: one pair of congruent angles and the sides that include them are proportional. SSS~: all three pairs of sides are proportional. Check the ratios as decimals.';
+  if (kind === 'AA' || kind === 'notAA') {
+    const al = R.int(35, 75), be = R.int(30, 80), ga = 180 - al - be; if (ga < 25) throw 0;
+    const k = R.pick([1.3, 1.45, 1.6]);
+    const t1 = triAngles(5, al, be), t2 = triAngles(5 * k, al, be);
+    const T2 = [t2.A, t2.B, t2.C].map(p => shift(p, 8.2));
+    const ga2 = kind === 'AA' ? ga : ga + R.pick([-8, -6, 6, 9]);
+    const c1 = cent(t1.A, t1.B, t1.C), c2 = cent(...T2);
+    fig = GF.draw([{ t: 'poly', pts: [t1.A, t1.B, t1.C] }, { t: 'poly', pts: T2 },
+      { t: 'ang', v: t1.A, p1: t1.B, p2: t1.C, s: al + '°', r: 14, tr: 34 }, { t: 'ang', v: t1.B, p1: t1.A, p2: t1.C, s: be + '°', r: 14, tr: 34 },
+      { t: 'ang', v: T2[1], p1: T2[0], p2: T2[2], s: be + '°', r: 14, tr: 34 }, { t: 'ang', v: T2[2], p1: T2[0], p2: T2[1], s: ga2 + '°', r: 14, tr: 34 },
+      vlab(t1.A, 'A', c1), vlab(t1.B, 'B', c1), vlab(t1.C, 'C', c1), vlab(T2[0], 'D', c2), vlab(T2[1], 'E', c2), vlab(T2[2], 'F', c2)], { W: 420, H: 200 });
+    sol = `<p>The third angle of △ABC is 180° − ${al}° − ${be}° = ${ga}°. △DEF has angles ${be}° and ${ga2}°${kind === 'AA' ? ', so two pairs of angles are congruent: <b>similar by AA~</b>.' : `, but △ABC has angles ${al}°, ${be}°, and ${ga}°. Only one pair of angles matches, so the triangles are <b>not similar</b>.`}</p>`;
+  } else if (kind === 'SAS' || kind === 'notSAS') {
+    const a = R.int(3, 9), b = R.int(4, 12); if (a === b) throw 0;
+    const k = R.pick([1.5, 2, 2.5, 3]); let c = a * k, d = b * k;
+    if (kind === 'notSAS') { if (R.chance(0.5)) d = d + R.pick([-2, -1, 1, 2]); else c = c + R.pick([-2, 1, 2]); }
+    if (Math.abs(c / a - d / b) < 1e-9 && kind === 'notSAS') throw 0;
+    // bowtie: AD and BC cross at E
+    const E = [0, 0], dA = [cosD(152), sinD(152)], dB = [cosD(203), sinD(203)], sa = a <= b ? 2 : 2.6, sb = a <= b ? 2.6 : 2, kk = 1.55;
+    const A = [dA[0] * sa, dA[1] * sa], B = [dB[0] * sb, dB[1] * sb], Dp = [-dA[0] * sa * kk, -dA[1] * sa * kk], Cp = [-dB[0] * sb * kk, -dB[1] * sb * kk];
+    fig = GF.draw([{ t: 'seg', a: A, b: Dp }, { t: 'seg', a: B, b: Cp }, { t: 'seg', a: A, b: B }, { t: 'seg', a: Dp, b: Cp },
+      vlab(A, 'A', E), vlab(B, 'B', E), vlab(Dp, 'D', E), vlab(Cp, 'C', E), { t: 'text', p: E, s: 'E', dx: 0, dy: -14 },
+      { t: 'side', a: A, b: E, s: F.g(a), away: B }, { t: 'side', a: B, b: E, s: F.g(b), away: A }, { t: 'side', a: E, b: Dp, s: F.g(c), away: Cp }, { t: 'side', a: E, b: Cp, s: F.g(d), away: Dp }], { W: 380, H: 190 });
+    hint += ' Segments AD and BC intersect at E, so ∠AEB and ∠DEC are vertical angles.';
+    sol = `<p>∠AEB ≅ ∠DEC (vertical angles). Ratios of the sides that include them: ${F.g(c)}/${F.g(a)} = ${F.r(c / a, 3)} and ${F.g(d)}/${F.g(b)} = ${F.r(d / b, 3)}.</p><p>${kind === 'SAS' ? 'The ratios are equal, so the triangles are <b>similar by SAS~</b>.' : 'The ratios are not equal, so the triangles are <b>not similar</b>.'}</p>`;
+    return MC('Segments AD and BC intersect at E. Are △AEB and △DEC similar? If so, how do you know?', ans, ORDER.filter(o => o !== ans), { order: ORDER, fig, hint, sol });
+  } else {
+    const base = R.pick([[4, 6, 7], [5, 6, 8], [3, 5, 7], [6, 7, 9], [4, 5, 8]]), k = R.pick([1.5, 2, 2.5, 3]);
+    let big = base.map(x => x * k);
+    if (kind === 'notSSS') { const i = R.int(0, 2); big[i] = big[i] + R.pick([-2, -1, 1, 2]); }
+    const t1 = triSides(...base), t2 = triSides(...base.map(x => x * 1.5));
+    const T2 = [t2.A, t2.B, t2.C].map(p => shift(p, base[2] + 2));
+    const c1 = cent(t1.A, t1.B, t1.C), c2 = cent(...T2);
+    fig = GF.draw([{ t: 'poly', pts: [t1.A, t1.B, t1.C] }, { t: 'poly', pts: T2 },
+      { t: 'side', a: t1.B, b: t1.C, s: base[0], away: c1 }, { t: 'side', a: t1.A, b: t1.C, s: base[1], away: c1 }, { t: 'side', a: t1.A, b: t1.B, s: base[2], away: c1 },
+      { t: 'side', a: T2[1], b: T2[2], s: F.g(big[0]), away: c2 }, { t: 'side', a: T2[0], b: T2[2], s: F.g(big[1]), away: c2 }, { t: 'side', a: T2[0], b: T2[1], s: F.g(big[2]), away: c2 },
+      vlab(t1.A, 'A', c1), vlab(t1.B, 'B', c1), vlab(t1.C, 'C', c1), vlab(T2[0], 'D', c2), vlab(T2[1], 'E', c2), vlab(T2[2], 'F', c2)], { W: 420, H: 200 });
+    const rs = base.map((x, i) => F.r(big[i] / x, 3));
+    sol = `<p>Compare the sides from shortest to longest: ${big.map((x, i) => `${F.g(x)}/${base[i]} = ${rs[i]}`).join(', ')}.</p><p>${kind === 'SSS' ? 'All three ratios are equal, so the triangles are <b>similar by SSS~</b>.' : 'The ratios are not all equal, so the triangles are <b>not similar</b>.'}</p>`;
+  }
+  return MC('Are △ABC and △DEF similar? If so, how do you know? (Figures are not to scale.)', ans, ORDER.filter(o => o !== ans), { order: ORDER, fig, hint, sol });
+};
+
+/* altitude-to-hypotenuse figure */
+function altFig(p, q, labels) {
+  const h = Math.sqrt(p * q), A = [0, 0], B = [p + q, 0], D = [p, 0], C = [p, h];
+  const ops = [{ t: 'poly', pts: [A, B, C] }, { t: 'seg', a: C, b: D }, { t: 'right', v: D, p1: C, p2: B, size: 8 }, { t: 'right', v: C, p1: A, p2: B, size: 8 },
+    { t: 'text', p: A, s: 'A', dx: -12, dy: 4 }, { t: 'text', p: B, s: 'B', dx: 12, dy: 4 }, { t: 'text', p: C, s: 'C', dy: -14 }, { t: 'text', p: D, s: 'D', dx: 0, dy: 16 }];
+  if (labels.AD) ops.push({ t: 'text', p: mid(A, D), s: labels.AD, dy: 16, dx: -6 });
+  if (labels.DB) ops.push({ t: 'text', p: mid(D, B), s: labels.DB, dy: 16 });
+  if (labels.CD) ops.push({ t: 'text', p: mid(C, D), s: labels.CD, dx: -12 });
+  if (labels.AC) ops.push({ t: 'side', a: A, b: C, s: labels.AC, away: B });
+  if (labels.BC) ops.push({ t: 'side', a: B, b: C, s: labels.BC, away: A });
+  return GF.draw(ops, { W: 360, H: 190 });
+}
+G.g4 = () => {
+  const v = R.int(0, 3);
+  let p = R.int(2, 12), q = R.int(2, 14); if (p === q) throw 0;
+  if (v === 3) { // given CD and AD, find DB
+    const h = R.pick([6, 8, 10, 12, 4, 9]), ps = [2, 3, 4, 5, 6, 8].filter(x => x < h && (h * h) % x === 0); if (!ps.length) throw 0;
+    p = R.pick(ps); q = h * h / p;
+    return NUMX('In right △ABC, CD is the altitude to the hypotenuse. Find DB.', q, { fig: altFig(p, q, { AD: F.g(p), CD: F.g(h), DB: 'x' }),
+      hint: 'The altitude to the hypotenuse is the geometric mean of the two segments of the hypotenuse: CD² = AD · DB.', sol: `<p>${h}² = ${p} · x, so ${h * h} = ${p}x and x = <b>${F.g(q)}</b>.</p>` });
+  }
+  const which = ['CD', 'AC', 'BC'][v];
+  const ans = which === 'CD' ? Math.sqrt(p * q) : which === 'AC' ? Math.sqrt(p * (p + q)) : Math.sqrt(q * (p + q));
+  const lab = { AD: F.g(p), DB: F.g(q) }; lab[which] = 'x';
+  const exact = which === 'CD' ? `${p} · ${q} = ${p * q}` : which === 'AC' ? `${p} · ${p + q} = ${p * (p + q)}` : `${q} · ${p + q} = ${q * (p + q)}`;
+  return NUM1(`In right △ABC, CD is the altitude to the hypotenuse. Find ${which}. Round to the nearest tenth if needed.`, ans,
+    { fig: altFig(p, q, lab), hint: which === 'CD' ? 'CD is the geometric mean of AD and DB: CD² = AD · DB.' : `A leg is the geometric mean of the whole hypotenuse and the segment next to that leg: ${which}² = ${which === 'AC' ? 'AD' : 'DB'} · AB.`,
+      sol: `<p>${which === 'CD' ? 'CD² = AD · DB' : which === 'AC' ? 'AC² = AD · AB' : 'BC² = DB · AB'} = ${exact}.</p><p>${which} = √${exact.split('= ')[1]} ≈ <b>${r1(ans)}</b>.</p>` });
+};
+
+/* side-splitter figure */
+function splitFig(lbl, de) {
+  const A = [1.3, 4.2], B = [0, 0], C = [4.6, 0], t = 0.56, D = lerp(A, B, t), E = lerp(A, C, t), c = cent(A, B, C);
+  return GF.draw([{ t: 'poly', pts: [A, B, C] }, { t: 'seg', a: D, b: E }, { t: 'par', a: D, b: E }, { t: 'par', a: B, b: C },
+    vlab(A, 'A', c), vlab(B, 'B', c), vlab(C, 'C', c), { t: 'text', p: D, s: 'D', dx: -13 }, { t: 'text', p: E, s: 'E', dx: 13 },
+    { t: 'side', a: A, b: D, s: lbl[0], away: c }, { t: 'side', a: D, b: B, s: lbl[1], away: c }, { t: 'side', a: A, b: E, s: lbl[2], away: c }, { t: 'side', a: E, b: C, s: lbl[3], away: c }, ...(de ? [{ t: 'text', p: lerp(D, E, 0.25), s: de, dy: -11 }] : [])], { W: 300, H: 230 });
+}
+G.g5 = () => {
+  const a = R.int(2, 10), b = R.int(2, 10), k = R.pick([1.5, 2, 2.5, 3, 0.5, 1.2]), vals = [a, b, a * k, b * k];
+  if (vals.some(x => !nice(x) || x < 1)) throw 0;
+  const u = R.int(0, 3), lbl = vals.map((x, i) => i === u ? 'x' : F.g(x));
+  const names = ['AD', 'DB', 'AE', 'EC'];
+  const eq = u < 2 ? `${frac(u === 0 ? 'x' : F.g(a), u === 1 ? 'x' : F.g(b))} = ${frac(F.g(vals[2]), F.g(vals[3]))}` : `${frac(F.g(a), F.g(b))} = ${frac(u === 2 ? 'x' : F.g(vals[2]), u === 3 ? 'x' : F.g(vals[3]))}`;
+  return NUMX('In △ABC, DE ∥ BC. Find x.', vals[u], { fig: splitFig(lbl),
+    hint: 'Side-Splitter Theorem: a line parallel to one side divides the other two sides proportionally, so AD/DB = AE/EC.',
+    sol: `<p>AD/DB = AE/EC: ${eq}</p><p>Cross-multiply and solve: ${names[u]} = x = <b>${F.g(vals[u])}</b>.</p>` });
+};
+
+G.g6 = () => {
+  const [n, d] = R.pick([[1, 2], [2, 3], [3, 4], [4, 5], [3, 5]]);
+  const cc = R.int(2, 7) * d, bb = R.int(2, 7) * d; if (cc === bb) throw 0;
+  const x = cc * n / d, y = bb * n / d; // QS : SR = PQ : PR
+  if (x + y >= cc + bb || Math.abs(cc - bb) >= x + y) throw 0;
+  const vals = [x, y, cc, bb], u = R.int(0, 3), L = vals.map((v, i) => i === u ? 'x' : F.g(v));
+  // P apex, Q left, R right
+  const T = triSides(bb, cc, x + y); // A = Q, B = R on the base; C = P (QP = cc, RP = bb)
+  const Pp = T.C, Q = T.A, Rr = T.B, Sx = lerp(Q, Rr, x / (x + y)), c0 = cent(Pp, Q, Rr);
+  const fig = GF.draw([{ t: 'poly', pts: [Pp, Q, Rr] }, { t: 'seg', a: Pp, b: Sx }, { t: 'ang', v: Pp, p1: Q, p2: Sx, r: 20 }, { t: 'ang', v: Pp, p1: Sx, p2: Rr, r: 25 },
+    vlab(Pp, 'P', c0), vlab(Q, 'Q', c0), vlab(Rr, 'R', c0), vlab(Sx, 'S', Pp, 14),
+    { t: 'side', a: Q, b: Sx, s: L[0], away: Pp }, { t: 'side', a: Sx, b: Rr, s: L[1], away: Pp }, { t: 'side', a: Pp, b: Q, s: L[2], away: Rr }, { t: 'side', a: Pp, b: Rr, s: L[3], away: Q }], { W: 340, H: 230 });
+  return NUMX('PS bisects ∠QPR. Find x.', vals[u], { fig,
+    hint: 'Triangle-Angle-Bisector Theorem: the bisector divides the opposite side into segments proportional to the other two sides: QS/SR = PQ/PR.',
+    sol: `<p>QS/SR = PQ/PR: ${frac(L[0], L[1])} = ${frac(L[2], L[3])}</p><p>Cross-multiply and solve: x = <b>${F.g(vals[u])}</b>.</p>` });
+};
+
+/* =====================================================================
+   Chapter 8 · Right triangles and trigonometry (8-1 to 8-4)
+   ===================================================================== */
+CHAPTERS.push({ id: '8', name: 'Right triangles and trig', secs: [['8-1', 'The Pythagorean Theorem and its converse'], ['8-2', 'Special right triangles'], ['8-3', 'Trigonometry'], ['8-4', 'Angles of elevation and depression']] });
+[
+  ['h1', '8-1', 'Pythagorean Theorem', 'I can use the Pythagorean Theorem to find a missing side of a right triangle.'],
+  ['h2', '8-1', 'Classifying triangles by sides', 'I can use the converse of the Pythagorean Theorem to tell whether a triangle is acute, right, or obtuse.'],
+  ['h3', '8-2', 'Special right triangles', 'I can find missing sides of 45°-45°-90° and 30°-60°-90° triangles in simplest radical form.'],
+  ['h4', '8-3', 'Trig ratios: find a side', 'I can use sine, cosine, or tangent to find a missing side of a right triangle.'],
+  ['h5', '8-3', 'Inverse trig: find an angle', 'I can use inverse sine, cosine, or tangent to find a missing angle of a right triangle.'],
+  ['h6', '8-4', 'Elevation, depression, and applications', 'I can solve word problems (angle of elevation or depression, ladders, ramps) with right triangle trig.'],
+].forEach(([id, sec, short, text]) => SKILLS.push({ id, ch: '8', sec, short, text }));
+Object.assign(VIDEOS, {
+  h1: [V('The Pythagorean Theorem', 'Nwp0p-loCZg'), V('Solve Applications Using the Pythagorean Theorem', '2P0dJxpwFMY')],
+  h2: [V('The Pythagorean Theorem and the Converse of the Pythagorean Theorem', 'J5IP-OPG8Ck')],
+  h3: [V('30-60-90 and 45-45-90 Reference Triangles', '6Cb-XzSMXo4'), V('Ex: Solve a 30-60-90 Triangle', 'qOZeOCwwUkE'), V('Ex: Solve a 45-45-90 Right Triangle', 'Ucy2mUCcMIs')],
+  h4: [V('Ex 1: Determine an Unknown Length Using Right Triangle Trigonometry', 'j0uwY8zpMeg'), V('Use Cosine to Determine the Length of a Hypotenuse', 'd2mbfNkcjR0')],
+  h5: [V('Use Inverse Sine to Determine an Angle in a Right Triangle', 'wBeHuV306Mo'), V('Use Inverse Tangent to Determine an Angle in a Right Triangle', 'ed_wZLHvBaI')],
+  h6: [V('Find the Distance Between a Lighthouse and Ship Given the Angle of Depression', 'ErhYnkcxTbw'), V('Use Tangent to Find the Height of a Building', 'rhjP_ALSgzA')],
+});
+
+function rtFig({ adj, opp, labs, angAt, angLab, mirror }) {
+  const { A, B, C } = rightTri(adj, opp, { mirror }), c = cent(A, B, C);
+  const ops = [{ t: 'poly', pts: [A, B, C] }, { t: 'right', v: C, p1: A, p2: B, size: 9 }];
+  if (angAt === 'A') ops.push({ t: 'ang', v: A, p1: C, p2: B, s: angLab, r: 22, tr: 40 });
+  if (angAt === 'B') ops.push({ t: 'ang', v: B, p1: A, p2: C, s: angLab, r: 18, tr: 34 });
+  if (labs.hyp) ops.push({ t: 'side', a: A, b: B, s: labs.hyp, away: C });
+  if (labs.adj) ops.push({ t: 'side', a: A, b: C, s: labs.adj, away: B });
+  if (labs.opp) ops.push({ t: 'side', a: C, b: B, s: labs.opp, away: A });
+  return GF.draw(ops, { W: 320, H: 200 });
+}
+
+G.h1 = () => {
+  const v = R.int(0, 2);
+  const trip = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [20, 21, 29], [9, 40, 41]]);
+  const useTrip = R.chance(0.5);
+  let a, b, c;
+  if (useTrip) [a, b, c] = trip; else { a = R.int(3, 15); b = R.int(3, 18); c = hyp(a, b); }
+  if (v === 2) {
+    const ctx = R.pick(['ladder', 'tv', 'field']);
+    if (ctx === 'ladder') { const L = useTrip ? c : R.int(12, 26), d = useTrip ? a : R.int(3, 7), h = Math.sqrt(L * L - d * d);
+      return NUM1(`A ${L}-ft ladder leans against a wall. The base of the ladder is ${d} ft from the wall. How high up the wall does the ladder reach? Round to the nearest tenth if needed.`, h,
+        { hint: 'Sketch it: the ladder is the hypotenuse. The wall and the ground are the legs.', sol: `<p>${d}² + h² = ${L}², so h² = ${L * L} − ${d * d} = ${L * L - d * d}.</p><p>h = √${L * L - d * d} ≈ <b>${r1(h)} ft</b>.</p>` }); }
+    if (ctx === 'tv') { const w = R.pick([32, 40, 48, 56]), hh = w * R.pick([0.5625, 0.6, 0.75]); const dd = hyp(w, hh);
+      return NUM1(`A rectangular TV screen is ${F.g(w)} in. wide and ${F.g(hh)} in. tall. What is the length of its diagonal? Round to the nearest tenth if needed.`, dd,
+        { hint: 'The diagonal is the hypotenuse of a right triangle with the width and height as legs.', sol: `<p>d² = ${F.g(w)}² + ${F.g(hh)}² = ${F.g(w * w + hh * hh)}.</p><p>d ≈ <b>${r1(dd)} in.</b></p>` }); }
+    const w = R.int(30, 90), l = R.int(60, 140), dd = hyp(w, l);
+    return NUM1(`A rectangular field is ${l} m long and ${w} m wide. How far is it diagonally from one corner to the opposite corner? Round to the nearest tenth.`, dd,
+      { hint: 'The diagonal splits the rectangle into two right triangles.', sol: `<p>d² = ${l}² + ${w}² = ${l * l + w * w}, so d ≈ <b>${r1(dd)} m</b>.</p>` });
+  }
+  const mirror = R.chance(0.5);
+  if (v === 0) return NUM1('Find x. Round to the nearest tenth if needed.', c, { fig: rtFig({ adj: b, opp: a, labs: { adj: F.g(b), opp: F.g(a), hyp: 'x' }, mirror }),
+    hint: 'a² + b² = c², where c is the hypotenuse (across from the right angle).', sol: `<p>x² = ${a}² + ${b}² = ${a * a + b * b}</p><p>x = √${a * a + b * b} ≈ <b>${r1(c)}</b></p>` });
+  if (!useTrip) { c = R.int(Math.max(a, b) + 1, Math.max(a, b) + 9); b = Math.sqrt(c * c - a * a); }
+  return NUM1('Find x. Round to the nearest tenth if needed.', b, { fig: rtFig({ adj: b, opp: a, labs: { adj: 'x', opp: F.g(a), hyp: F.g(c) }, mirror }),
+    hint: 'The hypotenuse is the longest side. Subtract: leg² = hypotenuse² − other leg².', sol: `<p>x² + ${a}² = ${c}², so x² = ${c * c} − ${a * a} = ${c * c - a * a}.</p><p>x = √${c * c - a * a} ≈ <b>${r1(b)}</b></p>` });
+};
+
+G.h2 = () => {
+  const ORDER = ['acute', 'right', 'obtuse', 'It is not a triangle.'];
+  const target = R.pick(ORDER);
+  let s;
+  for (let i = 0; i < 400; i++) {
+    s = [R.int(2, 20), R.int(2, 20), R.int(2, 25)].sort((x, y) => x - y);
+    if (target === 'right') { const t = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]), m = R.int(1, 3); s = t.map(x => x * m); if (R.chance(0.3)) s = [s[0], s[1], s[2]]; }
+    const [a, b, c] = s, sq2 = a * a + b * b, cc = c * c;
+    const cls = a + b <= c ? ORDER[3] : sq2 === cc ? 'right' : sq2 > cc ? 'acute' : 'obtuse';
+    if (cls === target) break;
+  }
+  const [a, b, c] = s, sq2 = a * a + b * b, cc = c * c;
+  const shown = R.shuffle(s);
+  return MC(`A triangle has side lengths ${shown.join(', ')}. How should it be classified?`, target, ORDER.filter(o => o !== target), { order: ORDER,
+    hint: 'First check that the two shorter sides add to more than the longest side. Then compare a² + b² with c², where c is the longest side: = right, > acute, < obtuse.',
+    sol: a + b <= c ? `<p>${a} + ${b} = ${a + b}, which is not greater than ${c}. These lengths <b>do not form a triangle</b>.</p>` : `<p>${a}² + ${b}² = ${sq2} and ${c}² = ${cc}.</p><p>${sq2} ${sq2 === cc ? '=' : sq2 > cc ? '>' : '<'} ${cc}, so the triangle is <b>${target}</b>.</p>` });
+};
+
+G.h3 = () => {
+  const t = R.pick(['30', '45']), s = R.int(2, 12);
+  if (t === '45') {
+    const v = R.int(0, 2);
+    let given, ask, ans, pool, gl, al;
+    if (v === 0) { given = F.g(s); ask = 'hyp'; ans = radS(s, 2); pool = [radS(s, 3), F.g(2 * s), radS(2 * s, 2), F.g(s), radS(s / 2 === Math.round(s / 2) ? s / 2 : s, 2)]; gl = 'leg'; }
+    else if (v === 1) { given = radS(s, 2); ask = 'leg'; ans = F.g(s); pool = [radS(s, 2), F.g(2 * s), radS(2 * s, 2), radS(s, 3), F.g(s / 2)]; gl = 'hyp'; }
+    else { const h = 2 * s; given = F.g(h); ask = 'leg'; ans = radS(s, 2); pool = [radS(h, 2), F.g(s), radS(s, 3), radS(2 * h, 2)]; gl = 'hyp'; }
+    const labs = gl === 'leg' ? { adj: given, hyp: 'x' } : { hyp: given, adj: 'x' };
+    const fig = GF.draw([{ t: 'poly', pts: [[0, 0], [4, 0], [4, 4]] }, { t: 'right', v: [4, 0], p1: [0, 0], p2: [4, 4], size: 9 }, { t: 'ang', v: [0, 0], p1: [4, 0], p2: [4, 4], s: '45°', r: 22, tr: 42 },
+      ...(labs.adj ? [{ t: 'side', a: [0, 0], b: [4, 0], s: labs.adj, away: [4, 4] }] : []), ...(labs.hyp ? [{ t: 'side', a: [0, 0], b: [4, 4], s: labs.hyp, away: [4, 0] }] : [])], { W: 260, H: 200 });
+    return MC('Find x. Write your answer in simplest radical form.', ans, pool, { fig, hint: 'In a 45°-45°-90° triangle the legs are equal and hypotenuse = leg · √2. To go from the hypotenuse to a leg, divide by √2.',
+      sol: v === 0 ? `<p>hypotenuse = leg · √2 = <b>${ans}</b></p>` : v === 1 ? `<p>leg = hypotenuse ÷ √2 = ${given} ÷ √2 = <b>${ans}</b></p>` : `<p>leg = ${given}/√2 = ${given}√2/2 = <b>${ans}</b></p>` });
+  }
+  const v = R.int(0, 5);
+  // short = s, long = s√3, hyp = 2s
+  const lens = { short: F.g(s), long: radS(s, 3), hyp: F.g(2 * s) };
+  const pairs = [['short', 'hyp'], ['short', 'long'], ['hyp', 'short'], ['hyp', 'long'], ['long', 'short'], ['long', 'hyp']];
+  const [g, a] = pairs[v];
+  const pool = [F.g(s), radS(s, 3), F.g(2 * s), radS(2 * s, 3), radS(s, 2), F.g(4 * s), F.g(s / 2), radS(s / 2, 3)].filter(x => x !== lens[a] && x !== lens[g]);
+  const sideOf = { short: 'opp', long: 'adj', hyp: 'hyp' };
+  const labs = {}; labs[sideOf[g]] = lens[g]; labs[sideOf[a]] = 'x';
+  const fig = rtFig({ adj: Math.sqrt(3) * 2, opp: 2, labs, angAt: 'A', angLab: '30°' });
+  return MC('Find x. Write your answer in simplest radical form.', lens[a], pool, { fig,
+    hint: 'In a 30°-60°-90° triangle: hypotenuse = 2 · short leg, and long leg = √3 · short leg. The short leg is across from the 30° angle. Find the short leg first.',
+    sol: `<p>Short leg = ${lens.short}, long leg = ${lens.long}, hypotenuse = ${lens.hyp}.</p><p>x is the ${a === 'short' ? 'short leg' : a === 'long' ? 'long leg' : 'hypotenuse'}: <b>${lens[a]}</b>.</p>` });
+};
+
+G.h4 = () => {
+  const th = R.int(18, 72), known = R.pick(['hyp', 'adj', 'opp']), unk = R.pick(['hyp', 'adj', 'opp'].filter(x => x !== known)), L = R.int(5, 40);
+  const sides = known === 'hyp' ? { hyp: L, adj: L * cosD(th), opp: L * sinD(th) } : known === 'adj' ? { adj: L, hyp: L / cosD(th), opp: L * tanD(th) } : { opp: L, hyp: L / sinD(th), adj: L / tanD(th) };
+  const fn = (known === 'hyp' || unk === 'hyp') ? ((known === 'opp' || unk === 'opp') ? 'sin' : 'cos') : 'tan';
+  const top = fn === 'sin' ? 'opp' : fn === 'cos' ? 'adj' : 'opp', bot = fn === 'tan' ? 'adj' : 'hyp';
+  const labs = { [known]: F.g(L), [unk]: 'x' };
+  const ans = sides[unk];
+  const fig = rtFig({ adj: sides.adj, opp: sides.opp, labs, angAt: 'A', angLab: th + '°', mirror: R.chance(0.4) });
+  const T = s => s === 'opp' ? (unk === 'opp' ? 'x' : F.g(L)) : s === 'adj' ? (unk === 'adj' ? 'x' : F.g(L)) : (unk === 'hyp' ? 'x' : F.g(L));
+  const xTop = unk === top;
+  const work = xTop ? `x = ${F.g(L)} · ${fn} ${th}°` : `x = ${F.g(L)} / ${fn} ${th}°`;
+  return NUM1('Find x. Round to the nearest tenth.', ans, { fig,
+    hint: 'SOH-CAH-TOA. Label the sides from the angle: opposite, adjacent, hypotenuse. Pick the ratio that uses the side you know and x. Make sure your calculator is in DEGREE mode.',
+    sol: `<p>${fn} ${th}° = ${frac(T(top), T(bot))}</p><p>${work} ≈ <b>${r1(ans)}</b></p>${ti(xTop ? `${F.g(L)}*${fn}(${th})` : `${F.g(L)}/${fn}(${th})`)}` });
+};
+
+G.h5 = () => {
+  const kind = R.pick(['sin', 'cos', 'tan']);
+  let o, a, h;
+  if (kind === 'tan') { o = R.int(3, 20); a = R.int(3, 20); h = hyp(o, a); }
+  else { h = R.int(8, 30); const leg = R.int(2, h - 1); if (kind === 'sin') { o = leg; a = Math.sqrt(h * h - o * o); } else { a = leg; o = Math.sqrt(h * h - a * a); } }
+  const ans = kind === 'sin' ? asinD(o / h) : kind === 'cos' ? acosD(a / h) : atanD(o / a);
+  if (ans < 8 || ans > 82) throw 0;
+  const labs = kind === 'sin' ? { opp: F.g(o), hyp: F.g(h) } : kind === 'cos' ? { adj: F.g(a), hyp: F.g(h) } : { opp: F.g(o), adj: F.g(a) };
+  const top = kind === 'cos' ? a : o, bot = kind === 'tan' ? a : h;
+  return NUM1('Find θ. Round to the nearest tenth of a degree.', ans, { fig: rtFig({ adj: a, opp: o, labs, angAt: 'A', angLab: 'θ', mirror: R.chance(0.4) }),
+    hint: 'Decide which two sides you know (opposite, adjacent, hypotenuse) from θ. Then use the inverse: θ = sin⁻¹, cos⁻¹, or tan⁻¹ of the ratio.',
+    sol: `<p>${kind} θ = ${frac(F.g(top), F.g(bot))}, so θ = ${kind}⁻¹(${F.g(top)}/${F.g(bot)}) ≈ <b>${r1(ans)}°</b></p>${ti(`${kind}⁻¹(${F.g(top)}/${F.g(bot)})`)}` });
+};
+
+/* simple context sketches for 8-4 */
+function sketchDep(h, d, th, hl, dl, what = 'boat') {
+  const T = [0, h], B0 = [0, 0], X = [d, 0];
+  return GF.draw([{ t: 'seg', a: [-0.12 * d, 0], b: [d * 1.12, 0] }, { t: 'seg', a: B0, b: T, w: 4 }, { t: 'seg', a: T, b: X, dash: true }, { t: 'seg', a: T, b: [d * 0.6, h], dash: true },
+    { t: 'right', v: B0, p1: T, p2: X, size: 8 }, { t: 'ang', v: T, p1: [d, h], p2: X, s: th, r: 26, tr: 46 }, { t: 'dot', p: X, r: 4 },
+    { t: 'text', p: mid(B0, T), s: hl, dx: -24 }, { t: 'text', p: mid(B0, X), s: dl, dy: 16 }, { t: 'text', p: X, s: what, dy: 16, dx: 10 }], { W: 340, H: 190 });
+}
+function sketchElev(h, d, th, hl, dl, top = 'top') {
+  const A = [0, 0], C = [d, 0], B = [d, h];
+  return GF.draw([{ t: 'seg', a: [-0.1 * d, 0], b: [d * 1.12, 0] }, { t: 'seg', a: C, b: B, w: 4 }, { t: 'seg', a: A, b: B, dash: true },
+    { t: 'right', v: C, p1: A, p2: B, size: 8 }, { t: 'ang', v: A, p1: C, p2: B, s: th, r: 26, tr: 46 }, { t: 'dot', p: A, r: 4 },
+    { t: 'text', p: mid(C, B), s: hl, dx: 26 }, { t: 'text', p: mid(A, C), s: dl, dy: 16 }], { W: 340, H: 190 });
+}
+G.h6 = () => {
+  const v = R.int(0, 5);
+  if (v === 0) { const h = R.pick([80, 100, 120, 150, 200, 60]), th = R.int(8, 35), d = h / tanD(th);
+    const who = R.pick([['lighthouse', 'boat'], ['cliff', 'kayak'], ['fire tower', 'campfire'], ['building', 'parked car']]);
+    return NUM1(`From the top of a ${h}-ft ${who[0]}, the angle of depression to a ${who[1]} is ${th}°. How far is the ${who[1]} from the base of the ${who[0]}? Round to the nearest tenth of a foot.`, d,
+      { hint: 'Draw a sketch. The angle of depression (down from horizontal) equals the angle of elevation from the ground back up. The height is opposite that angle and the distance is adjacent: use tangent.',
+        sol: `${sketchDep(h, d, th + '°', h + ' ft', 'd', who[1])}<p>tan ${th}° = ${frac(h, 'd')}, so d = ${h}/tan ${th}° ≈ <b>${r1(d)} ft</b>.</p>${ti(`${h}/tan(${th})`)}` }); }
+  if (v === 1) { const L = R.pick([100, 120, 150, 200, 250]), th = R.int(25, 65), hh = L * sinD(th);
+    return NUM1(`A kite string is ${L} ft long and makes a ${th}° angle of elevation with the ground. How high is the kite above the ground? (Ignore the height of the person.) Round to the nearest tenth of a foot.`, hh,
+      { hint: 'The string is the hypotenuse. The height is opposite the angle: use sine.', sol: `<p>sin ${th}° = ${frac('h', L)}, so h = ${L} sin ${th}° ≈ <b>${r1(hh)} ft</b>.</p>${ti(`${L}*sin(${th})`)}` }); }
+  if (v === 2) { const L = R.int(10, 24), d = R.int(3, Math.floor(L / 2)), ans = acosD(d / L);
+    const fig = GF.draw([{ t: 'seg', a: [0, -0.1], b: [0, Math.sqrt(L * L - d * d) + 1.5], w: 4 }, { t: 'seg', a: [-1, 0], b: [d + 2, 0], w: 3 }, { t: 'seg', a: [d, 0], b: [0, Math.sqrt(L * L - d * d)], w: 4, cls: 'gwood' },
+      { t: 'right', v: [0, 0], p1: [0, 2], p2: [2, 0], size: 8 }, { t: 'ang', v: [d, 0], p1: [0, 0], p2: [0, Math.sqrt(L * L - d * d)], s: 'θ', r: 16, tr: 30 },
+      { t: 'side', a: [d, 0], b: [0, Math.sqrt(L * L - d * d)], s: L + ' ft', away: [0, 0], off: 20 }, { t: 'text', p: [d / 2, 0], s: d + ' ft', dy: 16 }], { W: 260, H: 230 });
+    return NUM1(`A ${L}-ft ladder leans against a vertical wall. The base of the ladder is ${d} ft from the wall. What angle θ does the ladder make with the ground? Round to the nearest tenth of a degree.`, ans,
+      { fig, hint: 'The ladder is the hypotenuse, and the distance from the wall is adjacent to θ. Use inverse cosine.', sol: `<p>cos θ = ${frac(d, L)}, so θ = cos⁻¹(${d}/${L}) ≈ <b>${r1(ans)}°</b>.</p>${ti(`cos⁻¹(${d}/${L})`)}` }); }
+  if (v === 3) { const h = R.int(20, 90), s = R.int(15, 120), ans = atanD(h / s);
+    return NUM1(`A ${h}-ft flagpole casts a ${s}-ft shadow. What is the angle of elevation of the sun? Round to the nearest tenth of a degree.`, ans,
+      { hint: 'Draw the right triangle: pole (opposite the angle), shadow (adjacent). Use inverse tangent.', sol: `${sketchElev(h, s, 'θ', h + ' ft', s + ' ft')}<p>tan θ = ${frac(h, s)}, so θ = tan⁻¹(${h}/${s}) ≈ <b>${r1(ans)}°</b>.</p>${ti(`tan⁻¹(${h}/${s})`)}` }); }
+  if (v === 4) { const d = R.pick([50, 75, 100, 120, 150, 200]), th = R.int(20, 60), h = d * tanD(th);
+    const obj = R.pick(['building', 'tree', 'water tower', 'cliff']);
+    return NUM1(`You stand ${d} ft from the base of a ${obj}. The angle of elevation to the top is ${th}°. How tall is the ${obj}? (Ignore your own height.) Round to the nearest tenth of a foot.`, h,
+      { hint: 'Height is opposite the angle and your distance is adjacent: use tangent.', sol: `${sketchElev(h, d, th + '°', 'h', d + ' ft')}<p>tan ${th}° = ${frac('h', d)}, so h = ${d} tan ${th}° ≈ <b>${r1(h)} ft</b>.</p>${ti(`${d}*tan(${th})`)}` }); }
+  const alt = R.pick([2000, 3000, 5000, 1500]), th = R.int(5, 20), ls = alt / sinD(th);
+  return NUM1(`An airplane flying at an altitude of ${alt} ft sees the start of the runway at an angle of depression of ${th}°. What is the distance from the plane to the start of the runway (the line of sight)? Round to the nearest tenth of a foot.`, ls,
+    { hint: 'The line of sight is the hypotenuse. The altitude is opposite the angle: use sine, and solve for the hypotenuse.', sol: `${sketchDep(alt, alt / tanD(th), th + '°', alt + ' ft', '', 'runway')}<p>sin ${th}° = ${frac(alt, 'd')}, so d = ${alt}/sin ${th}° ≈ <b>${r1(ls)} ft</b>.</p>${ti(`${alt}/sin(${th})`)}` });
+};
+
+/* =====================================================================
+   Chapter 10 · Area (10-1 to 10-7)
+   ===================================================================== */
+CHAPTERS.push({ id: '10', name: 'Area', secs: [['10-1', 'Areas of parallelograms and triangles'], ['10-2', 'Areas of trapezoids, rhombuses, and kites'], ['10-3', 'Areas of regular polygons'], ['10-4', 'Perimeters and areas of similar figures'], ['10-5', 'Trigonometry and area'], ['10-6', 'Circles and arcs'], ['10-7', 'Areas of circles and sectors']] });
+[
+  ['i1', '10-1', 'Parallelograms and triangles', 'I can find the area of a parallelogram or triangle (and use the height, not the slanted side).'],
+  ['i2', '10-2', 'Trapezoids, rhombuses, and kites', 'I can find the area of a trapezoid, rhombus, or kite.'],
+  ['i3', '10-3', 'Regular polygons', 'I can find the area of a regular polygon using the apothem: A = ½ap.'],
+  ['i4', '10-4', 'Similar figures: perimeter and area', 'I can use the scale factor (a : b) and the area ratio (a² : b²) of similar figures.'],
+  ['i5', '10-5', 'Area with trig (½ab sin C)', 'I can find the area of a triangle given two sides and the included angle.'],
+  ['i6', '10-6', 'Central angles and arcs', 'I can find central angles and arc measures (including solving for x).'],
+  ['i7', '10-6', 'Circumference and arc length', 'I can find circumference and arc length.'],
+  ['i8', '10-7', 'Areas of circles and sectors', 'I can find the area of a circle or a sector.'],
+].forEach(([id, sec, short, text]) => SKILLS.push({ id, ch: '10', sec, short, text }));
+Object.assign(VIDEOS, {
+  i1: [V('Ex: Area of a Parallelogram (Whole Numbers)', 'npY54EKjWaA'), V('Ex: Find the Area of a Triangle (Whole Number)', 'jXbPAk2jorM')],
+  i2: [V('Ex: Area of a Trapezoid Using Whole Numbers', 'WNo7s-XoI4w'), V('Determine the Perimeter and Area of a Trapezoid', 'NIxXlHLIEuM')],
+  i4: [V('Discover the Ratios of Sides, Perimeters, and Areas of Similar Polygons', 'MW8-yyAvNzs'), V('Similar Polygons: Find Missing Area Given the Ratio of Perimeters', 'lI6RAflJpBI')],
+  i5: [V('The Area of a Triangle Using Sine', 'mBFDq4bPXMs'), V('Ex: Determine the Area of a Triangle Using the Sine Function', 'WEOVjRMh_vI')],
+  i7: [V('The Circumference of a Circle', 's7wXeQZo5m0'), V('Arc Length and Area of a Sector', 'zD4CsKIYEHo')],
+  i8: [V('Ex: Determine the Area of a Circle', 'SIKkWLqt2mQ'), V('Arc Length and Area of a Sector', 'zD4CsKIYEHo')],
+});
+
+G.i1 = () => {
+  const v = R.int(0, 2), u = R.pick(['cm', 'in.', 'ft', 'm']);
+  if (v === 0 || v === 2) {
+    const b = R.int(6, 18), h = R.int(3, 12), sh = R.int(2, 5), side = hyp(sh, h), sideL = Math.round(side) === side ? side : Math.ceil(side);
+    const A = [0, 0], B = [b, 0], C = [b + sh, h], D = [sh, h], H = [sh, 0];
+    const fig = GF.draw([{ t: 'poly', pts: [A, B, C, D] }, { t: 'seg', a: D, b: H, dash: true }, { t: 'right', v: H, p1: D, p2: B, size: 8 },
+      { t: 'text', p: mid(A, B), s: `${b} ${u}`, dy: 16 }, { t: 'text', p: mid(D, H), s: `${h} ${u}`, dx: 24 }, { t: 'side', a: B, b: C, s: `${sideL} ${u}`, away: A }], { W: 340, H: 180 });
+    if (v === 2) return NUMX(`The area of the parallelogram is ${b * h} ${u}². The base is ${b} ${u}. What is the height, in ${u}?`, h,
+      { fig: GF.draw([{ t: 'poly', pts: [A, B, C, D] }, { t: 'seg', a: D, b: H, dash: true }, { t: 'right', v: H, p1: D, p2: B, size: 8 }, { t: 'text', p: mid(A, B), s: `${b} ${u}`, dy: 16 }, { t: 'text', p: mid(D, H), s: 'h', dx: 12 }], { W: 340, H: 180 }),
+        hint: 'A = bh. Divide the area by the base.', sol: `<p>${b * h} = ${b} · h, so h = <b>${h} ${u}</b>.</p>` });
+    return MC('Find the area of the parallelogram.', `${b * h} ${u}²`, [`${b * sideL} ${u}²`, `${b * h / 2} ${u}²`, `${2 * (b + sideL)} ${u}²`, `${(b + h) * 2} ${u}²`],
+      { sortNum: true, fig, hint: 'A = bh, where h is the height (perpendicular to the base), not the slanted side.', sol: `<p>A = bh = ${b} · ${h} = <b>${b * h} ${u}²</b>.</p>` });
+  }
+  const b = R.int(6, 20), h = R.int(4, 14), px = R.pick([0.2, 0.35, 0.7, 1.15]) * b;
+  const A = [0, 0], B = [b, 0], C = [px, h], Hh = [px, 0];
+  const sideL = Math.round(hyp(b - px, h));
+  const fig = GF.draw([{ t: 'poly', pts: [A, B, C] }, ...(px > b ? [{ t: 'seg', a: B, b: Hh, dash: true }] : []), { t: 'seg', a: C, b: Hh, dash: true }, { t: 'right', v: Hh, p1: C, p2: px > b ? A : B, size: 8 },
+    { t: 'text', p: mid(A, B), s: `${b} ${u}`, dy: 16 }, { t: 'text', p: mid(C, Hh), s: `${h} ${u}`, dx: px > b ? 24 : -24 }, { t: 'side', a: B, b: C, s: `${sideL} ${u}`, away: A }], { W: 340, H: 190 });
+  return NUM('Find the area of the triangle.', b * h / 2, 0.001, { show: F.g(b * h / 2), unit: u + '²', fig, hint: 'A = ½bh. The height is perpendicular to the base (it can be outside the triangle).', sol: `<p>A = ½ · ${b} · ${h} = <b>${F.g(b * h / 2)} ${u}²</b>.</p>` });
+};
+
+G.i2 = () => {
+  const v = R.int(0, 2), u = R.pick(['cm', 'in.', 'ft', 'm']);
+  if (v === 0) {
+    const b1 = R.int(4, 14), b2 = b1 + R.int(2, 10), h = R.int(3, 10), off = R.int(1, b2 - b1 - 1 > 0 ? b2 - b1 - 1 : 1), slant = Math.round(hyp(b2 - b1 - off, h));
+    const A = [0, 0], B = [b2, 0], C = [off + b1, h], D = [off, h], H = [off, 0];
+    const fig = GF.draw([{ t: 'poly', pts: [A, B, C, D] }, { t: 'seg', a: D, b: H, dash: true }, { t: 'right', v: H, p1: D, p2: B, size: 8 },
+      { t: 'text', p: mid(D, C), s: `${b1} ${u}`, dy: -14 }, { t: 'text', p: mid(A, B), s: `${b2} ${u}`, dy: 16 }, { t: 'text', p: mid(D, H), s: `${h} ${u}`, dx: 24 },
+      { t: 'side', a: B, b: C, s: `${slant} ${u}`, away: A, off: 24 }], { W: 340, H: 180 });
+    const ans = h * (b1 + b2) / 2;
+    return MC('Find the area of the trapezoid.', `${F.g(ans)} ${u}²`, [`${F.g(2 * ans)} ${u}²`, `${F.g(slant * (b1 + b2) / 2)} ${u}²`, `${F.g(b2 * h)} ${u}²`, `${F.g(b1 * b2 * h)} ${u}²`],
+      { sortNum: true, fig, hint: 'A = ½h(b₁ + b₂). Use the height (dashed), not the slanted side.', sol: `<p>A = ½ · ${h} · (${b1} + ${b2}) = <b>${F.g(ans)} ${u}²</b>.</p>` });
+  }
+  const d1 = R.int(4, 20), d2 = R.int(4, 20); if (d1 === d2) throw 0;
+  const kite = v === 2, q = kite ? R.pick([0.25, 0.3, 0.7]) : 0.5;
+  const P = [[0, d2 * q], [d1 / 2, 0], [0, -d2 * (1 - q)], [-d1 / 2, 0]].map(p => [p[0], p[1] - (kite ? 0 : 0)]);
+  const fig = GF.draw([{ t: 'poly', pts: P }, { t: 'seg', a: P[0], b: P[2], dash: true }, { t: 'seg', a: P[1], b: P[3], dash: true }, { t: 'right', v: [0, 0], p1: P[0], p2: P[1], size: 7 },
+    { t: 'text', p: [0, d2 * q * 0.5], s: `${d2} ${u}`, dx: 28 }, { t: 'text', p: [-d1 * 0.25, 0], s: `${d1} ${u}`, dy: -11 }], { W: 300, H: 220 });
+  return NUM(`Find the area of the ${kite ? 'kite' : 'rhombus'}. The dashed segments are its diagonals.`, d1 * d2 / 2, 0.001, { show: F.g(d1 * d2 / 2), unit: u + '²', fig,
+    hint: `A = ½d₁d₂ for a ${kite ? 'kite' : 'rhombus'}. Use the whole diagonals.`, sol: `<p>A = ½ · ${d1} · ${d2} = <b>${F.g(d1 * d2 / 2)} ${u}²</b>.</p>` });
+};
+
+function regPoly(n, rad, labs) {
+  const P = Array.from({ length: n }, (_, i) => onC([0, 0], rad, -90 + 180 / n + 360 * i / n));
+  const M = mid(P[0], P[n - 1]);
+  const ops = [{ t: 'poly', pts: P, fill: '#eef3f7' }, { t: 'dot', p: [0, 0] }];
+  if (labs.ap) ops.push({ t: 'seg', a: [0, 0], b: M, dash: true }, { t: 'right', v: M, p1: [0, 0], p2: P[0], size: 7 }, { t: 'text', p: mid([0, 0], M), s: labs.ap, dx: 18 });
+  if (labs.side) ops.push({ t: 'side', a: P[n - 1], b: P[0], s: labs.side, away: [0, 0] });
+  if (labs.r) ops.push({ t: 'seg', a: [0, 0], b: P[1] }, { t: 'side', a: [0, 0], b: P[1], s: labs.r, away: P[0] });
+  return GF.draw(ops, { W: 240, H: 240 });
+}
+G.i3 = () => {
+  const v = R.int(0, 2), u = R.pick(['cm', 'in.', 'm']);
+  const NAME = { 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon', 3: 'equilateral triangle', 4: 'square' };
+  if (v === 0) { const s = R.int(4, 16), a = s * Math.sqrt(3) / 2, A = 0.5 * a * 6 * s;
+    return NUM1('Find the area of the regular hexagon. Round to the nearest tenth.', A, { unit: u + '²', fig: regPoly(6, 3, { side: `${s} ${u}` }),
+      hint: 'A regular hexagon is six equilateral triangles. The apothem is the long leg of a 30°-60°-90° triangle: a = (s/2)√3. Then A = ½ap.',
+      sol: `<p>a = ${F.g(s / 2)}√3 ≈ ${F.r(a, 3)}, p = 6 · ${s} = ${6 * s}.</p><p>A = ½ap = ½ · ${F.g(s / 2)}√3 · ${6 * s} = ${F.g(1.5 * s * s)}√3 ≈ <b>${r1(A)} ${u}²</b>.</p>` }); }
+  const n = R.pick([5, 6, 8, 10]);
+  if (v === 1) { const a = R.int(4, 15), s = +F.r(2 * a * tanD(180 / n), 1), A = 0.5 * a * n * s;
+    return NUM1(`Find the area of the regular ${NAME[n]}. Round to the nearest tenth.`, A, { unit: u + '²', fig: regPoly(n, 3, { ap: `${a} ${u}`, side: `${F.g(s)} ${u}` }),
+      hint: 'A = ½ap, where a is the apothem and p is the perimeter (number of sides × side length).', sol: `<p>p = ${n} · ${F.g(s)} = ${F.g(n * s)}.</p><p>A = ½ · ${a} · ${F.g(n * s)} = <b>${r1(A)} ${u}²</b>.</p>` }); }
+  const a = R.int(4, 15), s = 2 * a * tanD(180 / n), A = 0.5 * a * n * s;
+  return NUM1(`A regular ${NAME[n]} has an apothem of ${a} ${u}. Find its area. Round to the nearest tenth.`, A, { unit: u + '²', fig: regPoly(n, 3, { ap: `${a} ${u}` }),
+    hint: `The central angle is 360°/${n} = ${F.g(360 / n)}°. The apothem splits a central triangle in half, so half a side = a · tan(${F.g(180 / n)}°). Then A = ½ap.`,
+    sol: `<p>Half a side = ${a} tan ${F.g(180 / n)}° ≈ ${F.r(s / 2, 3)}, so s ≈ ${F.r(s, 3)} and p ≈ ${F.r(n * s, 3)}.</p><p>A = ½ap ≈ ½ · ${a} · ${F.r(n * s, 3)} ≈ <b>${r1(A)} ${u}²</b>.</p>${ti(`0.5*${a}*${n}*2*${a}*tan(${F.g(180 / n)})`)}` });
+};
+
+G.i4 = () => {
+  const v = R.int(0, 2), [a, b] = R.pick([[2, 3], [3, 5], [1, 2], [2, 5], [3, 4], [4, 5], [1, 3], [3, 7]]), sh = R.pick(['triangles', 'rectangles', 'pentagons', 'hexagons']);
+  if (v === 0) { const m = R.int(1, 6), A1 = a * a * m * R.pick([1, 2, 3]), A2 = A1 * b * b / (a * a);
+    const P1 = a * R.int(3, 8), P2 = P1 * b / a;
+    return MC(`Two similar ${sh} have perimeters of ${P1} cm and ${F.g(P2)} cm. The area of the smaller one is ${A1} cm². What is the area of the larger one?`, `${F.g(A2)} cm²`,
+      [`${F.r(A1 * b / a, 1)} cm²`, `${F.r(A1 * b ** 3 / a ** 3, 1)} cm²`, `${F.r(A1 * a * a / (b * b), 1)} cm²`, `${F.r(A1 * a / b, 1)} cm²`],
+      { sortNum: true, hint: 'Scale factor = ratio of perimeters. Areas grow by the SQUARE of the scale factor.', sol: `<p>Scale factor = ${F.g(P2)}/${P1} = ${b}/${a}, so the area ratio is ${b * b}/${a * a}.</p><p>Area = ${A1} · ${b * b}/${a * a} = <b>${F.g(A2)} cm²</b>.</p>` }); }
+  if (v === 1) { return MC(`The areas of two similar ${sh} are ${a * a * 4} in² and ${b * b * 4} in². What is the ratio of their perimeters (smaller : larger)?`, `${a} : ${b}`,
+    [`${a * a} : ${b * b}`, `${a ** 3} : ${b ** 3}`, `${b} : ${a}`],
+    { hint: 'Area ratio = (scale factor)². Take the square root of each part of the area ratio.', sol: `<p>${a * a * 4} : ${b * b * 4} = ${a * a} : ${b * b}. Square roots: <b>${a} : ${b}</b>.</p>` }); }
+  const A1 = R.int(5, 40), k = b / a, A2 = A1 * k * k;
+  return NUM1(`Two similar ${sh} have corresponding sides of ${a * 3} m and ${b * 3} m. The area of the smaller one is ${A1} m². Find the area of the larger one. Round to the nearest tenth if needed.`, A2,
+    { unit: 'm²', hint: 'Scale factor = ratio of corresponding sides. Area ratio = scale factor squared.', sol: `<p>Scale factor = ${b * 3}/${a * 3} = ${b}/${a}. Area = ${A1} · (${b}/${a})² = ${A1} · ${b * b}/${a * a} ≈ <b>${r1(A2)} m²</b>.</p>` });
+};
+
+G.i5 = () => {
+  const a = R.int(5, 20), b = R.int(5, 20), C = R.pick([R.int(25, 80), R.int(95, 150), R.int(40, 75)]), A = 0.5 * a * b * sinD(C);
+  // draw triangle with angle C at the left vertex between sides a and b
+  const P0 = [0, 0], P1 = [a, 0], P2 = [b * cosD(C), b * sinD(C)], c = cent(P0, P1, P2);
+  const u = R.pick(['cm', 'in.', 'ft', 'm']);
+  const L = R.pick(['ABC', 'XYZ', 'PQR']);
+  const fig = GF.draw([{ t: 'poly', pts: [P0, P1, P2] }, { t: 'ang', v: P0, p1: P1, p2: P2, s: C + '°', r: 18, tr: 36 },
+    { t: 'side', a: P0, b: P1, s: `${a} ${u}`, away: c }, { t: 'side', a: P0, b: P2, s: `${b} ${u}`, away: c }, vlab(P0, L[0], c), vlab(P1, L[1], c), vlab(P2, L[2], c)], { W: 340, H: 200 });
+  return NUM1(`Find the area of △${L}. Round to the nearest tenth.`, A, { unit: u + '²', fig,
+    hint: 'Area = ½ · (side) · (side) · sin(included angle). The angle must be BETWEEN the two sides you use.', sol: `<p>A = ½ · ${a} · ${b} · sin ${C}° ≈ <b>${r1(A)} ${u}²</b>.</p>${ti(`0.5*${a}*${b}*sin(${C})`)}` });
+};
+
+function circleFig(ops, rad = 3) { return GF.draw([{ t: 'circ', c: [0, 0], r: rad }, ...ops], { W: 250, H: 250 }); }
+G.i6 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const x = R.int(5, 25), p = R.int(2, 5), r_ = R.int(2, 6), q = R.int(-10, 20), m1 = p * x + q, m2 = 180 - m1, s = m2 - r_ * x;
+    if (m1 < 25 || m2 < 25 || p === r_) throw 0;
+    const e1 = `(${p}x ${q < 0 ? '−' : '+'} ${Math.abs(q)})°`, e2 = `(${r_}x ${s < 0 ? '−' : '+'} ${Math.abs(s)})°`;
+    if (s === 0 || q === 0) throw 0;
+    const Bd = 180 - m1, B = onC([0, 0], 3, Bd);
+    const fig = circleFig([{ t: 'seg', a: [-3, 0], b: [3, 0] }, { t: 'seg', a: [0, 0], b: B }, { t: 'dot', p: [0, 0] }, { t: 'dot', p: [-3, 0] }, { t: 'dot', p: [3, 0] }, { t: 'dot', p: B },
+      { t: 'text', p: [-3, 0], s: 'A', dx: -12 }, { t: 'text', p: [3, 0], s: 'C', dx: 12 }, vlab(B, 'B', [0, 0]), { t: 'text', p: [0, 0], s: 'O', dy: 14 },
+      { t: 'text', p: onC([0, 0], 1.5, (Bd + 180) / 2), s: e1, cls: 'gsm' }, { t: 'text', p: onC([0, 0], 1.5, Bd / 2), s: e2, cls: 'gsm' }]);
+    return NUMX('AC is a diameter of circle O. Find x.', x, { fig, hint: 'A diameter makes a straight angle, so the two central angles add to 180°.',
+      sol: `<p>${e1.replace(/[()°]/g, '')} + ${e2.replace(/[()°]/g, '')} = 180</p><p>${p + r_}x ${q + s < 0 ? '−' : '+'} ${Math.abs(q + s)} = 180, so x = <b>${x}</b>.</p><p>(Check: ${m1}° + ${m2}° = 180°.)</p>` });
+  }
+  if (v === 1) {
+    const x = R.int(6, 20), p = R.int(2, 6), q = R.pick([-8, -5, 4, 10, 15]), a = R.int(70, 130), m3 = p * x + q, b = 360 - a - m3;
+    if (b < 40 || m3 < 30) throw 0;
+    const e = `(${p}x ${q < 0 ? '−' : '+'} ${Math.abs(q)})°`;
+    const d0 = 90, P0 = onC([0, 0], 3, d0), P1 = onC([0, 0], 3, d0 + a), P2 = onC([0, 0], 3, d0 + a + b);
+    const fig = circleFig([{ t: 'seg', a: [0, 0], b: P0 }, { t: 'seg', a: [0, 0], b: P1 }, { t: 'seg', a: [0, 0], b: P2 }, { t: 'dot', p: [0, 0] },
+      { t: 'text', p: onC([0, 0], 1.4, d0 + a / 2), s: a + '°', cls: 'gsm' }, { t: 'text', p: onC([0, 0], 1.4, d0 + a + b / 2), s: b + '°', cls: 'gsm' }, { t: 'text', p: onC([0, 0], 1.6, d0 + a + b + m3 / 2), s: e, cls: 'gsm' }]);
+    return NUMX('Find x.', x, { fig, hint: 'The central angles around a point add to 360°.', sol: `<p>${a} + ${b} + ${p}x ${q < 0 ? '−' : '+'} ${Math.abs(q)} = 360</p><p>${p}x = ${360 - a - b - q}, so x = <b>${x}</b>.</p>` });
+  }
+  const m = R.int(40, 150);
+  const A = onC([0, 0], 3, 60), B = onC([0, 0], 3, 60 + m), C = onC([0, 0], 3, 60 + m + (360 - m) / 2);
+  const fig = circleFig([{ t: 'seg', a: [0, 0], b: A }, { t: 'seg', a: [0, 0], b: B }, { t: 'dot', p: [0, 0] }, { t: 'dot', p: A }, { t: 'dot', p: B }, { t: 'dot', p: C },
+    vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), vlab(C, 'C', [0, 0]), { t: 'text', p: [0, 0], s: 'O', dy: 14 }, { t: 'ang', v: [0, 0], p1: A, p2: B, s: m + '°', r: 14, tr: 30 }]);
+  return MC('In circle O, m∠AOB is shown. What is the measure of major arc ACB?', `${360 - m}°`, [`${m}°`, `${180 - m > 0 ? 180 - m : 180 + m}°`, `${2 * m}°`, `${(360 - m) / 2}°`],
+    { sortNum: true, fig, hint: 'A minor arc has the same measure as its central angle. A major arc is 360° minus the minor arc.', sol: `<p>Minor arc AB = ${m}°, so major arc ACB = 360° − ${m}° = <b>${360 - m}°</b>.</p>` });
+};
+
+G.i7 = () => {
+  const v = R.int(0, 2), r = R.int(3, 15), th = R.pick([30, 36, 40, 45, 60, 72, 80, 90, 100, 120, 135, 150, 160, 210, 240, 270]), u = R.pick(['in.', 'cm', 'ft', 'm']);
+  const fig = (lab) => circleFig([{ t: 'wedge', c: [0, 0], r: 3, a1: 20, a2: 20 + th, fill: 'none' }, { t: 'arc', c: [0, 0], r: 3, a1: 20, a2: 20 + th, cls: 'ghl' }, { t: 'dot', p: [0, 0] },
+    { t: 'ang', v: [0, 0], p1: onC([0, 0], 3, 20), p2: onC([0, 0], 3, 20 + th), s: th + '°', r: 14, tr: 30 }, { t: 'side', a: [0, 0], b: onC([0, 0], 3, 20), s: lab, away: onC([0, 0], 3, 20 + th) }]);
+  const k = th * r / 180;
+  if (v === 0 && nice(k)) return MC(`Find the length of the highlighted arc. Leave your answer in terms of π.`, `${piS(k)} ${u}`,
+    [`${piS(k / 2)} ${u}`, `${piS(k * r / 2)} ${u}`, `${piS(2 * k)} ${u}`, `${piS(2 * r)} ${u}`, `${piS(k * 2 * r)} ${u}`],
+    { fig: fig(`${r} ${u}`), hint: 'Arc length = (central angle / 360) · 2πr.', sol: `<p>Arc length = ${frac(th, 360)} · 2π(${r}) = <b>${piS(k)} ${u}</b>.</p>` });
+  if (v === 1) { const d = 2 * r; return NUM1(`A circle has a diameter of ${d} ${u}. Find its circumference. Round to the nearest tenth.`, Math.PI * d,
+    { unit: u, hint: 'C = πd = 2πr.', sol: `<p>C = π · ${d} = ${d}π ≈ <b>${r1(Math.PI * d)} ${u}</b>.</p>` }); }
+  return NUM1(`Find the length of the highlighted arc. Round to the nearest tenth.`, Math.PI * k, { unit: u, fig: fig(`${r} ${u}`),
+    hint: 'Arc length = (central angle / 360) · 2πr.', sol: `<p>Arc length = ${frac(th, 360)} · 2π(${r}) = ${piS(k)} ≈ <b>${r1(Math.PI * k)} ${u}</b>.</p>` });
+};
+
+G.i8 = () => {
+  const v = R.int(0, 2), r = R.int(2, 14), th = R.pick([30, 40, 45, 60, 72, 90, 120, 135, 150, 240, 270]), u = R.pick(['in.', 'cm', 'ft', 'm']);
+  const fig = circleFig([{ t: 'wedge', c: [0, 0], r: 3, a1: 30, a2: 30 + th, fill: '#bcd2e3' }, { t: 'circ', c: [0, 0], r: 3 }, { t: 'dot', p: [0, 0] },
+    { t: 'ang', v: [0, 0], p1: onC([0, 0], 3, 30), p2: onC([0, 0], 3, 30 + th), s: th + '°', r: 14, tr: 30 }, { t: 'side', a: [0, 0], b: onC([0, 0], 3, 30), s: `${r} ${u}`, away: onC([0, 0], 3, 30 + th) }]);
+  const k = th * r * r / 360;
+  if (v === 0 && nice(k)) return MC('Find the area of the shaded sector. Leave your answer in terms of π.', `${piS(k)} ${u}²`,
+    [`${piS(th * r / 180)} ${u}²`, `${piS(r * r - k)} ${u}²`, `${piS(r * r)} ${u}²`, `${piS(2 * k)} ${u}²`, `${piS(k / 2)} ${u}²`],
+    { fig, hint: 'Sector area = (central angle / 360) · πr².', sol: `<p>Sector area = ${frac(th, 360)} · π(${r})² = <b>${piS(k)} ${u}²</b>.</p>` });
+  if (v === 1) { const C = 2 * r; return NUM1(`The circumference of a circle is ${C}π ${u}. Find its area. Round to the nearest tenth.`, Math.PI * r * r,
+    { unit: u + '²', hint: 'Use C = 2πr to find the radius first. Then A = πr².', sol: `<p>2πr = ${C}π, so r = ${r}.</p><p>A = π(${r})² = ${r * r}π ≈ <b>${r1(Math.PI * r * r)} ${u}²</b>.</p>` }); }
+  return NUM1('Find the area of the shaded sector. Round to the nearest tenth.', Math.PI * k, { unit: u + '²', fig,
+    hint: 'Sector area = (central angle / 360) · πr².', sol: `<p>Sector area = ${frac(th, 360)} · π(${r})² ≈ <b>${r1(Math.PI * k)} ${u}²</b>.</p>` });
+};
+
+/* =====================================================================
+   Chapter 11 · Surface area and volume (11-2 to 11-7)
+   ===================================================================== */
+CHAPTERS.push({ id: '11', name: 'Surface area and volume', secs: [['11-2', 'Surface areas of prisms and cylinders'], ['11-3', 'Surface areas of pyramids and cones'], ['11-4', 'Volumes of prisms and cylinders'], ['11-5', 'Volumes of pyramids and cones'], ['11-6', 'Surface areas and volumes of spheres'], ['11-7', 'Areas and volumes of similar solids']] });
+[
+  ['j1', '11-2', 'Surface area: prisms and cylinders', 'I can find the lateral and surface area of a prism or cylinder.'],
+  ['j2', '11-3', 'Surface area: pyramids and cones', 'I can find the lateral and surface area of a pyramid or cone using the slant height.'],
+  ['j3', '11-4', 'Volume: prisms and cylinders', 'I can find the volume of a prism or cylinder (V = Bh).'],
+  ['j4', '11-5', 'Volume: pyramids and cones', 'I can find the volume of a pyramid or cone (V = ⅓Bh).'],
+  ['j5', '11-6', 'Spheres', 'I can find the surface area and volume of a sphere or hemisphere.'],
+  ['j6', '11-7', 'Similar solids', 'I can use the scale factor (a : b), area ratio (a² : b²), and volume ratio (a³ : b³) of similar solids.'],
+].forEach(([id, sec, short, text]) => SKILLS.push({ id, ch: '11', sec, short, text }));
+Object.assign(VIDEOS, {
+  j1: [V('Find the Surface Area of a Cylinder', 'CN_7ZxmixXY'), V('Ex: Determine the Surface Area of a Box (Right Rectangular Prism)', 'nWKPERRiRMQ')],
+  j3: [V('Volume of a Cylinder and a Pyramid', 'sRpN8PFRiLY'), V('Will It Fit? Water Bottles and Volume of a Cylinder', 'vV81chZuJJI')],
+  j4: [V('Ex: Determine Volume of a Cone', '7Y0ZMnCcVGs'), V('Ex: Volume of Pyramid', '1S2v8zqXQ-g')],
+  j5: [V('Find the Volume of a Sphere', 'OLlEbk1xGm4'), V('Volume Between Two Spheres', 'npBcUokk-Jo')],
+});
+
+function cylFig(rl, hl, { cone = false } = {}) {
+  const rx = 1.4, ry = 0.38, h = 3;
+  const ops = [{ t: 'ell', c: [0, 0], rx, ry, half: 'front' }, { t: 'ell', c: [0, 0], rx, ry, half: 'back', dash: true }];
+  if (cone) ops.push({ t: 'seg', a: [-rx, 0], b: [0, h] }, { t: 'seg', a: [rx, 0], b: [0, h] }, { t: 'seg', a: [0, 0], b: [0, h], dash: true }, { t: 'right', v: [0, 0], p1: [0, 1], p2: [1, 0], size: 7 });
+  else ops.push({ t: 'ell', c: [0, h], rx, ry, half: 'full' }, { t: 'seg', a: [-rx, 0], b: [-rx, h] }, { t: 'seg', a: [rx, 0], b: [rx, h] });
+  ops.push({ t: 'seg', a: [0, 0], b: [rx, 0], cls: 'thin' }, { t: 'dot', p: [0, 0], r: 2.5 }, { t: 'text', p: [rx / 2, -ry], s: rl, dy: 14 });
+  if (hl) ops.push(cone ? { t: 'text', p: [0, h / 2], s: hl, dx: -20 } : { t: 'text', p: [rx, h / 2], s: hl, dx: 26 });
+  return GF.draw(ops, { W: 220, H: 240 });
+}
+function coneFig(rl, hl, sl) {
+  const rx = 1.4, ry = 0.38, h = 3;
+  const ops = [{ t: 'ell', c: [0, 0], rx, ry, half: 'front' }, { t: 'ell', c: [0, 0], rx, ry, half: 'back', dash: true }, { t: 'seg', a: [-rx, 0], b: [0, h] }, { t: 'seg', a: [rx, 0], b: [0, h] },
+    { t: 'seg', a: [0, 0], b: [rx, 0], cls: 'thin' }, { t: 'dot', p: [0, 0], r: 2.5 }, { t: 'text', p: [rx / 2, -ry], s: rl, dy: 14 }];
+  if (hl) ops.push({ t: 'seg', a: [0, 0], b: [0, h], dash: true }, { t: 'right', v: [0, 0], p1: [0, 1], p2: [-1, 0], size: 7 }, { t: 'text', p: [0, h * 0.25], s: hl, dx: 24 });
+  if (sl) ops.push({ t: 'side', a: [rx, 0], b: [0, h], s: sl, away: [0, 0], off: 26 });
+  return GF.draw(ops, { W: 220, H: 240 });
+}
+function boxFig(l, w, h) {
+  const dx = 0.9, dy = 0.6, L = 3.2, H = 2;
+  const A = [0, 0], B = [L, 0], C = [L, H], D = [0, H], A2 = [dx, dy], B2 = [L + dx, dy], C2 = [L + dx, H + dy], D2 = [dx, H + dy];
+  return GF.draw([{ t: 'poly', pts: [A, B, C, D] }, { t: 'seg', a: D, b: D2 }, { t: 'seg', a: C, b: C2 }, { t: 'seg', a: B, b: B2 }, { t: 'seg', a: D2, b: C2 }, { t: 'seg', a: C2, b: B2 },
+    { t: 'seg', a: A, b: A2, dash: true }, { t: 'seg', a: A2, b: B2, dash: true }, { t: 'seg', a: A2, b: D2, dash: true },
+    { t: 'text', p: mid(A, B), s: l, dy: 15 }, { t: 'side', a: B, b: B2, s: w, away: A, off: 16 }, { t: 'text', p: mid(B2, C2), s: h, dx: 22 }], { W: 280, H: 200 });
+}
+function pyrFig(bl, hl, sl) {
+  const A = [0, 0], B = [2.4, 0], C = [3.2, 0.75], D = [0.8, 0.75], Ct = mid(A, C), T = [Ct[0], Ct[1] + 2.6], M = mid(A, B);
+  const ops = [{ t: 'seg', a: A, b: B }, { t: 'seg', a: B, b: C }, { t: 'seg', a: C, b: D, dash: true }, { t: 'seg', a: D, b: A, dash: true }, { t: 'seg', a: T, b: A }, { t: 'seg', a: T, b: B }, { t: 'seg', a: T, b: C }, { t: 'seg', a: T, b: D, dash: true },
+    { t: 'text', p: M, s: bl, dy: 15 }];
+  if (hl) ops.push({ t: 'seg', a: T, b: Ct, dash: true }, { t: 'right', v: Ct, p1: T, p2: mid(B, C), size: 6 }, { t: 'text', p: [Ct[0], Ct[1] + 1.2], s: hl, dx: 22 });
+  if (sl) ops.push({ t: 'seg', a: T, b: M, cls: 'thin' }, { t: 'text', p: lerp(T, M, 0.55), s: sl, dx: -26 });
+  return GF.draw(ops, { W: 260, H: 240 });
+}
+
+G.j1 = () => {
+  const v = R.int(0, 2), u = R.pick(['cm', 'in.', 'm', 'ft']);
+  if (v === 0) { const l = R.int(3, 15), w = R.int(2, 10), h = R.int(2, 12), SA = 2 * (l * w + l * h + w * h);
+    return MC('Find the surface area of the rectangular prism.', `${SA} ${u}²`, [`${l * w * h} ${u}²`, `${l * w + l * h + w * h} ${u}²`, `${2 * (l + w) * h} ${u}²`, `${2 * (l * w + l * h)} ${u}²`],
+      { sortNum: true, fig: boxFig(`${l} ${u}`, `${w} ${u}`, `${h} ${u}`), hint: 'Add the areas of all 6 faces: S.A. = 2lw + 2lh + 2wh.', sol: `<p>S.A. = 2(${l})(${w}) + 2(${l})(${h}) + 2(${w})(${h}) = ${2 * l * w} + ${2 * l * h} + ${2 * w * h} = <b>${SA} ${u}²</b>.</p>` }); }
+  const r = R.int(2, 12), h = R.int(3, 20), useD = v === 2, ask = R.pick(['S', 'L']);
+  const LA = 2 * Math.PI * r * h, SA = LA + 2 * Math.PI * r * r;
+  return NUM1(`Find the ${ask === 'S' ? 'surface area' : 'lateral area'} of the cylinder. Round to the nearest tenth.`, ask === 'S' ? SA : LA, { unit: u + '²',
+    fig: useD ? cylFig(`d = ${2 * r} ${u}`, `${h} ${u}`) : cylFig(`${r} ${u}`, `${h} ${u}`),
+    hint: `Lateral area = 2πrh (the label wrapped around). Surface area = 2πrh + 2πr² (add both circular bases).${useD ? ' The figure gives the diameter: the radius is half of it.' : ''}`,
+    sol: `<p>r = ${r}. L.A. = 2π(${r})(${h}) = ${2 * r * h}π.${ask === 'S' ? ` Bases: 2π(${r})² = ${2 * r * r}π.` : ''}</p><p>${ask === 'S' ? `S.A. = ${2 * r * h + 2 * r * r}π` : `L.A. = ${2 * r * h}π`} ≈ <b>${r1(ask === 'S' ? SA : LA)} ${u}²</b>.</p>` });
+};
+
+G.j2 = () => {
+  const v = R.int(0, 1), u = R.pick(['cm', 'in.', 'm', 'ft']), ask = R.pick(['S', 'L']);
+  if (v === 0) { const s = R.int(4, 16), l = R.int(Math.ceil(s / 2) + 1, 20), LA = 2 * s * l, SA = LA + s * s, h = Math.sqrt(l * l - s * s / 4);
+    const ans = ask === 'S' ? SA : LA;
+    return MC(`Find the ${ask === 'S' ? 'surface area' : 'lateral area'} of the square pyramid. The slant height is ${l} ${u}.`, `${ans} ${u}²`,
+      [`${ask === 'S' ? LA : SA} ${u}²`, `${4 * s * l + (ask === 'S' ? s * s : 0)} ${u}²`, `${F.r(2 * s * h + (ask === 'S' ? s * s : 0), 1)} ${u}²`, `${F.r(s * s * l / 3, 1)} ${u}²`],
+      { sortNum: true, fig: pyrFig(`${s} ${u}`, null, `${l} ${u}`), hint: 'Lateral area = ½pℓ (4 triangles, each ½ · s · ℓ). Surface area = L.A. + area of the square base.',
+        sol: `<p>p = 4 · ${s} = ${4 * s}. L.A. = ½(${4 * s})(${l}) = ${LA}.${ask === 'S' ? ` Base = ${s}² = ${s * s}.` : ''}</p><p>${ask === 'S' ? 'S.A.' : 'L.A.'} = <b>${ans} ${u}²</b>.</p>` }); }
+  const r = R.int(2, 10), l = R.int(r + 2, r + 12), LA = Math.PI * r * l, SA = LA + Math.PI * r * r, ans = ask === 'S' ? SA : LA;
+  return NUM1(`Find the ${ask === 'S' ? 'surface area' : 'lateral area'} of the cone. Round to the nearest tenth.`, ans, { unit: u + '²', fig: coneFig(`${r} ${u}`, null, `${l} ${u}`),
+    hint: 'Cone: L.A. = πrℓ (ℓ = slant height). S.A. = πrℓ + πr².', sol: `<p>L.A. = π(${r})(${l}) = ${r * l}π.${ask === 'S' ? ` Base = π(${r})² = ${r * r}π. S.A. = ${r * l + r * r}π.` : ''}</p><p>≈ <b>${r1(ans)} ${u}²</b></p>` });
+};
+
+G.j3 = () => {
+  const v = R.int(0, 2), u = R.pick(['cm', 'in.', 'm', 'ft']);
+  if (v === 0) { const l = R.int(3, 15), w = R.int(2, 10), h = R.int(2, 12);
+    return NUMX('Find the volume of the rectangular prism.', l * w * h, { unit: u + '³', fig: boxFig(`${l} ${u}`, `${w} ${u}`, `${h} ${u}`), hint: 'V = Bh = lwh.', sol: `<p>V = ${l} · ${w} · ${h} = <b>${l * w * h} ${u}³</b>.</p>` }); }
+  if (v === 1) { const r = R.int(2, 12), h = R.int(3, 20), V0 = Math.PI * r * r * h;
+    return MC('Find the volume of the cylinder. Round to the nearest tenth.', `${r1(V0)} ${u}³`, [`${r1(Math.PI * 2 * r * h)} ${u}³`, `${r1(Math.PI * 4 * r * r * h)} ${u}³`, `${r1(V0 / 3)} ${u}³`, `${r1(2 * Math.PI * r * h + 2 * Math.PI * r * r)} ${u}³`],
+      { sortNum: true, fig: cylFig(`${r} ${u}`, `${h} ${u}`), hint: 'V = Bh = πr²h. Square the radius.', sol: `<p>V = π(${r})²(${h}) = ${r * r * h}π ≈ <b>${r1(V0)} ${u}³</b>.</p>` }); }
+  const b = R.int(3, 12), th = R.int(3, 10), L = R.int(5, 20), V0 = 0.5 * b * th * L;
+  const A = [0, 0], B = [2.4, 0], C = [1, 1.7], dx = 1.6, dy = 0.9;
+  const fig = GF.draw([{ t: 'poly', pts: [A, B, C] }, { t: 'seg', a: B, b: shift(B, dx, dy) }, { t: 'seg', a: C, b: shift(C, dx, dy) }, { t: 'seg', a: shift(B, dx, dy), b: shift(C, dx, dy) },
+    { t: 'seg', a: A, b: shift(A, dx, dy), dash: true }, { t: 'seg', a: shift(A, dx, dy), b: shift(B, dx, dy), dash: true }, { t: 'seg', a: shift(A, dx, dy), b: shift(C, dx, dy), dash: true },
+    { t: 'seg', a: C, b: [1, 0], dash: true }, { t: 'right', v: [1, 0], p1: C, p2: B, size: 6 },
+    { t: 'text', p: mid(A, B), s: `${b} ${u}`, dy: 15 }, { t: 'text', p: [1, 0.85], s: `${th} ${u}`, dx: 20 }, { t: 'side', a: B, b: shift(B, dx, dy), s: `${L} ${u}`, away: A }], { W: 300, H: 200 });
+  return NUM('Find the volume of the triangular prism.', V0, 0.001, { show: F.g(V0), unit: u + '³', fig, hint: 'V = Bh, where B is the area of the triangular base (½ · base · height) and h is the length of the prism.',
+    sol: `<p>B = ½ · ${b} · ${th} = ${F.g(0.5 * b * th)}. V = ${F.g(0.5 * b * th)} · ${L} = <b>${F.g(V0)} ${u}³</b>.</p>` });
+};
+
+G.j4 = () => {
+  const v = R.int(0, 1), u = R.pick(['cm', 'in.', 'm', 'ft']);
+  if (v === 0) { const s = R.int(3, 15), h = R.int(4, 20), l = Math.sqrt(h * h + s * s / 4), V0 = s * s * h / 3;
+    const showSlant = R.chance(0.5);
+    return MC(`Find the volume of the square pyramid. Round to the nearest tenth if needed.`, `${F.g(+r1(V0))} ${u}³`,
+      [`${F.g(s * s * h)} ${u}³`, `${r1(s * s * l / 3)} ${u}³`, `${F.g(+r1(s * h / 3))} ${u}³`, `${F.g(+r1(V0 / 2))} ${u}³`],
+      { sortNum: true, fig: pyrFig(`${s} ${u}`, `${h} ${u}`, showSlant ? `${r1(l)} ${u}` : null), hint: 'V = ⅓Bh. B is the area of the square base. Use the height (perpendicular), not the slant height.',
+        sol: `<p>B = ${s}² = ${s * s}. V = ⅓(${s * s})(${h}) = <b>${F.g(+r1(V0))} ${u}³</b>.</p>` }); }
+  const r = R.int(2, 10), h = R.int(3, 18), V0 = Math.PI * r * r * h / 3, giveD = R.chance(0.35);
+  return NUM1('Find the volume of the cone. Round to the nearest tenth.', V0, { unit: u + '³', fig: coneFig(giveD ? `d = ${2 * r} ${u}` : `${r} ${u}`, `${h} ${u}`, null),
+    hint: `V = ⅓πr²h.${giveD ? ' The figure shows the diameter: use half of it.' : ''}`, sol: `<p>V = ⅓π(${r})²(${h}) = ${F.g(r * r * h / 3)}π ≈ <b>${r1(V0)} ${u}³</b>.</p>` });
+};
+
+G.j5 = () => {
+  const v = R.int(0, 3), r = R.int(2, 12), u = R.pick(['cm', 'in.', 'm', 'ft']), giveD = R.chance(0.5);
+  const given = giveD ? `a diameter of ${2 * r} ${u}` : `a radius of ${r} ${u}`;
+  if (v === 0) { const k = 4 * r ** 3 / 3; if (!nice(k)) throw 0;
+    return MC(`A sphere has ${given}. Find its volume. Leave your answer in terms of π.`, `${piS(k)} ${u}³`, [`${piS(4 * r * r)} ${u}³`, `${piS(4 * (2 * r) ** 3 / 3)} ${u}³`, `${piS(4 * r ** 3)} ${u}³`, `${piS(r ** 3)} ${u}³`],
+      { hint: `V = (4/3)πr³.${giveD ? ' Use the radius, half the diameter.' : ''}`, sol: `<p>r = ${r}. V = (4/3)π(${r})³ = (4/3)(${r ** 3})π = <b>${piS(k)} ${u}³</b>.</p>` }); }
+  if (v === 1) return NUM1(`A sphere has ${given}. Find its surface area. Round to the nearest tenth.`, 4 * Math.PI * r * r, { unit: u + '²',
+    hint: `S.A. = 4πr².${giveD ? ' Use the radius, half the diameter.' : ''}`, sol: `<p>S.A. = 4π(${r})² = ${4 * r * r}π ≈ <b>${r1(4 * Math.PI * r * r)} ${u}²</b>.</p>` });
+  if (v === 2) { const V0 = 2 * Math.PI * r ** 3 / 3;
+    return NUM1(`A hemisphere (half a sphere) has ${given}. Find its volume. Round to the nearest tenth.`, V0, { unit: u + '³',
+      hint: 'A hemisphere is half a sphere: V = ½ · (4/3)πr³ = (2/3)πr³.', sol: `<p>V = (2/3)π(${r})³ = ${F.g(2 * r ** 3 / 3)}π ≈ <b>${r1(V0)} ${u}³</b>.</p>` }); }
+  const S0 = 4 * r * r;
+  return NUMX(`The surface area of a sphere is ${S0}π ${u}². What is its radius, in ${u}?`, r, { hint: 'Set 4πr² equal to the surface area and solve for r.', sol: `<p>4πr² = ${S0}π, so r² = ${r * r} and r = <b>${r} ${u}</b>.</p>` });
+};
+
+G.j6 = () => {
+  const [a, b] = R.pick([[2, 3], [3, 4], [1, 2], [2, 5], [3, 5], [4, 5], [1, 3]]), v = R.int(0, 2), sol_ = R.pick(['cylinders', 'cones', 'rectangular prisms', 'square pyramids']);
+  const k = R.int(1, 4);
+  if (v === 0) { const V1 = a ** 3 * k * R.pick([1, 2, 4]), V2 = V1 * b ** 3 / a ** 3;
+    return MC(`Two similar ${sol_} have heights of ${a * 2} cm and ${b * 2} cm. The volume of the smaller one is ${V1} cm³. What is the volume of the larger one?`, `${F.g(V2)} cm³`,
+      [`${F.r(V1 * b / a, 1)} cm³`, `${F.r(V1 * b * b / (a * a), 1)} cm³`, `${F.r(V1 * a ** 3 / b ** 3, 1)} cm³`, `${F.g(V1 * 2)} cm³`],
+      { sortNum: true, hint: 'Scale factor = ratio of heights. Volumes grow by the CUBE of the scale factor.', sol: `<p>Scale factor = ${b * 2}/${a * 2} = ${b}/${a}, so the volume ratio is ${b ** 3}/${a ** 3}.</p><p>V = ${V1} · ${b ** 3}/${a ** 3} = <b>${F.g(V2)} cm³</b>.</p>` }); }
+  if (v === 1) { const S1 = a * a * k * R.pick([2, 3, 5]), S2 = S1 * b * b / (a * a);
+    return NUMX(`Two similar ${sol_} have a scale factor of ${a} : ${b}. The surface area of the smaller one is ${S1} in². What is the surface area of the larger one, in in²?`, S2,
+      { hint: 'Surface areas have the ratio a² : b².', sol: `<p>Area ratio = ${a * a} : ${b * b}. S.A. = ${S1} · ${b * b}/${a * a} = <b>${F.g(S2)} in²</b>.</p>` }); }
+  return MC(`The volumes of two similar ${sol_} are ${a ** 3 * 8} m³ and ${b ** 3 * 8} m³. What is the ratio of their surface areas (smaller : larger)?`, `${a * a} : ${b * b}`,
+    [`${a} : ${b}`, `${a ** 3} : ${b ** 3}`, `${2 * a} : ${2 * b + 1}`, `${b * b} : ${a * a}`],
+    { hint: 'Volume ratio = a³ : b³. Take the cube root to get the scale factor a : b, then square it for the area ratio.', sol: `<p>${a ** 3 * 8} : ${b ** 3 * 8} = ${a ** 3} : ${b ** 3}. Cube roots: ${a} : ${b}. Area ratio: <b>${a * a} : ${b * b}</b>.</p>` });
+};
+
+/* =====================================================================
+   Chapter 12 · Circles (12-1 to 12-3)
+   ===================================================================== */
+CHAPTERS.push({ id: '12', name: 'Circles', secs: [['12-1', 'Tangent lines'], ['12-2', 'Chords and arcs'], ['12-3', 'Inscribed angles']] });
+[
+  ['k1', '12-1', 'Tangent lines', 'I can use the facts that a tangent is perpendicular to the radius and that two tangent segments from a point are congruent.'],
+  ['k2', '12-2', 'Chords and arcs', 'I can use the radius, a chord, and its distance from the center (a right triangle) to find missing lengths.'],
+  ['k3', '12-3', 'Inscribed angles', 'I can find inscribed angles and arcs, including angles in a semicircle and inscribed quadrilaterals.'],
+].forEach(([id, sec, short, text]) => SKILLS.push({ id, ch: '12', sec, short, text }));
+Object.assign(VIDEOS, {
+  k1: [V('Tangent Lines to a Circle Example Problems', '9OZj9iskPKU'), V('Tangent Segments to a Circle Example Problems', 'WmBT-hY48mc')],
+});
+
+function tanFig(lr, lt, lo) {
+  const r = 1.3, d = 3.6, a = Math.acos(r / d), T = [r * Math.cos(a), r * Math.sin(a)], P = [d, 0];
+  return GF.draw([{ t: 'circ', c: [0, 0], r }, { t: 'seg', a: [0, 0], b: T }, { t: 'seg', a: T, b: P }, { t: 'seg', a: [0, 0], b: P, dash: !lo && false }, { t: 'right', v: T, p1: [0, 0], p2: P, size: 8 },
+    { t: 'dot', p: [0, 0] }, { t: 'dot', p: T }, { t: 'dot', p: P }, { t: 'text', p: [0, 0], s: 'O', dx: -12, dy: 6 }, vlab(T, 'T', [0, 0]), { t: 'text', p: P, s: 'P', dx: 12 },
+    ...(lr ? [{ t: 'side', a: [0, 0], b: T, s: lr, away: P }] : []), ...(lt ? [{ t: 'side', a: T, b: P, s: lt, away: [0, 0] }] : []), ...(lo ? [{ t: 'text', p: mid([0, 0], P), s: lo, dy: 15 }] : [])], { W: 330, H: 200 });
+}
+G.k1 = () => {
+  const v = R.int(0, 3);
+  const trip = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15]]);
+  if (v === 0) { const [r, t, o] = R.chance(0.5) ? trip : [R.int(3, 12), R.int(5, 20), null]; const OP = o || hyp(r, t);
+    return NUM1('PT is tangent to circle O at T. Find OP. Round to the nearest tenth if needed.', OP, { fig: tanFig(F.g(r), F.g(t), 'x'),
+      hint: 'A tangent is perpendicular to the radius at the point of tangency, so △OTP is a right triangle with hypotenuse OP.', sol: `<p>OP² = ${r}² + ${t}² = ${r * r + t * t}, so OP ≈ <b>${r1(OP)}</b>.</p>` }); }
+  if (v === 1) { const [r, t, o] = trip;
+    return NUMX('PT is tangent to circle O at T. Find the radius r.', r, { fig: tanFig('r', F.g(t), F.g(o)),
+      hint: 'The radius is perpendicular to the tangent. Use the Pythagorean Theorem with OP as the hypotenuse.', sol: `<p>r² + ${t}² = ${o}², so r² = ${o * o - t * t} and r = <b>${r}</b>.</p>` }); }
+  if (v === 2) {
+    const x = R.int(2, 12), p = R.int(2, 6), q = R.int(2, 7); if (p === q) throw 0; const c1 = R.int(1, 15), c2 = p * x + c1 - q * x; if (c2 === 0) throw 0;
+    const e1 = `${p}x + ${c1}`, e2 = `${q}x ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)}`;
+    const r = 1.2, d = 3.4, a = Math.acos(r / d), A = [r * Math.cos(a), r * Math.sin(a)], B = [A[0], -A[1]], P = [d, 0];
+    const fig = GF.draw([{ t: 'circ', c: [0, 0], r }, { t: 'seg', a: A, b: P }, { t: 'seg', a: B, b: P }, { t: 'dot', p: A }, { t: 'dot', p: B }, { t: 'dot', p: P }, { t: 'dot', p: [0, 0], r: 2 },
+      vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), { t: 'text', p: P, s: 'P', dx: 12 }, { t: 'side', a: A, b: P, s: e1, away: [1.5, 0], off: 16 }, { t: 'side', a: B, b: P, s: e2, away: [1.5, 0], off: 16 }], { W: 330, H: 200 });
+    if (p * x + c1 <= 0) throw 0;
+    return NUMX('PA and PB are tangent to the circle at A and B. Find x.', x, { fig, hint: 'Two tangent segments from the same outside point are congruent: PA = PB.',
+      sol: `<p>${e1} = ${e2}</p><p>${p - q}x = ${c2 - c1}, so x = <b>${x}</b>. (Each segment is ${p * x + c1}.)</p>` }); }
+  // circumscribed triangle: tangent lengths from A, B, C are a, b, c
+  const a = R.int(2, 9), b = R.int(2, 9), c = R.int(2, 9), per = 2 * (a + b + c);
+  const T = triSides(b + c, c + a, a + b), A = T.A, B = T.B, C = T.C;
+  const s2 = a + b + c, area = Math.sqrt(s2 * a * b * c), ir = area / s2, I = [(A[0] * (b + c) + B[0] * (c + a) + C[0] * (a + b)) / (2 * s2), (A[1] * (b + c) + B[1] * (c + a) + C[1] * (a + b)) / (2 * s2)];
+  const tAB = lerp(A, B, a / (a + b)), tBC = lerp(B, C, b / (b + c)), tCA = lerp(C, A, c / (c + a));
+  const fig = GF.draw([{ t: 'poly', pts: [A, B, C] }, { t: 'circ', c: I, r: ir }, ...[tAB, tBC, tCA].map(p => ({ t: 'dot', p, r: 2.5 })),
+    vlab(A, 'A', I), vlab(B, 'B', I), vlab(C, 'C', I),
+    { t: 'side', a: A, b: tAB, s: F.g(a), away: I }, { t: 'side', a: B, b: tBC, s: F.g(b), away: I }, { t: 'side', a: C, b: tCA, s: F.g(c), away: I }], { W: 300, H: 240 });
+  return NUMX(`The circle is inscribed in △ABC, so each side is tangent to the circle. The labeled segments run from a vertex to a point of tangency. What is the perimeter of △ABC?`, per,
+    { fig, hint: 'From each vertex, the two tangent segments are congruent. So each labeled length appears twice around the triangle.', sol: `<p>Each vertex has two congruent tangent segments, so the perimeter = 2(${a} + ${b} + ${c}) = <b>${per}</b>.</p>` });
+};
+
+G.k2 = () => {
+  const v = R.int(0, 3);
+  const [dd, hh, rr] = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15], [12, 16, 20], [4, 3, 5], [12, 5, 13]]);
+  const exact = R.chance(0.5) || v !== 0, d0 = exact ? dd : R.int(2, 9), h0 = exact ? hh : R.int(4, 14), r = exact ? rr : hyp(d0, h0);
+  const cfig = (ld, lc, lr) => { const R0 = 3, y = -R0 * d0 / r, hw = R0 * h0 / r, A = [-hw, y], B = [hw, y], M = [0, y];
+    return GF.draw([{ t: 'circ', c: [0, 0], r: R0 }, { t: 'seg', a: A, b: B }, { t: 'seg', a: [0, 0], b: M, dash: true }, { t: 'seg', a: [0, 0], b: B }, { t: 'right', v: M, p1: [0, 0], p2: B, size: 7 },
+      { t: 'dot', p: [0, 0] }, { t: 'dot', p: A }, { t: 'dot', p: B }, { t: 'text', p: [0, 0], s: 'O', dx: -12, dy: -4 }, vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]),
+      ...(ld ? [{ t: 'text', p: mid([0, 0], M), s: ld, dx: -14 }] : []), ...(lc ? [{ t: 'text', p: lerp(A, M, 0.5), s: lc, dy: 15 }] : []), ...(lr ? [{ t: 'side', a: [0, 0], b: B, s: lr, away: A }] : [])], { W: 250, H: 250 }); };
+  if (v === 0) return NUM1(`In circle O, chord AB is ${F.g(2 * h0)} units long and is ${d0} units from the center. Find the radius r. Round to the nearest tenth if needed.`, r,
+    { fig: cfig(F.g(d0), `AB = ${F.g(2 * h0)}`, 'r'), hint: 'The perpendicular from the center bisects the chord. Half the chord, the distance, and the radius form a right triangle.', sol: `<p>Half of AB = ${h0}. r² = ${d0}² + ${h0}² = ${d0 * d0 + h0 * h0}, so r ≈ <b>${r1(r)}</b>.</p>` });
+  if (v === 1) return NUMX(`In circle O, the radius is ${rr} and chord AB is ${2 * hh} units long. Find the distance d from the center to the chord.`, dd,
+    { fig: cfig('d', `AB = ${2 * hh}`, F.g(rr)), hint: 'The perpendicular from the center bisects the chord. Then d² + (half the chord)² = r².', sol: `<p>Half of AB = ${hh}. d² + ${hh}² = ${rr}², so d² = ${rr * rr - hh * hh} and d = <b>${dd}</b>.</p>` });
+  if (v === 2) return NUMX(`In circle O, the radius is ${rr} and chord AB is ${dd} units from the center. Find the length of chord AB.`, 2 * hh,
+    { fig: cfig(F.g(dd), 'AB = ?', F.g(rr)), hint: 'Find half the chord with the Pythagorean Theorem, then double it.', sol: `<p>(half chord)² = ${rr}² − ${dd}² = ${hh * hh}, so half the chord is ${hh}.</p><p>AB = 2 · ${hh} = <b>${2 * hh}</b>.</p>` });
+  const x = R.int(2, 9), p = R.int(2, 5), q = R.int(1, 4); if (p === q) throw 0; const c1 = R.int(1, 10), c2 = p * x + c1 - q * x; if (c2 <= 0) throw 0;
+  return NUMX(`In a circle, chords AB and CD are congruent. Chord AB is (${p}x + ${c1}) units from the center and chord CD is (${q}x + ${c2}) units from the center. Find x.`, x,
+    { hint: 'Congruent chords in the same circle are the same distance from the center.', sol: `<p>${p}x + ${c1} = ${q}x + ${c2}, so ${p - q}x = ${c2 - c1} and x = <b>${x}</b>.</p>` });
+};
+
+G.k3 = () => {
+  const v = R.int(0, 4);
+  const on = d => onC([0, 0], 3, d);
+  if (v === 0 || v === 1) {
+    const arc = R.int(20, 80) * 2, B = on(90 + R.int(-25, 25)), A = on(270 - arc / 2), C = on(270 + arc / 2);
+    const fig = circleFig([{ t: 'seg', a: B, b: A }, { t: 'seg', a: B, b: C }, { t: 'dot', p: A }, { t: 'dot', p: B }, { t: 'dot', p: C }, { t: 'dot', p: [0, 0], r: 2 },
+      vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), vlab(C, 'C', [0, 0]), { t: 'ang', v: B, p1: A, p2: C, r: 16, ...(v === 1 ? { s: arc / 2 + '°', tr: 32 } : {}) },
+      ...(v === 0 ? [{ t: 'text', p: on(270), s: arc + '°', dy: 16 }] : [{ t: 'text', p: on(270), s: 'arc AC = ?', dy: 16 }])]);
+    if (v === 0) return MC('Find m∠ABC.', `${arc / 2}°`, [`${arc}°`, `${2 * arc}°`, `${180 - arc > 0 ? 180 - arc : arc + 10}°`, `${180 - arc / 2}°`], { sortNum: true, fig,
+      hint: 'An inscribed angle is half of its intercepted arc.', sol: `<p>m∠ABC = ½(${arc}°) = <b>${arc / 2}°</b>.</p>` });
+    return NUMX('m∠ABC is shown. Find the measure of arc AC, in degrees.', arc, { fig, hint: 'The intercepted arc is twice the inscribed angle.', sol: `<p>arc AC = 2(${arc / 2}°) = <b>${arc}°</b>.</p>` });
+  }
+  if (v === 2) {
+    const x = R.int(5, 15), p = R.int(2, 4), q = R.int(1, 3), c1 = R.int(0, 10), c2 = 90 - p * x - c1 - q * x; if (c2 < 0 || p * x + c1 < 15 || q * x + c2 < 15) throw 0;
+    const A = on(180), B = on(0);
+    const Cc = on(2 * (p * x + c1));
+    const fig = circleFig([{ t: 'poly', pts: [A, B, Cc] }, { t: 'dot', p: [0, 0], r: 2.5 }, { t: 'text', p: [0, 0], s: 'O', dy: 14 }, vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), vlab(Cc, 'C', [0, 0]),
+      { t: 'text', p: A, s: `(${p}x + ${c1})°`, dx: 48, dy: -10, cls: 'gsm' }, { t: 'text', p: B, s: `(${q}x${c2 ? ' + ' + c2 : ''})°`, dx: -46, dy: -10, cls: 'gsm' }]);
+    return NUMX('AB is a diameter of circle O. Find x.', x, { fig, hint: 'An angle inscribed in a semicircle is a right angle, so ∠C = 90°. The other two angles add to 90°.',
+      sol: `<p>∠C = 90°, so (${p}x + ${c1}) + (${q}x${c2 ? ' + ' + c2 : ''}) = 90.</p><p>${p + q}x + ${c1 + c2} = 90, so x = <b>${x}</b>.</p>` });
+  }
+  if (v === 3) {
+    const x = R.int(10, 30), p = R.int(2, 4), q = R.int(1, 3), c1 = R.int(-5, 20), m1 = p * x + c1, c2 = 180 - m1 - q * x;
+    if (m1 < 40 || m1 > 140 || c2 === 0) throw 0;
+    const A = on(150), B = on(60), C = on(-35), D = on(225);
+    const fig = circleFig([{ t: 'poly', pts: [A, B, C, D] }, { t: 'dot', p: A }, { t: 'dot', p: B }, { t: 'dot', p: C }, { t: 'dot', p: D }, vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), vlab(C, 'C', [0, 0]), vlab(D, 'D', [0, 0]),
+      { t: 'text', p: lerp(A, [0, 0], 0.38), s: `(${p}x ${c1 < 0 ? '−' : '+'} ${Math.abs(c1)})°`, cls: 'gsm' }, { t: 'text', p: lerp(C, [0, 0], 0.42), s: `(${q}x ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)})°`, cls: 'gsm' }]);
+    return NUMX('Quadrilateral ABCD is inscribed in the circle. Find x.', x, { fig, hint: 'Opposite angles of an inscribed quadrilateral are supplementary (add to 180°).',
+      sol: `<p>(${p}x ${c1 < 0 ? '−' : '+'} ${Math.abs(c1)}) + (${q}x ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)}) = 180, so ${p + q}x = ${180 - c1 - c2} and x = <b>${x}</b>.</p>` });
+  }
+  const x = R.int(5, 20), p = R.int(2, 5), q = R.int(1, 4); if (p === q) throw 0; const c1 = R.int(1, 15), c2 = p * x + c1 - q * x; if (c2 <= 0 || p * x + c1 > 80) throw 0;
+  const A = on(200), B = on(-20), C = on(70), D = on(125);
+  const fig = circleFig([{ t: 'seg', a: C, b: A }, { t: 'seg', a: C, b: B }, { t: 'seg', a: D, b: A }, { t: 'seg', a: D, b: B }, ...[A, B, C, D].map(p_ => ({ t: 'dot', p: p_ })),
+    vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), vlab(C, 'C', [0, 0]), vlab(D, 'D', [0, 0]), { t: 'ang', v: C, p1: A, p2: B, r: 16 }, { t: 'ang', v: D, p1: A, p2: B, r: 16 }]);
+  return NUMX(`∠ACB and ∠ADB both intercept arc AB. m∠ACB = (${p}x + ${c1})° and m∠ADB = (${q}x + ${c2})°. Find x.`, x, { fig,
+    hint: 'Inscribed angles that intercept the same arc are congruent.', sol: `<p>${p}x + ${c1} = ${q}x + ${c2}, so ${p - q}x = ${c2 - c1} and x = <b>${x}</b>.</p>` });
+};
+
+/* =====================================================================
+   Multi-part problems that share one figure (like the shared-figure sets on the final)
+   ===================================================================== */
+FRQS.push({ id: 'f7', ch: '7', title: 'Altitude to the hypotenuse', skills: ['g4', 'i1'] });
+G.f7 = () => {
+  let p = R.int(2, 10), q = R.int(3, 14); if (p === q) throw 0;
+  const h = Math.sqrt(p * q), AC = Math.sqrt(p * (p + q)), BC = Math.sqrt(q * (p + q)), area = (p + q) * h / 2;
+  return { stem: 'In right △ABC, CD is the altitude to the hypotenuse. Use the figure for every part. Round to the nearest tenth when needed.', fig: altFig(p, q, { AD: F.g(p), DB: F.g(q) }),
+    parts: [num1('(a) Find CD.', h), num1('(b) Find AC.', AC), num1('(c) Find BC.', BC), num1('(d) Find the area of △ABC.', area)],
+    hint: 'CD² = AD · DB. AC² = AD · AB and BC² = DB · AB. Area = ½ · AB · CD.',
+    sol: `<p>(a) CD = √(${p} · ${q}) = √${p * q} ≈ ${r1(h)}</p><p>(b) AC = √(${p} · ${p + q}) ≈ ${r1(AC)}</p><p>(c) BC = √(${q} · ${p + q}) ≈ ${r1(BC)}</p><p>(d) Area = ½ · ${p + q} · √${p * q} ≈ ${r1(area)}</p>`,
+    skills: ['g4', 'g4', 'g4', 'i1'] };
+};
+FRQS.push({ id: 'f7b', ch: '7', title: 'Parallel line in a triangle', skills: ['g5', 'g2'] });
+G.f7b = () => {
+  const a = R.int(3, 9), b = R.int(2, 8), k = R.pick([1.5, 2, 1.2]), e = a * k, ec = b * k, de = R.int(4, 12);
+  if (!nice(ec) || !nice(e)) throw 0;
+  const bc = de * (a + b) / a;
+  return { stem: 'In △ABC, DE ∥ BC. Use the figure for every part.', fig: splitFig([F.g(a), F.g(b), F.g(e), 'x'], F.g(de)),
+    parts: [numX('(a) Find x (the length of EC).', ec), mcPart('(b) Why is △ADE ~ △ABC?', 'AA~: ∠A is shared, and ∠ADE ≅ ∠ABC (corresponding angles)', ['SSS~: the three pairs of sides are proportional', 'SAS~: ∠A is shared, and AD ≅ AE', 'They are not similar, because DE is shorter than BC']), num1('(c) Find BC.', bc)],
+    hint: 'Side-Splitter: AD/DB = AE/EC. For BC, use the similar triangles: DE/BC = AD/AB.',
+    sol: `<p>(a) ${a}/${b} = ${F.g(e)}/x, so x = ${F.g(ec)}.</p><p>(b) DE ∥ BC makes corresponding angles congruent, and ∠A is shared: AA~.</p><p>(c) ${de}/BC = ${a}/${a + b}, so BC = ${de} · ${a + b}/${a} ≈ ${r1(bc)}.</p>`,
+    skills: ['g5', 'g3', 'g2'] };
+};
+FRQS.push({ id: 'f8', ch: '8', title: 'Angle of elevation to a building', skills: ['h6', 'h4', 'h5'] });
+G.f8 = () => {
+  const d = R.pick([60, 80, 100, 120, 150]), th = R.int(25, 55), h = d * tanD(th), ls = d / cosD(th), th2 = atanD(h / (2 * d));
+  return { stem: `You stand ${d} ft from the base of a building. The angle of elevation to the top of the building is ${th}°. Round each answer to the nearest tenth.`, fig: sketchElev(h, d, th + '°', 'h', d + ' ft'),
+    parts: [num1('(a) How tall is the building, in feet?', h), num1('(b) How far is it from you to the top of the building (the line of sight), in feet?', ls), num1(`(c) You walk back until you are ${2 * d} ft from the building. What is the new angle of elevation to the top, in degrees?`, th2)],
+    hint: '(a) tan θ = height/distance. (b) cos θ = distance/line of sight (or use the Pythagorean Theorem). (c) Use inverse tangent with the height from (a).',
+    sol: `<p>(a) h = ${d} tan ${th}° ≈ ${r1(h)} ft</p><p>(b) ${d}/cos ${th}° ≈ ${r1(ls)} ft</p><p>(c) tan⁻¹(${F.r(h, 2)}/${2 * d}) ≈ ${r1(th2)}°</p>`,
+    skills: ['h6', 'h4', 'h5'] };
+};
+FRQS.push({ id: 'f8b', ch: '8', title: 'Solve a right triangle', skills: ['h4', 'h1', 'h5'] });
+G.f8b = () => {
+  const th = R.int(22, 68), c = R.int(10, 30), a = c * sinD(th), b = c * cosD(th);
+  return { stem: 'Use the right triangle for every part. Round to the nearest tenth.', fig: rtFig({ adj: b, opp: a, labs: { hyp: F.g(c), opp: 'x', adj: 'y' }, angAt: 'A', angLab: th + '°' }),
+    parts: [num1('(a) Find x.', a), num1('(b) Find y.', b), numX('(c) What is the measure of the other acute angle, in degrees?', 90 - th)],
+    hint: 'x is opposite the angle (sine); y is adjacent (cosine). The acute angles of a right triangle add to 90°.',
+    sol: `<p>(a) x = ${c} sin ${th}° ≈ ${r1(a)}</p><p>(b) y = ${c} cos ${th}° ≈ ${r1(b)}</p><p>(c) 90° − ${th}° = ${90 - th}°</p>`, skills: ['h4', 'h4', 'h5'] };
+};
+FRQS.push({ id: 'f10', ch: '10', title: 'Sector, arc, and triangle', skills: ['i7', 'i8', 'i5'] });
+G.f10 = () => {
+  const r = R.int(4, 12), th = R.pick([40, 60, 72, 80, 100, 120, 135]), u = 'cm';
+  const fig = circleFig([{ t: 'wedge', c: [0, 0], r: 3, a1: 30, a2: 30 + th, fill: '#bcd2e3' }, { t: 'circ', c: [0, 0], r: 3 }, { t: 'seg', a: onC([0, 0], 3, 30), b: onC([0, 0], 3, 30 + th), dash: true }, { t: 'dot', p: [0, 0] },
+    { t: 'ang', v: [0, 0], p1: onC([0, 0], 3, 30), p2: onC([0, 0], 3, 30 + th), s: th + '°', r: 14, tr: 30 }, { t: 'side', a: [0, 0], b: onC([0, 0], 3, 30), s: `${r} ${u}`, away: onC([0, 0], 3, 30 + th) },
+    { t: 'text', p: [0, 0], s: 'O', dy: 14 }, vlab(onC([0, 0], 3, 30), 'A', [0, 0]), vlab(onC([0, 0], 3, 30 + th), 'B', [0, 0])]);
+  const arc = Math.PI * th * r / 180, sec = Math.PI * th * r * r / 360, tri = 0.5 * r * r * sinD(th);
+  return { stem: `Circle O has radius ${r} cm, and m∠AOB = ${th}°. Round each answer to the nearest tenth.`, fig,
+    parts: [num1('(a) Find the length of arc AB, in cm.', arc), num1('(b) Find the area of the shaded sector AOB, in cm².', sec), num1('(c) Find the area of △AOB, in cm².', tri), num1('(d) Find the area of the region between chord AB and arc AB (the segment), in cm².', sec - tri)],
+    hint: 'Arc = (θ/360)·2πr. Sector = (θ/360)·πr². Triangle = ½ · r · r · sin θ. Segment = sector − triangle.',
+    sol: `<p>(a) ${frac(th, 360)} · 2π(${r}) ≈ ${r1(arc)} cm</p><p>(b) ${frac(th, 360)} · π(${r})² ≈ ${r1(sec)} cm²</p><p>(c) ½ · ${r} · ${r} · sin ${th}° ≈ ${r1(tri)} cm²</p><p>(d) ${F.r(sec, 2)} − ${F.r(tri, 2)} ≈ ${r1(sec - tri)} cm²</p>`,
+    skills: ['i7', 'i8', 'i5', 'i8'] };
+};
+FRQS.push({ id: 'f10b', ch: '10', title: 'Regular hexagon', skills: ['i3', 'h3'] });
+G.f10b = () => {
+  const s = R.int(4, 14), a = s * Math.sqrt(3) / 2, A = 3 * s * a;
+  return { stem: `A regular hexagon has sides of ${s} in. Round to the nearest tenth when needed.`, fig: regPoly(6, 3, { side: `${s} in.`, ap: 'a' }),
+    parts: [numX('(a) What is the perimeter, in inches?', 6 * s), mcPart('(b) What is the exact length of the apothem a?', radS(s / 2, 3) + ' in.', [radS(s, 3) + ' in.', F.g(s / 2) + ' in.', radS(s / 2, 2) + ' in.']), num1('(c) Find the area, in in².', A)],
+    hint: 'The apothem is the long leg of a 30°-60°-90° triangle whose short leg is half a side. A = ½ap.',
+    sol: `<p>(a) 6 · ${s} = ${6 * s} in.</p><p>(b) short leg ${F.g(s / 2)}, so a = ${radS(s / 2, 3)} in.</p><p>(c) ½ · ${radS(s / 2, 3)} · ${6 * s} ≈ ${r1(A)} in²</p>`, skills: ['i3', 'h3', 'i3'] };
+};
+FRQS.push({ id: 'f11', ch: '11', title: 'Cylinder: surface area and volume', skills: ['j1', 'j3'] });
+G.f11 = () => {
+  const r = R.int(2, 10), h = R.int(4, 20), u = R.pick(['cm', 'in.']);
+  return { stem: 'Use the cylinder for every part. Round to the nearest tenth.', fig: cylFig(`${r} ${u}`, `${h} ${u}`),
+    parts: [num1(`(a) Find the lateral area, in ${u}².`, 2 * Math.PI * r * h), num1(`(b) Find the surface area, in ${u}².`, 2 * Math.PI * r * h + 2 * Math.PI * r * r), num1(`(c) Find the volume, in ${u}³.`, Math.PI * r * r * h)],
+    hint: 'L.A. = 2πrh. S.A. = 2πrh + 2πr². V = πr²h.',
+    sol: `<p>(a) 2π(${r})(${h}) = ${2 * r * h}π ≈ ${r1(2 * Math.PI * r * h)}</p><p>(b) ${2 * r * h}π + ${2 * r * r}π = ${2 * r * h + 2 * r * r}π ≈ ${r1(2 * Math.PI * r * h + 2 * Math.PI * r * r)}</p><p>(c) π(${r})²(${h}) = ${r * r * h}π ≈ ${r1(Math.PI * r * r * h)}</p>`,
+    skills: ['j1', 'j1', 'j3'] };
+};
+FRQS.push({ id: 'f11b', ch: '11', title: 'Square pyramid from its height', skills: ['h1', 'j2', 'j4'] });
+G.f11b = () => {
+  const [half, h, l] = R.pick([[5, 12, 13], [3, 4, 5], [6, 8, 10], [8, 15, 17], [4, 3, 5], [9, 12, 15], [7, 24, 25]]), s = 2 * half, u = R.pick(['m', 'ft']);
+  return { stem: `The square pyramid has base edges of ${s} ${u} and a height of ${h} ${u}.`, fig: pyrFig(`${s} ${u}`, `${h} ${u}`, 'ℓ'),
+    parts: [numX(`(a) Find the slant height ℓ, in ${u}.`, l), numX(`(b) Find the lateral area, in ${u}².`, 2 * s * l), numX(`(c) Find the surface area, in ${u}².`, 2 * s * l + s * s), numX(`(d) Find the volume, in ${u}³.`, s * s * h / 3)],
+    hint: 'The height, half a base edge, and the slant height form a right triangle. L.A. = ½pℓ, S.A. = L.A. + B, V = ⅓Bh.',
+    sol: `<p>(a) ℓ² = ${h}² + ${half}², so ℓ = ${l}.</p><p>(b) ½(${4 * s})(${l}) = ${2 * s * l}</p><p>(c) ${2 * s * l} + ${s * s} = ${2 * s * l + s * s}</p><p>(d) ⅓(${s * s})(${h}) = ${F.g(s * s * h / 3)}</p>`,
+    skills: ['h1', 'j2', 'j2', 'j4'] };
+};
+FRQS.push({ id: 'f11c', ch: '11', title: 'Cone from its height', skills: ['h1', 'j2', 'j4'] });
+G.f11c = () => {
+  const [r, h, l] = R.pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [4, 3, 5]]), u = R.pick(['cm', 'in.']);
+  return { stem: `The cone has radius ${r} ${u} and height ${h} ${u}. Round to the nearest tenth when needed.`, fig: coneFig(`${r} ${u}`, `${h} ${u}`, 'ℓ'),
+    parts: [numX(`(a) Find the slant height ℓ, in ${u}.`, l), num1(`(b) Find the surface area, in ${u}².`, Math.PI * r * l + Math.PI * r * r), num1(`(c) Find the volume, in ${u}³.`, Math.PI * r * r * h / 3)],
+    hint: 'ℓ² = r² + h². S.A. = πrℓ + πr². V = ⅓πr²h.',
+    sol: `<p>(a) ℓ = √(${r}² + ${h}²) = ${l}</p><p>(b) π(${r})(${l}) + π(${r})² = ${r * l + r * r}π ≈ ${r1(Math.PI * (r * l + r * r))}</p><p>(c) ⅓π(${r})²(${h}) = ${F.g(r * r * h / 3)}π ≈ ${r1(Math.PI * r * r * h / 3)}</p>`,
+    skills: ['h1', 'j2', 'j4'] };
+};
+FRQS.push({ id: 'f11d', ch: '11', title: 'Two similar solids', skills: ['j6'] });
+G.f11d = () => {
+  const [a, b] = R.pick([[2, 3], [3, 4], [1, 2], [2, 5], [3, 5]]), h1 = a * 3, h2 = b * 3, S1 = a * a * R.int(2, 6), V1 = a ** 3 * R.int(2, 5);
+  return { stem: `Two similar cones have heights of ${h1} in. and ${h2} in. The smaller cone has surface area ${S1} in² and volume ${V1} in³.`,
+    parts: [mcPart('(a) What is the scale factor (smaller : larger)?', `${a} : ${b}`, [`${a * a} : ${b * b}`, `${a ** 3} : ${b ** 3}`, `${b} : ${a}`]), numX('(b) Find the surface area of the larger cone, in in².', S1 * b * b / (a * a)), numX('(c) Find the volume of the larger cone, in in³.', V1 * b ** 3 / a ** 3)],
+    hint: 'Scale factor from the heights. Areas use the square of the scale factor; volumes use the cube.',
+    sol: `<p>(a) ${h1} : ${h2} = ${a} : ${b}</p><p>(b) ${S1} · ${b * b}/${a * a} = ${F.g(S1 * b * b / (a * a))}</p><p>(c) ${V1} · ${b ** 3}/${a ** 3} = ${F.g(V1 * b ** 3 / a ** 3)}</p>`, skills: ['j6', 'j6', 'j6'] };
+};
+FRQS.push({ id: 'f12', ch: '12', title: 'Tangent segments', skills: ['k1'] });
+G.f12 = () => {
+  const [r, t, o] = R.pick([[5, 12, 13], [3, 4, 5], [8, 15, 17], [6, 8, 10], [7, 24, 25]]), x = R.int(2, 6), p = R.int(2, 5), q = p + R.int(1, 3), c1 = t - p * x, c2 = t - q * x;
+  if (c1 === 0 || c2 === 0) throw 0;
+  const rr = 1.2, d = 3.4, a = Math.acos(rr / d), A = [rr * Math.cos(a), rr * Math.sin(a)], B = [A[0], -A[1]], P = [d, 0];
+  const e1 = `${p}x ${c1 < 0 ? '−' : '+'} ${Math.abs(c1)}`, e2 = `${q}x ${c2 < 0 ? '−' : '+'} ${Math.abs(c2)}`;
+  const fig = GF.draw([{ t: 'circ', c: [0, 0], r: rr }, { t: 'seg', a: A, b: P }, { t: 'seg', a: B, b: P }, { t: 'seg', a: [0, 0], b: A }, { t: 'seg', a: [0, 0], b: P, dash: true }, { t: 'right', v: A, p1: [0, 0], p2: P, size: 7 },
+    ...[A, B, P, [0, 0]].map(p_ => ({ t: 'dot', p: p_ })), vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), { t: 'text', p: P, s: 'P', dx: 12 }, { t: 'text', p: [0, 0], s: 'O', dx: -12 },
+    { t: 'side', a: A, b: P, s: e1, away: [1.5, 0], off: 16 }, { t: 'side', a: B, b: P, s: e2, away: [1.5, 0], off: 16 }, { t: 'side', a: [0, 0], b: A, s: F.g(r), away: P }], { W: 340, H: 210 });
+  return { stem: `PA and PB are tangent to circle O at A and B. The radius is ${r}.`, fig,
+    parts: [numX('(a) Find x.', x), numX('(b) Find PA.', t), numX('(c) Find OP.', o)],
+    hint: 'Tangent segments from the same point are congruent. The radius is perpendicular to the tangent, so △OAP is a right triangle.',
+    sol: `<p>(a) ${e1} = ${e2}, so x = ${x}.</p><p>(b) PA = ${p}(${x}) ${c1 < 0 ? '−' : '+'} ${Math.abs(c1)} = ${t}.</p><p>(c) OP² = ${r}² + ${t}² = ${o * o}, so OP = ${o}.</p>`, skills: ['k1', 'k1', 'k1'] };
+};
+FRQS.push({ id: 'f12b', ch: '12', title: 'Arcs and inscribed angles', skills: ['i6', 'k3'] });
+G.f12b = () => {
+  const a1 = R.int(6, 12) * 10, a2 = R.int(5, 10) * 10, a3 = R.int(4, 9) * 10, a4 = 360 - a1 - a2 - a3;
+  if (a4 < 40) throw 0;
+  const on = d => onC([0, 0], 3, d), d0 = 150, A = on(d0), B = on(d0 - a1), C = on(d0 - a1 - a2), D = on(d0 - a1 - a2 - a3);
+  const fig = circleFig([{ t: 'poly', pts: [A, B, C, D] }, ...[A, B, C, D].map(p => ({ t: 'dot', p })), vlab(A, 'A', [0, 0]), vlab(B, 'B', [0, 0]), vlab(C, 'C', [0, 0]), vlab(D, 'D', [0, 0]),
+    { t: 'text', p: on(d0 - a1 / 2), s: a1 + '°', ...(() => { const q = on(d0 - a1 / 2); return { dx: q[0] * 6, dy: -q[1] * 6 }; })(), cls: 'gsm' },
+    { t: 'text', p: on(d0 - a1 - a2 / 2), s: a2 + '°', ...(() => { const q = on(d0 - a1 - a2 / 2); return { dx: q[0] * 6, dy: -q[1] * 6 }; })(), cls: 'gsm' },
+    { t: 'text', p: on(d0 - a1 - a2 - a3 / 2), s: a3 + '°', ...(() => { const q = on(d0 - a1 - a2 - a3 / 2); return { dx: q[0] * 6, dy: -q[1] * 6 }; })(), cls: 'gsm' }]);
+  return { stem: 'Quadrilateral ABCD is inscribed in the circle. Three arc measures are shown.', fig,
+    parts: [numX('(a) Find the measure of arc DA, in degrees.', a4), numX('(b) Find m∠A, in degrees.', (a2 + a3) / 2), numX('(c) Find m∠C, in degrees.', (a4 + a1) / 2), numX('(d) Find m∠B, in degrees.', (a3 + a4) / 2)],
+    hint: 'The arcs add to 360°. Each angle of the quadrilateral is inscribed, so it is half the arc it intercepts (the arc across from it, not touching that vertex). Opposite angles add to 180°.',
+    sol: `<p>(a) 360 − ${a1} − ${a2} − ${a3} = ${a4}°</p><p>(b) ∠A intercepts arc BCD = ${a2} + ${a3} = ${a2 + a3}°, so ∠A = ${(a2 + a3) / 2}°.</p><p>(c) ∠C intercepts arc DAB = ${a4} + ${a1} = ${a4 + a1}°, so ∠C = ${(a4 + a1) / 2}° (check: ∠A + ∠C = 180°).</p><p>(d) ∠B intercepts arc CDA = ${a3} + ${a4} = ${a3 + a4}°, so ∠B = ${(a3 + a4) / 2}°.</p>`,
+    skills: ['i6', 'k3', 'k3', 'k3'] };
+};
+
+
+/* ===================== UI ===================== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const KEY = 'geometryFinalReviewer.v1';
+  const LV = ['help', 'think', 'can'], LVNAME = { help: 'I need help', think: 'I think I can', can: 'I can' };
+  let D = {};
+  try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { D = {}; }
+  D.rating = D.rating || {}; D.plan = D.plan || {}; D.stats = D.stats || {}; D.ch = D.ch || '7'; if (D.ch !== 'All' && !CHAPTERS.some(c => c.id === D.ch)) D.ch = '7';
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* storage unavailable: keep in memory */ } };
+  const skill = id => SKILLS.find(s => s.id === id);
+  const lvl = id => LV.indexOf(D.rating[id] || 'think');
+  const pl = id => (D.plan[id] = D.plan[id] || { ok: 0, miss: 0, checked: false, att: 0 });
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const chName = ch => ch === 'All' ? 'All chapters (the whole final)' : 'Chapter ' + ch + ': ' + CHAPTERS.find(c => c.id === ch).name;
+  const chSkills = (ch = D.ch) => ch === 'All' ? SKILLS : SKILLS.filter(s => s.ch === ch);
+
+  /* ---------- chapter bar + tabs ---------- */
+  function renderChapters() {
+    $('chapBar').innerHTML = [...CHAPTERS.map(c => c.id), 'All'].map(id => `<button class="chap" data-ch="${id}" aria-pressed="${D.ch === id}"><b>${id === 'All' ? 'All' : '<i>Ch. </i>' + id}</b><span>${id === 'All' ? 'Whole final' : CHAPTERS.find(c => c.id === id).name}</span></button>`).join('');
+    $('chapBar').querySelectorAll('.chap').forEach(b => b.addEventListener('click', () => { D.ch = b.dataset.ch; save(); renderChapters(); showTab(curTab); }));
+    $('chapTitle').textContent = chName(D.ch);
+  }
+  let curTab = 'ican';
+  function showTab(name) {
+    curTab = name;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === name));
+    ['ican', 'plan', 'sheet'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== name));
+    if (name === 'ican') renderSkills(); if (name === 'plan') renderPlan(); if (name === 'sheet') renderSheet();
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+  /* ---------- "I can" ratings ---------- */
+  function badge(id) { const s = D.stats[id]; return s && s.a ? `<span class="badge">${s.c}/${s.a} right on the first try</span>` : ''; }
+  function skillRow(s) {
+    const r = D.rating[s.id];
+    return `<div class="skill"><div class="txt">${s.text} ${badge(s.id)}</div>
+      <div class="rate" role="radiogroup" aria-label="How confident are you: ${esc(s.short)}">
+        ${['can', 'think', 'help'].map(l => `<button class="rb r-${l}" role="radio" aria-checked="${r === l}" data-s="${s.id}" data-l="${l}">${LVNAME[l]}</button>`).join('')}
+      </div><button class="go" data-s="${s.id}">Practice</button></div>`;
+  }
+  function renderSkills() {
+    let h = '';
+    for (const c of CHAPTERS.filter(c => D.ch === 'All' || c.id === D.ch)) {
+      if (D.ch === 'All') h += `<div class="chhead">${c.id} · ${c.name}</div>`;
+      for (const [sec, nm] of c.secs) {
+        const list = SKILLS.filter(x => x.ch === c.id && x.sec === sec);
+        if (!list.length) continue;
+        h += `<div class="unit">${sec} · ${nm}</div>` + list.map(skillRow).join('');
+      }
+    }
+    $('skillList').innerHTML = h;
+    $('skillList').querySelectorAll('.rb').forEach(b => b.addEventListener('click', () => {
+      D.rating[b.dataset.s] = b.dataset.l; D.plan[b.dataset.s] = { ok: 0, miss: 0, checked: false, att: (D.plan[b.dataset.s] || {}).att || 0 }; save(); renderSkills(); }));
+    $('skillList').querySelectorAll('.go').forEach(b => b.addEventListener('click', () => start({ mode: 'skill', ids: [b.dataset.s], title: skill(b.dataset.s).short })));
+    const sk = chSkills(), rated = sk.filter(s => D.rating[s.id]).length;
+    $('rateCount').textContent = `${rated} of ${sk.length} skills rated in ${D.ch === 'All' ? 'all chapters' : 'chapter ' + D.ch}.`;
+  }
+  $('practiceHelp').addEventListener('click', () => {
+    const ids = chSkills().filter(s => D.rating[s.id] === 'help').map(s => s.id);
+    if (!ids.length) { $('rateCount').textContent = 'No skills in this chapter are marked “I need help” yet.'; return; }
+    start({ mode: 'skill', ids, title: `My “I need help” skills (${D.ch === 'All' ? 'all chapters' : D.ch})` });
+  });
+
+  /* ---------- study plan (for the selected chapter, or all) ---------- */
+  const score = id => lvl(id) + (lvl(id) === 2 && pl(id).checked ? 1 : 0);
+  function phase(ch) {
+    const sk = chSkills(ch), m = Math.min(...sk.map(s => lvl(s.id)));
+    if (m < 2) return m;
+    return sk.some(s => !pl(s.id).checked) ? 2 : 3;
+  }
+  const PHASE = ['Step 1: “I need help” skills', 'Step 2: “I think I can” skills', 'Step 3: Final check of “I can” skills', 'Plan complete'];
+  function candidates(ch) {
+    const ph = phase(ch), sk = chSkills(ch);
+    if (ph < 2) return sk.filter(s => lvl(s.id) === ph).map(s => s.id);
+    if (ph === 2) return sk.filter(s => !pl(s.id).checked).map(s => s.id);
+    return [];
+  }
+  function progressHTML(ch) {
+    const sk = chSkills(ch), tot = sk.length * 3, got = S.sum(sk.map(s => score(s.id))), pct = Math.round(got / tot * 100), ph = phase(ch);
+    return `<div class="prog"><div class="progtop"><b>${ch === 'All' ? 'All chapters' : 'Chapter ' + ch} · ${PHASE[ph]}</b><span>${pct}% of the plan done</span></div>
+      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+      <div class="steps">${[0, 1, 2].map(i => `<span class="${ph > i ? 'done' : ph === i ? 'now' : ''}">${['Need help', 'Think I can', 'Final check'][i]}</span>`).join('')}</div></div>`;
+  }
+  function dots(id) {
+    const p = pl(id);
+    if (lvl(id) === 2) return p.checked ? '<span class="chk">✓ checked</span>' : '<span class="dots" title="Needs one first-try correct answer">○</span>';
+    return `<span class="dots" title="${p.ok} of 3 first-try correct in a row">${'●'.repeat(p.ok)}${'○'.repeat(3 - p.ok)}</span>`;
+  }
+  function renderPlan() {
+    const sk = chSkills(), unrated = sk.filter(s => !D.rating[s.id]).length;
+    $('planNote').innerHTML = unrated ? `You haven’t rated ${unrated} skill${unrated > 1 ? 's' : ''} here yet, so ${unrated > 1 ? 'they count' : 'it counts'} as “I think I can.” <a href="#" id="goRate">Rate your skills first</a> for a better plan.` : '';
+    const gr = $('goRate'); if (gr) gr.addEventListener('click', e => { e.preventDefault(); showTab('ican'); });
+    $('planProg').innerHTML = progressHTML(D.ch);
+    let h = '';
+    for (const l of ['help', 'think', 'can']) {
+      const list = sk.filter(s => LV[lvl(s.id)] === l);
+      h += `<div class="lvl l-${l}"><div class="lvh">${LVNAME[l]} <span>(${list.length})</span></div>${list.length ? list.map(s => `<div class="lvi"><span>${D.ch === 'All' ? `<small>${s.ch}</small> ` : ''}${s.short}</span>${dots(s.id)}</div>`).join('') : '<div class="lvi empty">none</div>'}</div>`;
+    }
+    $('planLevels').innerHTML = h;
+    $('planStart').textContent = phase(D.ch) === 3 ? 'Plan complete! Practice everything again' : (sk.some(s => pl(s.id).att) ? 'Continue my study plan' : 'Start my study plan');
+  }
+  $('planStart').addEventListener('click', () => {
+    if (phase(D.ch) === 3) { start({ mode: 'skill', ids: chSkills().map(s => s.id), title: `Mixed: ${chName(D.ch)}` }); return; }
+    start({ mode: 'plan', ch: D.ch, title: `My study plan: ${D.ch === 'All' ? 'all chapters' : 'chapter ' + D.ch}` });
+  });
+  $('planReset').addEventListener('click', () => {
+    if ($('planReset').dataset.armed) { chSkills().forEach(s => { delete D.plan[s.id]; }); save(); renderPlan(); $('planReset').textContent = 'Restart this plan'; delete $('planReset').dataset.armed; $('planMsg').textContent = 'Plan restarted. Your ratings are kept.'; }
+    else { $('planReset').dataset.armed = 1; $('planReset').textContent = 'Click again to confirm'; }
+  });
+  $('clearAll').addEventListener('click', () => {
+    if ($('clearAll').dataset.armed) { D = { rating: {}, plan: {}, stats: {}, ch: D.ch }; save(); renderPlan(); $('clearAll').textContent = 'Clear all my ratings and progress'; delete $('clearAll').dataset.armed; $('planMsg').textContent = 'Everything cleared.'; }
+    else { $('clearAll').dataset.armed = 1; $('clearAll').textContent = 'Click again to confirm'; }
+  });
+
+  /* ---------- review sheet + FRQ practice ---------- */
+  function renderSheet() {
+    const chs = D.ch === 'All' ? [...CHAPTERS.map(c => c.id), 'All'] : [D.ch];
+    $('sheetGrid').innerHTML = chs.map(c => `<button class="qbtn" data-c="${c}"><b>${c === 'All' ? 'Whole final' : 'Chapter ' + c}</b><span>${c === 'All' ? 'Every skill, all chapters' : CHAPTERS.find(x => x.id === c).name + ' · ' + chSkills(c).length + ' skills'}</span></button>`).join('');
+    $('sheetGrid').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => start({ mode: 'skill', ids: chSkills(b.dataset.c).map(s => s.id), title: `Mixed practice: ${b.dataset.c === 'All' ? 'the whole final' : 'chapter ' + b.dataset.c}` })));
+    const fr = FRQS.filter(f => D.ch === 'All' || f.ch === D.ch);
+    $('frqTitle').textContent = `Multi-part problems: ${D.ch === 'All' ? 'all chapters' : 'chapter ' + D.ch}`;
+    $('frqGrid').innerHTML = fr.map(f => `<button class="qbtn" data-f="${f.id}"><b>${f.ch} · ${f.title}</b><span>${[...new Set(f.skills)].map(s => skill(s).short).join(' · ')}</span></button>`).join('');
+    $('frqGrid').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => { const f = FRQS.find(x => x.id === b.dataset.f); start({ mode: 'sheet', key: f.id, title: `Multi-part: ${f.title}` }); }));
+  }
+
+  /* ---------- practice ---------- */
+  let session = null, prob = null, ps = null;
+  function start(opts) {
+    session = { ...opts, n: 0, ok: 0, last: null };
+    $('home').classList.add('hidden'); $('practice').classList.remove('hidden');
+    $('pTitle').textContent = opts.title; next(); window.scrollTo(0, 0);
+  }
+  function pickKey() {
+    if (session.mode === 'sheet') return session.key;
+    let pool = session.mode === 'plan' ? candidates(session.ch) : session.ids;
+    if (!pool.length) return null;
+    if (session.mode === 'plan') { const minAtt = Math.min(...pool.map(id => pl(id).att)); const f = pool.filter(id => pl(id).att <= minAtt + 1); if (f.length) pool = f; }
+    if (pool.length > 1) pool = pool.filter(id => id !== session.last);
+    return R.pick(pool);
+  }
+  function next() {
+    $('planBanner').innerHTML = ''; $('planBanner').className = 'banner';
+    if (session.mode === 'plan') {
+      $('planBox').classList.remove('hidden'); $('planBox').innerHTML = progressHTML(session.ch);
+      if (phase(session.ch) === 3) { $('card').classList.add('hidden'); $('doneBox').classList.remove('hidden'); return; }
+    } else $('planBox').classList.add('hidden');
+    $('card').classList.remove('hidden'); $('doneBox').classList.add('hidden');
+    const key = pickKey(); session.last = key;
+    const [id, variant] = key.split(':');
+    prob = null;
+    for (let i = 0; i < 25 && !prob; i++) { try { prob = G[id](variant); } catch (e) { prob = null; } }
+    if (!prob) { $('pStem').textContent = 'Something went wrong making that problem. Click Next problem.'; $('pParts').innerHTML = ''; return; }
+    const tidy = t => typeof t === 'string' ? t.replace(/(in|ft|yd)\.\./g, '$1.') : t;
+    prob.stem = tidy(prob.stem); prob.sol = tidy(prob.sol); prob.hint = tidy(prob.hint); prob.parts.forEach(p => { p.prompt = tidy(p.prompt); if (p.choices) p.choices = p.choices.map(tidy); });
+    const sk = prob.skills || prob.parts.map(() => id);
+    prob.parts.forEach((p, j) => { p.skill = sk[j] || sk[0]; });
+    ps = prob.parts.map(() => ({ tries: 0, done: false, first: null }));
+    prob.recorded = false;
+    $('pChip').innerHTML = [...new Set(sk)].map(s => `<span class="chip">${skill(s).sec} · ${skill(s).short}</span>`).join(' ');
+    $('pStem').innerHTML = prob.stem; $('pFig').innerHTML = prob.fig || '';
+    $('pParts').innerHTML = prob.parts.map((p, j) => partHTML(p, j)).join('');
+    prob.parts.forEach((p, j) => wirePart(p, j));
+    $('pHint').classList.remove('show'); $('pSol').classList.remove('show');
+    const vids = [...new Set(sk)].flatMap(s => VIDEOS[s] || []).filter((v, i, a) => a.findIndex(w => w.u === v.u) === i).slice(0, 3);
+    $('pHintTxt').innerHTML = prob.hint + (vids.length ? `<div class="vids"><b>Still stuck? Watch a short video:</b><ul>${vids.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener">▶ ${v.t}</a></li>`).join('')}</ul><span class="note">Videos by Mathispower4u (they open YouTube in a new tab).</span></div>` : '');
+    $('pSolTxt').innerHTML = `<div class="sol">${prob.sol}</div>` + modelAnswers();
+    $('hintBtn').disabled = false; $('solBtn').disabled = false;
+    showScore();
+  }
+  const modelAnswers = () => prob.parts.filter(p => p.type === 'self').map(p => `<p><b>${p.prompt.split(')')[0]})</b> ${p.model}</p>`).join('');
+
+  /* ---------- parts ---------- */
+  function partHTML(p, j) {
+    let body;
+    if (p.type === 'mc') body = '<div class="choices" role="radiogroup">' + p.choices.map((c, i) => `<label><input type="radio" name="ch${j}" value="${i}"><span class="L">${'ABCD'[i]}</span><span>${c}</span></label>`).join('') + '</div>';
+    else if (p.type === 'num') body = `<div class="numrow"><input id="n${j}" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${p.unit ? `<span>${p.unit}</span>` : ''}</div>
+        <div class="note">${p.tol >= 0.05 ? 'Round to the nearest tenth (round only at the end).' : 'Give the exact value.'} Exact forms like 12π or 7√3 also work.</div>`;
+    else if (p.type === 'self') body = `<textarea class="selfin" id="t${j}" rows="3" placeholder="Write your answer here (or on paper), then click “Show model answer.”" aria-label="Your written answer"></textarea>
+        <div class="model hidden" id="m${j}"><b>Model answer:</b> ${p.model}<div class="selfrate">How did your answer compare?
+          <button class="rb r-can" data-r="got">Got it</button><button class="rb r-think" data-r="partly">Partly</button><button class="rb r-help" data-r="not">Not yet</button></div></div>`;
+    const btn = p.type === 'self' ? `<button class="btn sm" id="chk${j}">Show model answer</button>` : `<button class="btn sm" id="chk${j}">Check</button>`;
+    return `<div class="part" id="part${j}">${p.prompt ? `<div class="pp">${p.prompt}</div>` : ''}${p.fig || ''}${body}
+      <div class="prow">${btn}<div class="fb" id="fb${j}" role="status" aria-live="polite"></div></div></div>`;
+  }
+  function wirePart(p, j) {
+    $('chk' + j).addEventListener('click', () => checkPart(j));
+    if (p.type === 'self') $('m' + j).querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => rateSelf(j, b.dataset.r)));
+    else $('part' + j).querySelectorAll('input:not([type=radio])').forEach(e => e.addEventListener('keydown', ev => { if (ev.key === 'Enter') checkPart(j); }));
+  }
+  function rateSelf(j, r) {
+    const st = ps[j]; if (st.done) return;
+    st.tries = 1; st.first = r === 'got';
+    $('m' + j).querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-checked', b.dataset.r === r));
+    setFb(j, r === 'got' ? 'ok' : 'no', r === 'got' ? 'Nice work.' : r === 'partly' ? 'Compare carefully: what did the model answer include that yours did not?' : 'Study the model answer, then try a similar problem.');
+    finishPart(j);
+  }
+  function setFb(j, cls, html) { const e = $('fb' + j); e.className = 'fb ' + cls; e.innerHTML = html; }
+  function revealPart(j) {
+    const p = prob.parts[j], P = $('part' + j);
+    if (p.type === 'mc') P.querySelectorAll('.choices label').forEach((l, i) => { if (i === p.answer) l.classList.add('right'); });
+    if (p.type === 'num') setFb(j, 'no', `Answer: <b>${p.show ?? F.g(p.answer)}</b>${p.unit ? ' ' + p.unit : ''}`);
+    if (p.type === 'self') { $('m' + j).classList.remove('hidden'); setFb(j, 'no', 'Compare your answer with the model answer.'); }
+    finishPart(j);
+  }
+  function finishPart(j) {
+    ps[j].done = true; $('chk' + j).disabled = true;
+    $('part' + j).querySelectorAll('input,select,textarea').forEach(e => { e.disabled = true; });
+    if (ps.every(s => s.done)) allDone();
+  }
+  function checkPart(j) {
+    const p = prob.parts[j], st = ps[j]; if (st.done) return;
+    if (p.type === 'self') { $('m' + j).classList.remove('hidden'); $('chk' + j).classList.add('hidden'); $('fb' + j).className = 'fb'; return; }
+    let ok = false, note = '';
+    if (p.type === 'mc') {
+      const sel = document.querySelector(`input[name=ch${j}]:checked`);
+      if (!sel) { setFb(j, 'no', 'Choose an answer first.'); return; }
+      ok = +sel.value === p.answer; if (!ok) sel.closest('label').classList.add('wrong');
+    } else if (p.type === 'num') {
+      const r = checkNum(p, $('n' + j).value);
+      if (r.bad) { setFb(j, 'no', 'Type a number (for example 12.5, 3/8, 12π, or 7√3).'); return; }
+      ok = r.ok; note = r.note || '';
+    }
+    st.tries++;
+    if (st.first === null) st.first = ok;
+    if (ok) { setFb(j, 'ok', (st.tries === 1 ? 'Correct!' : 'Correct on the second try.')); finishPart(j); return; }
+    if (st.tries === 1) { setFb(j, 'no', 'Not quite. ' + (note ? note + ' ' : '') + 'Read the hint and try once more.'); $('pHint').classList.add('show'); $('hintBtn').disabled = true; }
+    else { revealPart(j); if (p.type === 'mc') setFb(j, 'no', `The answer is <b>${'ABCD'[p.answer]}</b>.`); }
+  }
+  function allDone() {
+    $('pSol').classList.add('show'); $('solBtn').disabled = true;
+    if (prob.recorded) return; prob.recorded = true;
+    const bySkill = {};
+    prob.parts.forEach((p, j) => { if (!p.skill) return; bySkill[p.skill] = (bySkill[p.skill] ?? true) && ps[j].first === true; });
+    const allFirst = Object.values(bySkill).every(Boolean);
+    session.n++; if (allFirst) session.ok++;
+    const msgs = [];
+    for (const [id, good] of Object.entries(bySkill)) {
+      const s = D.stats[id] || { a: 0, c: 0 }; s.a++; if (good) s.c++; D.stats[id] = s;
+      if (session.mode !== 'plan') continue;
+      const P = pl(id), before = lvl(id); P.att++;
+      if (good) {
+        P.ok++; P.miss = 0;
+        if (before < 2 && P.ok >= 3) { D.rating[id] = LV[before + 1]; P.ok = 0; msgs.push(['up', `⬆ <b>${skill(id).short}</b> moved up to “${LVNAME[LV[before + 1]]}.”`]); }
+        else if (before === 2 && !P.checked) { P.checked = true; msgs.push(['up', `✓ <b>${skill(id).short}</b> passed the final check.`]); }
+      } else {
+        P.miss++; P.ok = 0;
+        if (P.miss >= 2) { P.miss = 0; P.checked = false; if (before > 0) { D.rating[id] = LV[before - 1]; msgs.push(['down', `⬇ <b>${skill(id).short}</b> moved back to “${LVNAME[LV[before - 1]]}.” That’s OK — keep practicing it.`]); } }
+      }
+      if (!D.rating[id]) D.rating[id] = LV[lvl(id)];
+    }
+    save(); showScore();
+    if (session.mode === 'plan') {
+      $('planBox').innerHTML = progressHTML(session.ch);
+      if (msgs.length) { $('planBanner').className = 'banner ' + (msgs.some(m => m[0] === 'down') ? 'b-down' : 'b-up'); $('planBanner').innerHTML = msgs.map(m => m[1]).join('<br>'); }
+    }
+  }
+  function showScore() { $('pScore').textContent = session.n ? `This session: ${session.ok}/${session.n} right on the first try` : ''; }
+  $('hintBtn').addEventListener('click', () => { $('pHint').classList.add('show'); $('hintBtn').disabled = true; });
+  $('solBtn').addEventListener('click', () => {
+    prob.parts.forEach((p, j) => { if (!ps[j].done) { if (ps[j].first === null) ps[j].first = false; revealPart(j); } });
+    if (ps.every(s => s.done)) allDone();
+  });
+  $('nextBtn').addEventListener('click', () => { next(); $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const back = () => { $('practice').classList.add('hidden'); $('home').classList.remove('hidden'); showTab(curTab); };
+  $('backBtn').addEventListener('click', back); $('doneBack').addEventListener('click', back);
+  renderChapters(); showTab('ican');
+  window.__app = { prob: () => prob, data: () => D, phase, start };
+})();
+
+</script>
+</body>
+</html>
