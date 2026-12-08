@@ -1,158 +1,1006 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AP Statistics &mdash; Math Class Hub</title>
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Stats Unit 2B Reviewer</title>
+<style>
+:root{--navy:#1b2a41;--teal:#2a7f8f;--teal-l:#d9e7ec;--ink:#1d2430;--muted:#5b6675;--line:#d5dbe3;--bg:#f4f6f8;--card:#fff;--good:#1d7a46;--good-l:#e3f4ea;--bad:#b3261e;--bad-l:#fbe7e6;--warn:#a05a00;--warn-l:#fff3df}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .wrap{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;color:#c8d3e0;font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 4px;font-size:1.1rem;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.qbtn{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;cursor:pointer;font:inherit}
+.qbtn:hover,.qbtn:focus-visible{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-l)}
+.qbtn b{display:block;color:var(--navy)}.qbtn span{font-size:.85rem;color:var(--muted)}
+.unit{margin:14px 0 6px;padding:6px 10px;background:var(--teal-l);border-radius:8px;font-weight:700;color:var(--navy)}
+.skill{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #eef1f4}
+.skill .txt{font-size:.95rem}
+.rate{display:flex;gap:4px;flex-wrap:wrap}
+.rb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--muted);white-space:nowrap}
+.rb.r-can[aria-checked=true]{background:var(--good);border-color:var(--good);color:#fff}
+.rb.r-think[aria-checked=true]{background:#c98a00;border-color:#c98a00;color:#fff}
+.rb.r-help[aria-checked=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.go{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem;white-space:nowrap}
+.badge{display:inline-block;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:4px;background:#eef1f4;color:var(--muted);white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;background:var(--teal);color:#fff}
+.btn.sm{padding:6px 14px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.plain{background:#eef1f4;color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.prog{margin:4px 0 12px}.progtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.95rem}
+.pbar{height:12px;background:#e6ebf0;border-radius:999px;overflow:hidden;margin:6px 0}.pbar div{height:100%;background:linear-gradient(90deg,var(--teal),var(--good));border-radius:999px;transition:width .4s}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}.steps span{padding:2px 10px;border-radius:999px;background:#eef1f4;color:var(--muted)}
+.steps span.now{background:var(--navy);color:#fff}.steps span.done{background:var(--good-l);color:var(--good)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.lvl{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.lvh{font-weight:700;margin-bottom:4px}.lvh span{color:var(--muted);font-weight:400}
+.l-help .lvh{color:var(--bad)}.l-think .lvh{color:var(--warn)}.l-can .lvh{color:var(--good)}
+.lvi{display:flex;justify-content:space-between;gap:6px;font-size:.88rem;padding:2px 0}.lvi.empty{color:var(--muted)}
+.dots{letter-spacing:2px;color:var(--teal);white-space:nowrap}.chk{color:var(--good);font-size:.8rem;white-space:nowrap}
+.rules{font-size:.9rem;color:var(--muted);margin:6px 0 0;padding-left:18px}
+#practice .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#practice .title{font-weight:700;color:var(--navy)}
+.score{font-size:.9rem;color:var(--muted)}
+.chip{display:inline-block;background:var(--teal-l);color:var(--navy);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.stem{font-size:1.02rem}
+.fig{display:block;width:100%;max-width:560px;height:auto;margin:10px auto}
+.fig .ax{stroke:#333;stroke-width:1.2}.fig .gr{stroke:#e1e5ea;stroke-width:1}.fig .tk{font-size:12px;text-anchor:middle;fill:#333}.fig .lb{font-size:13px;text-anchor:middle;fill:#222}
+.fig .dt{fill:#1b2a41}.fig .bar{fill:#cfdde3;stroke:#333;stroke-width:1}
+.fig .crv{fill:none;stroke:#1b2a41;stroke-width:2}.fig .shade{fill:#2a7f8f;opacity:.35}
+.tscroll{overflow-x:auto}
+.dt-table{border-collapse:collapse;margin:10px auto;font-size:.95rem}
+.dt-table th,.dt-table td{border:1px solid #9aa6b2;padding:4px 10px;text-align:center}
+.dt-table th{background:#eef3f6}
+.part{border-top:1px solid #eef1f4;margin-top:12px;padding-top:10px}
+.pp{font-weight:600;color:var(--navy)}
+.choices{margin:8px 0}
+.choices label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.choices label:hover{border-color:var(--teal)}
+.choices input{margin-top:4px}
+.choices .L{font-weight:700;color:var(--navy);min-width:20px}
+.choices label.right{border-color:var(--good);background:var(--good-l)}
+.choices label.wrong{border-color:var(--bad);background:var(--bad-l)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.numrow input{font:inherit;padding:8px 12px;border:1px solid #9aa6b2;border-radius:10px;width:180px}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 2px;padding:10px;background:#1f2a33;border-radius:10px;color:#e9f1f5}
+.calc code{font-size:1rem;color:#e9f1f5}
+.ci{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;width:84px;padding:5px 6px;border:2px solid #9aa6b2;border-radius:6px;background:#fff;color:var(--ink)}
+.ci.sel{width:auto}
+.ci.good,.li.good{border-color:var(--good);background:var(--good-l)}.ci.bad,.li.bad{border-color:var(--bad);background:var(--bad-l)}
+.labwrap{position:relative;max-width:560px;margin:4px auto 0}
+.labwrap .fig{margin:0 auto}
+.labrow{position:relative;height:40px;margin-top:-6.5%}
+.li{position:absolute;transform:translateX(-50%);width:12.5%;min-width:44px;font:inherit;font-size:.85rem;padding:4px 2px;text-align:center;border:2px solid #9aa6b2;border-radius:6px}
+.note{font-size:.85rem;color:var(--muted)}
+.prow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.fb{border-radius:10px;padding:6px 12px;display:none;flex:1;min-width:200px}
+.fb.ok{display:block;background:var(--good-l);color:var(--good);font-weight:600}
+.fb.no{display:block;background:var(--bad-l);color:var(--bad)}
+.box2{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:none;background:#fbfcfd}
+.box2.show{display:block}
+.box2 h3{margin:0 0 4px;font-size:.95rem;color:var(--navy)}
+.tech{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tech span{background:#eef3f6;border-radius:8px;padding:4px 10px;font-size:.88rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.banner{display:none}.banner.b-up,.banner.b-down{display:block;margin:10px 0;padding:10px 12px;border-radius:10px}
+.b-up{background:var(--good-l);color:var(--good)}.b-down{background:var(--warn-l);color:var(--warn)}
+.hidden{display:none!important}
+.vids{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.vids ul{margin:4px 0 2px;padding-left:0;list-style:none}.vids li{margin:2px 0}.vids a{color:var(--teal);text-decoration:none}.vids a:hover{text-decoration:underline}
+.foot{color:var(--muted);font-size:.82rem;margin:18px 0 6px;text-align:center}
+.foot a{color:var(--teal)}
+@media (max-width:640px){.skill{grid-template-columns:1fr}.go{justify-self:start}.levels{grid-template-columns:1fr}.numrow input{width:100%}.ci{width:64px}}
+</style>
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="wrap">
-    <div class="brand">Math Class Hub<small>Algebra 2/Trig &middot; Geometry &middot; AP Statistics</small></div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="algebra2-trig.html">Algebra 2/Trig</a>
-      <a href="geometry.html">Geometry</a>
-      <a href="ap-stats.html" class="current">AP Statistics</a>
-      <a href="tools.html">Tools</a>
-      <a href="blog.html">Blog</a>
+<header><div class="wrap">
+  <h1>AP Statistics · Unit 2, Part II Reviewer</h1>
+  <p>Random variables, binomial and normal distributions, and sampling distributions. Every problem has new numbers, a hint, and a worked solution with TI-84 steps.</p>
+</div></header>
+<main>
+  <section id="home">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="ican" aria-selected="true">1. Rate my skills</button>
+      <button class="tab" role="tab" data-tab="plan" aria-selected="false">2. My study plan</button>
+      <button class="tab" role="tab" data-tab="sheet" aria-selected="false">Like review sheet #__</button>
     </div>
-  </div>
-</nav>
+    <div class="panel" id="tab-ican">
+      <h2>How ready am I?</h2>
+      <p class="sub">For each skill, choose <b>I can</b>, <b>I think I can</b>, or <b>I need help</b>. Your ratings are saved on this device and set up your study plan. You can also practice any skill on its own.</p>
+      <div id="skillList"></div>
+      <div class="actions"><button class="btn" id="practiceHelp">Practice my “I need help” skills</button><span class="note" id="rateCount"></span></div>
+    </div>
+    <div class="panel hidden" id="tab-plan">
+      <h2>My study plan</h2>
+      <p class="sub">The plan starts with your “I need help” skills, then your “I think I can” skills, and ends with a final check of every “I can” skill.</p>
+      <ul class="rules">
+        <li>Get <b>3 problems in a row right on the first try</b> and the skill moves up a level.</li>
+        <li><b>2 misses in a row</b> moves the skill down a level.</li>
+        <li>In the final check, each “I can” skill needs one problem right on the first try.</li>
+      </ul>
+      <p class="note" id="planNote"></p>
+      <div id="planProg"></div>
+      <div class="levels" id="planLevels"></div>
+      <div class="actions"><button class="btn" id="planStart">Start my study plan</button><button class="btn plain" id="planReset">Restart the plan</button><button class="btn plain" id="clearAll">Clear all my ratings and progress</button><span class="note" id="planMsg"></span></div>
+    </div>
+    <div class="panel hidden" id="tab-sheet">
+      <h2>More problems like the review sheet</h2>
+      <p class="sub">Pick a review sheet question to get unlimited problems like it. The FRQ choices give multi-part problems.</p>
+      <div class="grid" id="sheetGrid"></div>
+    </div>
+  </section>
 
-<header class="hero" style="padding-bottom: 24px;">
-  <div class="wrap" style="grid-template-columns: 1fr;">
-    <div>
-      <p class="eyebrow">Course page</p>
-      <h1 style="font-size: clamp(1.8rem, 3.4vw, 2.6rem);">AP Statistics</h1>
-      <p class="lede">Interactive tools and activities, organized by unit.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#unit-1">Unit 1</a>
-        <a class="btn" href="#unit-2">Unit 2</a>
-        <a class="btn" href="#review-u1-u2">Units 1&ndash;2 Review</a>
+  <section id="practice" class="hidden">
+    <div class="top">
+      <button class="btn plain" id="backBtn">← Back</button>
+      <div class="title" id="pTitle"></div>
+      <div class="score" id="pScore"></div>
+    </div>
+    <div id="planBox" class="panel hidden" style="margin-bottom:12px"></div>
+    <div class="panel hidden" id="doneBox"><h2>🎉 Study plan complete!</h2><p class="sub">Every skill is at “I can” and passed the final check. You’re ready for the test.</p><button class="btn" id="doneBack">Back to my plan</button></div>
+    <div class="panel" id="card">
+      <div id="pChip"></div>
+      <div class="stem" id="pStem"></div>
+      <div id="pFig"></div>
+      <div id="pParts"></div>
+      <div class="banner" id="planBanner" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn ghost" id="hintBtn">Hint</button>
+        <button class="btn ghost" id="solBtn">Show solution</button>
+        <button class="btn plain" id="nextBtn">Next problem →</button>
       </div>
+      <div class="box2" id="pHint"><h3>Hint</h3><div id="pHintTxt"></div></div>
+      <div class="box2" id="pSol"><h3>Solution</h3><div id="pSolTxt"></div></div>
     </div>
-  </div>
-</header>
+  </section>
+  <p class="foot">Made for the AP Statistics Unit 2, Part II review (TPS 8e). Your ratings and progress are saved only in this browser. Hint videos by <a href="https://mathispower4u.com/statistics.php" target="_blank" rel="noopener">Mathispower4u</a>.</p>
+</main>
+<script>
+/* ===== core: random helpers, stats math, formatting, figures, problem builders ===== */
+const R = {
+  int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  pick: a => a[Math.floor(Math.random() * a.length)],
+  shuffle: a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  sample: (a, k) => R.shuffle(a).slice(0, k),
+  normal: () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); },
+  chance: p => Math.random() < p,
+};
 
-<section id="unit-1">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Unit 1: Exploring One-Variable Data and Collecting Data</h2>
-      <span class="tag">2 tools</span>
-    </div>
-      <h3 style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chalk-blue); margin: 28px 0 12px;">Part II &middot; Collecting Data</h3>
-      <ul class="link-list">
-        <li>
-          <div>
-            <span class="item-title">Investigative Question Checker</span>
-            <span class="item-desc">Check whether a statistical question is a strong investigative question before students collect data.</span>
-          </div>
-          <span class="item-meta">Unit 1</span>
-          <a class="go" href="tools/investigative-question-checker.html">Launch &rarr;</a>
-        </li>
-        <li>
-          <div>
-            <span class="item-title">Superpower Gap Demo</span>
-            <span class="item-desc">Shuffle and deal cards to see how large a gap between two groups chance alone can create, then compare it to an observed gap.</span>
-          </div>
-          <span class="item-meta">1H</span>
-          <a class="go" href="tools/superpower-gap-demo.html">Launch &rarr;</a>
-        </li>
-      </ul>
-  </div>
-</section>
+const S = {
+  sum: a => a.reduce((s, x) => s + x, 0),
+  mean: a => S.sum(a) / a.length,
+  median: a => { const b = a.slice().sort((x, y) => x - y), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; },
+  erf: x => { const t = 1 / (1 + 0.5 * Math.abs(x));
+    const y = 1 - t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? y : -y; },
+  phi: z => 0.5 * (1 + S.erf(z / Math.SQRT2)),
+  ncdf: (a, b, mu, sd) => S.phi((b - mu) / sd) - S.phi((a - mu) / sd),
+  invphi: p => {
+    const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239],
+      b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1],
+      c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
+    const pl = 0.02425; let q, r;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  },
+  choose: (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; },
+  bpdf: (n, p, k) => (k < 0 || k > n) ? 0 : S.choose(n, k) * p ** k * (1 - p) ** (n - k),
+  bcdf: (n, p, k) => { let s = 0; for (let i = 0; i <= Math.min(k, n); i++) s += S.bpdf(n, p, i); return Math.min(1, Math.max(0, s)); },
+  dist: (xs, ps) => { const mu = S.sum(xs.map((x, i) => x * ps[i])); const v = S.sum(xs.map((x, i) => (x - mu) ** 2 * ps[i])); return { mu, sd: Math.sqrt(v), v }; },
+};
 
-<section id="unit-2">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Unit 2: Probability, Random Variables, and Probability Distributions</h2>
-      <span class="tag">6 tools</span>
-    </div>
-      <h3 style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chalk-blue); margin: 28px 0 12px;">Part I &middot; Probability</h3>
-      <ul class="link-list">
-        <li>
-          <div>
-            <span class="item-title">Unit 2 Part I Review Generator</span>
-            <span class="item-desc">Practice questions with fresh numbers every time. Topics the class missed most on the test appear most often. Print a set with its answer key.</span>
-          </div>
-          <span class="item-meta">Review</span>
-          <a class="go" href="tools/unit-2-part-1-review-generator.html">Launch &rarr;</a>
-        </li>
-      </ul>
-      <h3 style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--chalk-blue); margin: 28px 0 12px;">Part II &middot; Random Variables and Probability Distributions</h3>
-      <ul class="link-list">
-        <li>
-          <div>
-            <span class="item-title">Normal Probability Randomizer</span>
-            <span class="item-desc">Mini-whiteboard practice for normal probabilities: sketch first, then labeled calculator input. Random problems with or without context.</span>
-          </div>
-          <span class="item-meta">2G</span>
-          <a class="go" href="tools/normal-probability-randomizer.html">Launch &rarr;</a>
-        </li>
-        <li>
-          <div>
-            <span class="item-title">Penny Population Simulator</span>
-            <span class="item-desc">Simulate the &ldquo;A penny for your thoughts?&rdquo; activity: pick pennies, take samples of any size, and build dotplots of sample means and sample proportions.</span>
-          </div>
-          <span class="item-meta">2H</span>
-          <a class="go" href="tools/penny-population-simulator.html">Launch &rarr;</a>
-        </li>
-        <li>
-          <div>
-            <span class="item-title">Craft Stick Simulator: Student Page</span>
-            <span class="item-desc">Draw a sample from a bag of numbered sticks, then build and test a formula that estimates the number of sticks.</span>
-          </div>
-          <span class="item-meta">2H</span>
-          <a class="go" href="tools/craft-stick-student.html">Launch &rarr;</a>
-        </li>
-        <li>
-          <div>
-            <span class="item-title">Craft Stick Simulator: Teacher View</span>
-            <span class="item-desc">For the projector: build class dotplots of the three estimators, test any formula on many samples, and run the secret-bag prediction.</span>
-          </div>
-          <span class="item-meta">2H</span>
-          <a class="go" href="tools/craft-stick-teacher-view.html">Launch &rarr;</a>
-        </li>
-        <li>
-          <div>
-            <span class="item-title">AP Stats Unit 2B Reviewer</span>
-            <span class="item-desc">Review for random variables, binomial and normal distributions, and sampling distributions. Rate your skills, follow a study plan, and practice with new numbers, hints, and worked solutions with TI-84 steps.</span>
-          </div>
-          <span class="item-meta">Review</span>
-          <a class="go" href="tools/ap-stats-unit-2b-reviewer.html">Launch &rarr;</a>
-        </li>
-      </ul>
-  </div>
-</section>
+const F = {
+  r: (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(v, -0) ? 0 : v).toFixed(d); },
+  g: x => String(Math.round(x * 1e6) / 1e6),
+  pct: (x, d = 0) => (x * 100).toFixed(d) + '%',
+  cap: s => s[0].toUpperCase() + s.slice(1),
+};
 
-<section id="review-u1-u2">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Units 1&ndash;2 Comprehensive Review</h2>
-      <span class="tag">1 tool</span>
-    </div>
-    <ul class="link-list">
-        <li>
-          <div>
-            <span class="item-title">AP Stats Units 1&ndash;2 Reviewer</span>
-            <span class="item-desc">Unlimited practice that matches the comprehensive review sheet. Every problem has new numbers, a hint, and a worked solution. Pick a review sheet question, an &ldquo;I can&rdquo; skill, or your weakest topics.</span>
-          </div>
-          <span class="item-meta">Review</span>
-          <a class="go" href="tools/ap-stats-units-1-2-reviewer.html">Launch &rarr;</a>
-        </li>
-    </ul>
-  </div>
-</section>
+/* ---------- figures (SVG strings) ---------- */
+const FIG = {
+  _ticks(lo, hi, step) { const t = []; for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) t.push(Math.round(v * 1e6) / 1e6); return t; },
+  _axis(x0, x1, y, lo, hi, step, sx, label) {
+    let s = `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" class="ax"/>`;
+    for (const v of FIG._ticks(lo, hi, step)) { const X = sx(v); s += `<line x1="${X}" y1="${y}" x2="${X}" y2="${y + 5}" class="ax"/><text x="${X}" y="${y + 18}" class="tk">${F.g(v)}</text>`; }
+    if (label) s += `<text x="${(x0 + x1) / 2}" y="${y + 36}" class="lb">${label}</text>`;
+    return s;
+  },
+  dotplot(vals, { label = '', lo, hi, tick = 1, unitStep = 1, W = 520, dot = 4.5 } = {}) {
+    const rounded = vals.map(v => Math.round(Math.round(v / unitStep) * unitStep * 1e6) / 1e6);
+    lo = lo ?? Math.min(...rounded); hi = hi ?? Math.max(...rounded);
+    const cnt = new Map(); rounded.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
+    const maxc = Math.max(...cnt.values()), dy = Math.min(2 * dot + 2, 160 / maxc), H = 40 + maxc * dy + 50;
+    const pad = 30, sx = v => pad + (v - lo) / (hi - lo) * (W - 2 * pad), base = H - 52;
+    let s = '';
+    for (const [v, c] of cnt) for (let i = 0; i < c; i++) s += `<circle cx="${sx(v)}" cy="${base - 8 - i * dy}" r="${dot}" class="dt"/>`;
+    s += FIG._axis(pad - 10, W - pad + 10, base, lo, hi, tick, sx, label);
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Dotplot">${s}</svg>`;
+  },
+  probHist(xs, ps, { label = '', W = 420, H = 240 } = {}) {
+    const L = 50, B = H - 46, T = 16, Rr = W - 16, top = Math.ceil((Math.max(...ps) + 0.05) * 10) / 10;
+    const n = xs.length, bw = (Rr - L) / n, sy = p => B - p / top * (B - T);
+    let s = '';
+    for (let p = 0; p <= top + 1e-9; p += 0.1) s += `<line x1="${L}" y1="${sy(p)}" x2="${Rr}" y2="${sy(p)}" class="gr"/><text x="${L - 6}" y="${sy(p) + 4}" class="tk" text-anchor="end">${p.toFixed(1)}</text>`;
+    xs.forEach((x, i) => { s += `<rect x="${L + i * bw}" y="${sy(ps[i])}" width="${bw}" height="${B - sy(ps[i])}" class="bar"/><text x="${L + (i + 0.5) * bw}" y="${B + 16}" class="tk">${x}</text><text x="${L + (i + 0.5) * bw}" y="${sy(ps[i]) - 4}" class="tk">${ps[i].toFixed(2)}</text>`; });
+    s += `<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T}" class="ax"/>`;
+    s += `<text x="${(L + Rr) / 2}" y="${B + 36}" class="lb">${label}</text><text x="14" y="${(B + T) / 2}" class="lb" transform="rotate(-90 14 ${(B + T) / 2})">Probability</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Probability histogram">${s}</svg>`;
+  },
+  // normal curve; labels=false draws blank tick labels (for the fill-in part)
+  normal(mu, sd, { label = '', shade, labels = true, W = 480, H = 170 } = {}) {
+    const L = 20, Rr = W - 20, B = H - 44, lo = mu - 3.6 * sd, hi = mu + 3.6 * sd, sx = v => L + (v - lo) / (hi - lo) * (Rr - L);
+    const pdf = x => Math.exp(-0.5 * ((x - mu) / sd) ** 2), sy = y => B - y * (B - 12);
+    let path = '', sh = '';
+    for (let i = 0; i <= 200; i++) { const x = lo + (hi - lo) * i / 200; path += (i ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + sy(pdf(x)).toFixed(1); }
+    if (shade) { const [a, b] = [Math.max(shade[0], lo), Math.min(shade[1], hi)]; sh = `M${sx(a)} ${B}`;
+      for (let i = 0; i <= 80; i++) { const x = a + (b - a) * i / 80; sh += `L${sx(x).toFixed(1)} ${sy(pdf(x)).toFixed(1)}`; } sh += `L${sx(b)} ${B}Z`; }
+    let s = (shade ? `<path d="${sh}" class="shade"/>` : '') + `<path d="${path}" class="crv"/><line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/>`;
+    for (let k = -3; k <= 3; k++) { const v = mu + k * sd; s += `<line x1="${sx(v)}" y1="${B}" x2="${sx(v)}" y2="${B + 6}" class="ax"/>` + (labels ? `<text x="${sx(v)}" y="${B + 19}" class="tk">${F.g(v)}</text>` : ''); }
+    if (label) s += `<text x="${(L + Rr) / 2}" y="${B + 37}" class="lb">${label}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" class="fig" role="img" aria-label="Normal curve">${s}</svg>`;
+  },
+  table(rows, { firstColHead = true } = {}) {
+    let h = '<div class="tscroll"><table class="dt-table">';
+    rows.forEach((r, i) => { h += '<tr>' + r.map((c, j) => (i === 0 || (firstColHead && j === 0)) ? `<th>${c}</th>` : `<td>${c}</td>`).join('') + '</tr>'; });
+    return h + '</table></div>';
+  },
+};
 
-<footer>
-  <div class="wrap">
-    <span>&copy; 2026 Math Class Hub</span>
-    <a href="index.html">Back to home</a>
-  </div>
-</footer>
+/* ---------- TI-84 step chip ---------- */
+const ti = cmd => `<div class="tech"><span><b>TI-84:</b> <code>${cmd}</code></span></div>`;
 
+/* ---------- part builders ----------
+   A problem is { stem, fig, parts:[...], hint, sol }. Each part has a prompt and one of these types:
+   mc   {choices, answer}
+   num  {answer, tol, isProb, unit}
+   calc {kind:'ncdf', a, b, mu, sd} | {kind:'inv', area, mu, sd} | {kind:'binom', cmd:'pdf'|'cdf'|'1-cdf', n, p, x}
+   lab  {mu, sd}  (fill in the values 1, 2, 3 SD from the mean on a normal curve)                       */
+function mcPart(prompt, correct, distractors, extra = {}) {
+  const uniq = [...new Set([correct, ...distractors.filter(d => d !== correct)])].slice(0, 4);
+  if (uniq.length < 4) throw new Error('MC needs 4 unique options: ' + prompt);
+  const num = s => parseFloat(String(s).replace(/[^\d.\-]/g, ''));
+  const ordered = extra.keepOrder ? uniq : extra.sortNum ? uniq.slice().sort((a, b) => num(a) - num(b)) : R.shuffle(uniq);
+  return { type: 'mc', prompt, choices: ordered, answer: ordered.indexOf(correct), ...extra };
+}
+function numPart(prompt, answer, tol, extra = {}) {
+  if (!isFinite(answer)) throw new Error('bad numeric answer: ' + prompt);
+  return { type: 'num', prompt, answer, tol, ...extra };
+}
+function calcPart(prompt, spec) { return { type: 'calc', prompt, ...spec }; }
+function labPart(prompt, mu, sd) { return { type: 'lab', prompt, mu, sd }; }
+function one(part, extra) { const p = { ...part, prompt: '' }; return { stem: part.prompt, parts: [p], ...extra }; }
+
+/* value of a calculator spec */
+function calcValue(c) {
+  if (c.kind === 'ncdf') return S.ncdf(c.a, c.b, c.mu, c.sd);
+  if (c.kind === 'inv') return c.mu + S.invphi(c.area) * c.sd;
+  if (c.kind === 'binom') return c.cmd === 'pdf' ? S.bpdf(c.n, c.p, c.x) : c.cmd === 'cdf' ? S.bcdf(c.n, c.p, c.x) : 1 - S.bcdf(c.n, c.p, c.x);
+}
+function calcText(c) {
+  const b = v => v === -Infinity ? '−1E99' : v === Infinity ? '1E99' : F.g(v);
+  if (c.kind === 'ncdf') return `normalcdf(${b(c.a)}, ${b(c.b)}, ${F.g(c.mu)}, ${F.g(c.sd)})`;
+  if (c.kind === 'inv') return `invNorm(${F.g(c.area)}, ${F.g(c.mu)}, ${F.g(c.sd)})`;
+  const cmd = c.cmd === 'pdf' ? 'binompdf' : c.cmd === 'cdf' ? 'binomcdf' : '1 − binomcdf';
+  return `${cmd}(${c.n}, ${F.g(c.p)}, ${c.x})`;
+}
+
+function parseAnswer(s) {
+  s = String(s).trim().replace(/,/g, '').replace(/[−–]/g, '-').replace(/^\$/, '').replace(/^\+/, '');
+  if (!s) return NaN;
+  if (/^-?1?e99$/i.test(s)) return s.startsWith('-') ? -1e99 : 1e99;
+  let pct = false; if (s.endsWith('%')) { pct = true; s = s.slice(0, -1); }
+  let v;
+  if (/^-?\d*\.?\d+\s*\/\s*-?\d*\.?\d+$/.test(s)) { const [a, b] = s.split('/').map(Number); v = a / b; }
+  else if (/^-?\d*\.?\d+(e-?\d+)?$/i.test(s)) v = Number(s);
+  else return NaN;
+  return pct ? v / 100 : v;
+}
+function checkNum(part, input) {
+  const v = parseAnswer(input);
+  if (isNaN(v)) return { ok: false, bad: true };
+  if (Math.abs(v - part.answer) <= part.tol) return { ok: true };
+  if (part.isProb && Math.abs(v / 100 - part.answer) <= part.tol) return { ok: true, note: 'Tip: write probabilities as decimals between 0 and 1.' };
+  return { ok: false };
+}
+/* check calculator fields: returns {ok, wrong:[field names], msg} */
+function checkCalc(c, vals) {
+  const near = (v, t, tol) => Math.abs(v - t) <= tol;
+  const wrong = [], msgs = [];
+  const P = k => parseAnswer(vals[k]);
+  if (Object.values(vals).some(v => String(v ?? '').trim() === '')) return { ok: false, empty: true };
+  if (c.kind === 'ncdf') {
+    const lo = P('lower'), hi = P('upper');
+    const okLo = c.a === -Infinity ? lo <= c.mu - 4 * c.sd : near(lo, c.a, 1e-6 + Math.abs(c.a) * 1e-9);
+    const okHi = c.b === Infinity ? hi >= c.mu + 4 * c.sd : near(hi, c.b, 1e-6 + Math.abs(c.b) * 1e-9);
+    if (!okLo) { wrong.push('lower'); msgs.push(c.a === -Infinity ? 'For “less than,” the lower bound should be a very small number such as −1E99.' : 'Check the lower bound.'); }
+    if (!okHi) { wrong.push('upper'); msgs.push(c.b === Infinity ? 'For “greater than,” the upper bound should be a very large number such as 1E99.' : 'Check the upper bound.'); }
+    if (!near(P('mu'), c.mu, 1e-9)) { wrong.push('mu'); msgs.push('Check μ (the mean).'); }
+    if (!near(P('sd'), c.sd, 1e-9)) { wrong.push('sd'); msgs.push('Check σ (the standard deviation).'); }
+  } else if (c.kind === 'inv') {
+    const a = P('area');
+    if (!near(a, c.area, 0.00051)) { wrong.push('area'); msgs.push(near(a, 1 - c.area, 0.00051) ? 'invNorm needs the area to the LEFT of the value. Use 1 minus that area.' : 'Check the area (it is the area to the left of the value).'); }
+    if (!near(P('mu'), c.mu, 1e-9)) { wrong.push('mu'); msgs.push(c.mu === 0 ? 'To find a z-score, use μ = 0.' : 'Check μ (the mean).'); }
+    if (!near(P('sd'), c.sd, 1e-9)) { wrong.push('sd'); msgs.push(c.sd === 1 ? 'To find a z-score, use σ = 1.' : 'Check σ (the standard deviation).'); }
+  } else {
+    if (vals.cmd !== c.cmd) { wrong.push('cmd'); msgs.push(c.cmd === 'pdf' ? 'For “exactly,” use binompdf.' : c.cmd === 'cdf' ? 'binomcdf gives P(X ≤ x). Is this an “at most” type of question?' : 'For “at least” or “more than,” use 1 − binomcdf.'); }
+    if (!near(P('n'), c.n, 1e-9)) { wrong.push('n'); msgs.push('Check n, the number of trials.'); }
+    if (!near(P('p'), c.p, 1e-9)) { wrong.push('p'); msgs.push('Check p, the probability of success (as a decimal).'); }
+    if (!near(P('x'), c.x, 1e-9)) { wrong.push('x'); msgs.push(c.cmd === '1-cdf' ? 'Check x. For P(X ≥ k), use 1 − binomcdf(n, p, k − 1).' : c.cmd === 'cdf' ? 'Check x. For P(X < k), use binomcdf(n, p, k − 1).' : 'Check x.'); }
+  }
+  return { ok: !wrong.length, wrong, msg: msgs.join(' ') };
+}
+
+/* ===================== content: skills, review-sheet map, videos, generators ===================== */
+const SECTIONS = [{ id: '2E', name: '2E · Discrete random variables' }, { id: '2F', name: '2F · Binomial distributions' },
+  { id: '2G', name: '2G · Normal distributions' }, { id: '2H', name: '2H · Estimators and sampling distributions' }];
+const SKILLS = [
+  { id: 's1', sec: '2E', short: 'Discrete probabilities', text: 'I can calculate probabilities involving a discrete random variable (including a missing probability).' },
+  { id: 's2', sec: '2E', short: 'Mean of a random variable', text: 'I can calculate and interpret the mean (expected value) of a discrete random variable.' },
+  { id: 's3', sec: '2E', short: 'SD of a random variable', text: 'I can calculate and interpret the standard deviation of a discrete random variable.' },
+  { id: 's4', sec: '2F', short: 'Is it binomial?', text: 'I can determine whether a random variable has a binomial distribution.' },
+  { id: 's5', sec: '2F', short: 'Binomial probabilities', text: 'I can calculate probabilities involving a binomial random variable.' },
+  { id: 's6', sec: '2F', short: 'Binomial mean and SD', text: 'I can calculate and interpret the mean and standard deviation of a binomial distribution.' },
+  { id: 's7', sec: '2G', short: 'Empirical rule', text: 'I can label a normal curve and use the empirical rule to estimate an area.' },
+  { id: 's8', sec: '2G', short: 'Normal probabilities', text: 'I can define a normal random variable, state its distribution, and calculate a probability.' },
+  { id: 's9', sec: '2G', short: 'Boundary values', text: 'I can find the boundary value that corresponds to a given area (percentile) in a normal distribution.' },
+  { id: 's10', sec: '2G', short: 'Find μ or σ', text: 'I can find the mean or standard deviation of a normal distribution from a boundary value and an area.' },
+  { id: 's11', sec: '2H', short: 'Point estimates', text: 'I can identify a point estimator and calculate a point estimate.' },
+  { id: 's12', sec: '2H', short: 'Evaluating a claim', text: 'I can use a sampling distribution (simulated or binomial) to decide whether data give convincing evidence against a claim.' },
+  { id: 's13', sec: '2H', short: 'Unbiased estimators', text: 'I can determine whether a statistic is an unbiased estimator and describe how sample size affects variability.' },
+];
+// review sheet question -> generator keys (skill id or skill:variant or FRQ generator)
+const SHEET = {
+  'MC 1': 's1', 'MC 2': 's2:calc', 'MC 3': 's2:interp', 'MC 4': 's3:calc', 'MC 5': 's3:interp', 'MC 6': 's4', 'MC 7': 's5', 'MC 8': 's6',
+  'MC 9': 's7', 'MC 10': 's9', 'MC 11': 's10', 'MC 12': 's11', 'MC 13': 's12:sim', 'FRQ 1': 'f1', 'FRQ 2': 'f2', 'FRQ 3': 'f3', 'FRQ 4': 'f4' };
+const SHEET_TOPIC = {
+  'MC 1': 'Probability from a table', 'MC 2': 'Expected value', 'MC 3': 'Interpret the mean', 'MC 4': 'SD of a random variable', 'MC 5': 'Interpret the SD',
+  'MC 6': 'Is it binomial?', 'MC 7': 'Binomial probability', 'MC 8': 'Binomial mean and SD', 'MC 9': 'Empirical rule', 'MC 10': 'Boundary value',
+  'MC 11': 'Find μ or σ', 'MC 12': 'Point estimate', 'MC 13': 'Simulated sampling distribution',
+  'FRQ 1': 'Normal probability (multi-part)', 'FRQ 2': 'Binomial (multi-part)', 'FRQ 3': 'Unbiased estimators (multi-part)', 'FRQ 4': 'Discrete random variable (multi-part)' };
+const SHEET_SKILLS = { f1: ['s8', 's9'], f2: ['s4', 's5', 's6', 's12'], f3: ['s13'], f4: ['s1', 's2', 's3'] };
+const YT = id => 'https://youtu.be/' + id;
+const VIDEOS = {
+  s1: [{ t: 'Find a Missing Probability of a Probability Distribution Table', u: YT('rpt9Y70vjGI') }, { t: 'Notation and Probabilities of a Discrete Random Variable Distribution Table', u: YT('BJf9Awa1qYk') }],
+  s2: [{ t: 'Find the Expected Value (Mean) for a Discrete Random Variable Prob Dist - Full Table', u: YT('9OsOc6-fWFA') }, { t: 'Expected Value', u: YT('Df7gUTxzCaA') }],
+  s3: [{ t: 'Expected Value of a Discrete Probability Distribution', u: YT('5zwZNP1tLAQ') }, { t: 'Discrete Probability Distribution', u: YT('VlMn5wkw8Xc') }],
+  s4: [{ t: 'Determine Binomial Probabilities Using Formulas: P(x=k)', u: YT('Ys8P9eCIgIk') }],
+  s5: [{ t: 'Determine Binomial Probabilities Using the TI-84: P(x=k), P(x<=k), P(x>=k)', u: YT('FpNxHOqC6bU') }],
+  s6: [{ t: 'Find the Mean and Standard Deviation of a Binomial Distribution', u: YT('qL3EClCI2jY') }],
+  s7: [{ t: 'Complete a Normal Distribution Graph Given Mean and Standard Deviation', u: YT('vnoVvsgH5mA') }, { t: 'Normal Distribution and Empirical Rule', u: YT('qG3TY_U-1Gs') }],
+  s8: [{ t: 'Normal Distribution: Find Percent Between, Greater Than, Less Than (TI-84)', u: YT('1rGtMLRUTGY') }, { t: 'Ex 2: Find a Probability Given a Data Value - P(x>n) TI84', u: YT('WFggdAJgniY') }],
+  s9: [{ t: 'Ex 1: Find a Data Value Given a Probability Involving a Normal Distribution - TI84', u: YT('gdO15dxWONI') }, { t: 'Ex 2: Find a Data Value Given a Probability - TI84', u: YT('3nb6E1M-bH8') }],
+  s10: [{ t: 'Normal Distribution: Find a Z Score and a Data Value (General)', u: YT('NDX9J8M-yR0') }, { t: 'Ex 1: Find a Z-score Given the Probability of Z Being Less Than a Given Value', u: YT('FVUfyNYLEbY') }],
+};
+
+/* ---------- shared context pools ---------- */
+const DISC = [
+  { v: 'the number of times a randomly selected student eats in the cafeteria in a week', S: 'C', x0: 0, who: 'students', avg: 'number of cafeteria meals per week' },
+  { v: 'the number of people in a randomly selected car at a drive-through', S: 'P', x0: 1, who: 'cars', avg: 'number of people per car' },
+  { v: 'the number of video games owned by a randomly selected teenager', S: 'V', x0: 0, who: 'teenagers', avg: 'number of video games per teenager' },
+  { v: 'the number of goals scored by a soccer team in a randomly selected game', S: 'G', x0: 0, who: 'games', avg: 'number of goals per game' },
+  { v: 'the number of books a randomly selected student reads over the summer', S: 'B', x0: 0, who: 'students', avg: 'number of books per student' },
+  { v: 'the number of toppings on a randomly selected pizza', S: 'T', x0: 0, who: 'pizzas', avg: 'number of toppings per pizza' },
+  { v: 'the number of rooms cleaned per hour by a randomly selected hotel worker', S: 'H', x0: 1, who: 'workers', avg: 'number of rooms per hour' }];
+function discrete() {
+  const c = R.pick(DISC);
+  for (;;) {
+    const xs = [0, 1, 2, 3, 4].map(x => x + c.x0), raw = xs.map(() => R.int(2, 9)), s = S.sum(raw);
+    const ps = raw.map(r => Math.round(r / s * 100) / 100); ps[R.int(0, 4)] += Math.round((1 - S.sum(ps)) * 100) / 100;
+    const qs = ps.map(p => Math.round(p * 100) / 100);
+    if (qs.every(p => p >= 0.03) && Math.abs(S.sum(qs) - 1) < 1e-9) return { ...c, xs, ps: qs };
+  }
+}
+const distTable = (D, hide = -1) => FIG.table([[D.S === 'P' ? 'Value' : 'Value', ...D.xs], ['Probability', ...D.ps.map((p, i) => i === hide ? '???' : p.toFixed(2))]]);
+const NORM = [
+  { w: 'weights of bags of tortilla chips', v: 'the weight of a randomly selected bag', S: 'W', u: 'grams', mu: () => R.int(440, 460), sd: () => R.pick([4, 5, 6, 8]) },
+  { w: 'heights of adult women in a city', v: 'the height of a randomly selected woman', S: 'H', u: 'inches', mu: () => R.int(63, 66), sd: () => R.pick([2.5, 2.8, 3]) },
+  { w: 'times to finish a 5K race', v: 'the finish time of a randomly selected runner', S: 'T', u: 'minutes', mu: () => R.int(24, 32), sd: () => R.pick([3, 3.5, 4]) },
+  { w: 'scores on a standardized test', v: 'the score of a randomly selected student', S: 'X', u: 'points', mu: () => R.int(48, 52) * 10, sd: () => R.pick([80, 90, 100]) },
+  { w: 'lengths of trout in a lake', v: 'the length of a randomly selected trout', S: 'L', u: 'cm', mu: () => R.int(30, 40), sd: () => R.pick([4, 5, 6]) },
+  { w: 'lengths of songs on a playlist', v: 'the length of a randomly selected song', S: 'S', u: 'seconds', mu: () => R.int(19, 24) * 10, sd: () => R.pick([20, 25, 30]) },
+  { w: 'amounts of soda dispensed into cups by a machine', v: 'the amount in a randomly selected cup', S: 'A', u: 'ounces', mu: () => R.int(155, 165) / 10, sd: () => R.pick([0.3, 0.4, 0.5]) },
+  { w: 'daily high temperatures in July in a city', v: 'the high temperature on a randomly selected July day', S: 'D', u: '°F', mu: () => R.int(88, 96), sd: () => R.pick([3, 4, 5]) }];
+const normCtx = () => { const c = R.pick(NORM); return { ...c, mu: c.mu(), sd: c.sd() }; };
+const BIN = [
+  { pop: 'adults in a large city are left-handed', who: 'adults', did: 'are left-handed' },
+  { pop: 'customers at a large store use a coupon', who: 'customers', did: 'use a coupon' },
+  { pop: 'students at a large school ride the bus', who: 'students', did: 'ride the bus' },
+  { pop: 'seeds of a certain type sprout', who: 'seeds', did: 'sprout' },
+  { pop: 'flights on a certain airline arrive on time', who: 'flights', did: 'arrive on time' },
+  { pop: 'packages from a delivery company arrive damaged', who: 'packages', did: 'arrive damaged' },
+  { pop: 'adults in a state have a pet dog', who: 'adults', did: 'have a pet dog' }];
+const bin = () => { const c = R.pick(BIN); const p = R.pick([0.08, 0.12, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.55, 0.6, 0.7, 0.75, 0.8, 0.9]); const n = R.int(8, 20); return { ...c, p, n }; };
+
+/* binomial event: returns {sym, words, cmd, x, val} */
+function binEvent(n, p, k, type) {
+  const T = {
+    eq: { sym: `P(X = ${k})`, words: `exactly ${k}`, cmd: 'pdf', x: k },
+    le: { sym: `P(X ≤ ${k})`, words: `at most ${k}`, cmd: 'cdf', x: k },
+    lt: { sym: `P(X < ${k})`, words: `fewer than ${k}`, cmd: 'cdf', x: k - 1 },
+    ge: { sym: `P(X ≥ ${k})`, words: `at least ${k}`, cmd: '1-cdf', x: k - 1 },
+    gt: { sym: `P(X > ${k})`, words: `more than ${k}`, cmd: '1-cdf', x: k } }[type];
+  return { ...T, val: calcValue({ kind: 'binom', cmd: T.cmd, n, p, x: T.x }) };
+}
+
+const G = {};
+
+/* ---------------- 2E ---------------- */
+G.s1 = () => {
+  const D = discrete(), v = R.int(0, 2), m = R.int(0, 4), k = D.xs[R.int(1, 3)];
+  const ops = { ge: ['≥', x => x >= k, `at least ${k}`], gt: ['>', x => x > k, `more than ${k}`], le: ['≤', x => x <= k, `at most ${k}`], lt: ['<', x => x < k, `fewer than ${k}`] };
+  const [sym, f, words] = ops[R.pick(Object.keys(ops))];
+  const val = S.sum(D.ps.filter((_, i) => f(D.xs[i])));
+  const hint = 'All the probabilities in a distribution add to 1. For an event, list the values of X that fit (watch whether the boundary value is included) and add their probabilities.';
+  if (v === 0) return one(numPart(`Let ${D.S} = ${D.v}. The table shows the probability distribution of ${D.S}. Find the missing probability.`, D.ps[m], 0.001, { isProb: true }),
+    { fig: distTable(D, m), hint, sol: `<p>1 − (${D.ps.filter((_, i) => i !== m).map(p => p.toFixed(2)).join(' + ')}) = <b>${D.ps[m].toFixed(2)}</b></p>` });
+  const hide = v === 2 ? m : -1;
+  const parts = [];
+  if (v === 2) parts.push(numPart('(a) Find the missing probability.', D.ps[m], 0.001, { isProb: true }));
+  parts.push(numPart(`${v === 2 ? '(b) ' : ''}Find P(${D.S} ${sym} ${k}), the probability that the value is ${words}.`, val, 0.0011, { isProb: true }));
+  return { stem: `Let ${D.S} = ${D.v}. The table shows the probability distribution of ${D.S}.`, fig: distTable(D, hide), parts, hint,
+    sol: (v === 2 ? `<p>Missing: 1 − (${D.ps.filter((_, i) => i !== m).map(p => p.toFixed(2)).join(' + ')}) = ${D.ps[m].toFixed(2)}.</p>` : '') +
+      `<p>P(${D.S} ${sym} ${k}) = ${D.xs.map((x, i) => ({ x, p: D.ps[i] })).filter(o => f(o.x)).map(o => o.p.toFixed(2)).join(' + ')} = <b>${F.r(val, 2)}</b></p>` };
+};
+G.s2 = (variant) => {
+  const D = discrete(), { mu } = S.dist(D.xs, D.ps), v = variant || R.pick(['calc', 'calc', 'interp']);
+  const fig = R.chance(0.5) ? distTable(D) : FIG.probHist(D.xs, D.ps, { label: D.S });
+  const sol = `<p>E(${D.S}) = ${D.xs.map((x, i) => `${x}(${D.ps[i].toFixed(2)})`).join(' + ')} = <b>${F.r(mu, 2)}</b></p>${ti(`L1 = values, L2 = probabilities; 1-Var Stats L1, L2 (read x̄)`)}`;
+  if (v === 'calc') return one(numPart(`Let ${D.S} = ${D.v}. The probability distribution of ${D.S} is shown. Find the expected value (mean) of ${D.S}.`, mu, 0.006),
+    { fig, hint: `E(${D.S}) = Σ x·P(x): multiply each value by its probability and add the products.`, sol });
+  const m = F.r(mu, 2);
+  return one(mcPart(`Let ${D.S} = ${D.v}. The mean of ${D.S} is μ = ${m}. Which is the best interpretation of this value?`,
+    `If many, many ${D.who} were randomly selected, the average ${D.avg} would be about ${m}.`,
+    [`Most ${D.who} have about ${m}.`, `The ${D.avg} typically varies by about ${m} from the mean.`, `In any 100 ${D.who}, the total will be exactly ${F.g(100 * +m)}.`]),
+    { fig, hint: 'The expected value is a long-run average over many, many repetitions of the random process.', sol: `<p>The mean of a random variable is its long-run average: if many, many ${D.who} were randomly selected, the average ${D.avg} would be about ${m}.</p>` });
+};
+G.s3 = (variant) => {
+  const D = discrete(), { mu, sd, v: vr } = S.dist(D.xs, D.ps), v = variant || R.pick(['calc', 'calc', 'interp']);
+  const fig = R.chance(0.5) ? distTable(D) : FIG.probHist(D.xs, D.ps, { label: D.S });
+  if (v === 'calc') return one(numPart(`Let ${D.S} = ${D.v}. The probability distribution of ${D.S} is shown, and its mean is μ = ${F.r(mu, 2)}. Find the standard deviation of ${D.S}.`, sd, 0.011),
+    { fig, hint: 'σ = √[Σ (x − μ)²·P(x)]: square each distance from the mean, multiply by its probability, add, then take the square root. On the TI-84, 1-Var Stats with the probabilities as frequencies gives σx.',
+      sol: `<p>σ² = ${D.xs.map((x, i) => `(${x} − ${F.r(mu, 2)})²(${D.ps[i].toFixed(2)})`).join(' + ')} = ${F.r(vr, 4)}</p><p>σ = √${F.r(vr, 4)} = <b>${F.r(sd, 2)}</b></p>${ti('L1 = values, L2 = probabilities; 1-Var Stats L1, L2 (read σx)')}` });
+  const s = F.r(sd, 2);
+  return one(mcPart(`Let ${D.S} = ${D.v}. Its mean is μ = ${F.r(mu, 2)} and its standard deviation is σ = ${s}. Which is the best interpretation of σ?`,
+    `If many, many ${D.who} were randomly selected, the values of ${D.S} would typically vary by about ${s} from the mean of ${F.r(mu, 2)}.`,
+    [`If many, many ${D.who} were randomly selected, the average value of ${D.S} would be about ${s}.`, `Every value of ${D.S} is within ${s} of the mean.`, `A typical value of ${D.S} is about ${s}.`]),
+    { fig, hint: 'The standard deviation measures the typical distance of the values from the mean, in the long run.', sol: `<p>σ = ${s} is the typical distance between the values of ${D.S} and the mean (${F.r(mu, 2)}) over many, many repetitions.</p>` });
+};
+
+/* ---------------- 2F ---------------- */
+G.s4 = () => {
+  const N = R.int(10, 30), k = R.int(4, 8), p = R.pick([0.2, 0.3, 0.4, 0.6]);
+  const S4 = [
+    [`Roll a fair six-sided die ${N} times and count the number of times it shows a 5 or a 6.`, 'Yes, it is binomial.', 'Binary (5 or 6, or not), independent rolls, fixed n = ' + N + ', same p = 1/3.'],
+    [`Spin a spinner with 4 equal sections (one green) ${N} times and count the number of times it lands on green.`, 'Yes, it is binomial.', `Binary, independent spins, fixed n = ${N}, same p = 0.25.`],
+    [`Randomly select ${k * 3} adults from a large city, where ${F.pct(p)} have a library card, and count how many have a library card.`, 'Yes, it is binomial.', `Binary, fixed n = ${k * 3}, same p = ${p}. Sampling without replacement is fine because ${k * 3} is less than 10% of a large city.`],
+    [`Randomly select ${k} students without replacement from a class of ${k * 3}, and count how many are wearing glasses.`, 'No, because the trials are not independent.', `${k} is more than 10% of ${k * 3}, so sampling without replacement makes the trials dependent.`],
+    [`Draw ${k} cards without replacement from a standard 52-card deck and count the hearts.`, 'No, because the trials are not independent.', `${k} cards is about ${Math.round(k / 52 * 100)}% of the deck (more than 10%), so the probability of a heart changes from draw to draw.`],
+    [`Roll a die until it shows a 6, and count the number of rolls.`, 'No, because there is not a fixed number of trials.', 'You keep rolling until a 6 appears, so the number of trials is not fixed.'],
+    [`A basketball player shoots free throws until she misses, and you count the number of shots.`, 'No, because there is not a fixed number of trials.', 'The number of shots is not fixed in advance.'],
+    [`Roll a die ${N} times and record the sum of the numbers rolled.`, 'No, because it does not count successes in binary trials.', 'The sum of the rolls is not a count of successes.'],
+    [`Record the high temperature each day for ${N} days and count the number of days over 90°F.`, 'No, because the trials are not independent.', 'Temperatures on consecutive days are related, so the days are not independent trials (and the probability is not the same each day).']];
+  const [d, ans, why] = R.pick(S4);
+  const all = ['Yes, it is binomial.', 'No, because the trials are not independent.', 'No, because there is not a fixed number of trials.', 'No, because it does not count successes in binary trials.'];
+  return one(mcPart(`${d} Is this a binomial setting?`, ans, all.filter(a => a !== ans), { keepOrder: true }),
+    { hint: 'Check BINS: <b>B</b>inary outcomes, <b>I</b>ndependent trials (10% condition when sampling without replacement), fixed <b>N</b>umber of trials, <b>S</b>ame probability of success.', sol: `<p><b>${ans}</b> ${why}</p>` });
+};
+G.s5 = () => {
+  for (;;) {
+    const B = bin(), mean = B.n * B.p, k = R.int(Math.max(1, Math.round(mean) - 3), Math.min(B.n - 1, Math.round(mean) + 3));
+    const E = binEvent(B.n, B.p, k, R.pick(['eq', 'le', 'lt', 'ge', 'gt']));
+    if (E.val < 0.0005 || E.val > 0.9995) continue;
+    return { stem: `Suppose ${F.pct(B.p)} of ${B.pop}. In a random sample of ${B.n} ${B.who}, let X = the number who ${B.did}. Find the probability that ${E.words} of them ${B.did}.`,
+      parts: [calcPart(`(a) Choose the TI-84 command and fill in the values you would use to find ${E.sym}.`, { kind: 'binom', cmd: E.cmd, n: B.n, p: B.p, x: E.x }),
+               numPart(`(b) ${E.sym} = ?`, E.val, 0.0006, { isProb: true })],
+      hint: 'binompdf(n, p, x) gives P(X = x). binomcdf(n, p, x) gives P(X ≤ x). For “at least k,” use 1 − binomcdf(n, p, k − 1). For “fewer than k,” use binomcdf(n, p, k − 1).',
+      sol: `<p>X is binomial with n = ${B.n} and p = ${B.p}. ${E.sym} = <b>${F.r(E.val, 4)}</b></p>${ti(calcText({ kind: 'binom', cmd: E.cmd, n: B.n, p: B.p, x: E.x }))}` };
+  }
+};
+G.s6 = () => {
+  const B = bin(), mu = B.n * B.p, sd = Math.sqrt(B.n * B.p * (1 - B.p)), askSD = R.chance(0.5);
+  const interp = askSD
+    ? mcPart(`(c) Which is the best interpretation of the standard deviation?`, `If many, many random samples of ${B.n} ${B.who} were taken, the number who ${B.did} would typically vary by about ${F.r(sd, 2)} from the mean of ${F.g(mu)}.`,
+        [`The number who ${B.did} is always within ${F.r(sd, 2)} of ${F.g(mu)}.`, `If many, many samples were taken, the average number who ${B.did} would be about ${F.r(sd, 2)}.`, `About ${F.r(sd, 2)} of the ${B.who} in a sample ${B.did}.`])
+    : mcPart(`(c) Which is the best interpretation of the mean?`, `If many, many random samples of ${B.n} ${B.who} were taken, the average number who ${B.did} would be about ${F.g(mu)}.`,
+        [`Every sample of ${B.n} ${B.who} will have exactly ${F.g(mu)} who ${B.did}.`, `The number who ${B.did} typically varies by about ${F.g(mu)} from the mean.`, `The most likely number who ${B.did} is always ${F.g(mu)}.`]);
+  return { stem: `Suppose ${F.pct(B.p)} of ${B.pop}. In a random sample of ${B.n} ${B.who}, let X = the number who ${B.did}.`,
+    parts: [numPart('(a) Find the mean of X.', mu, 0.006), numPart('(b) Find the standard deviation of X.', sd, 0.011), interp],
+    hint: 'For a binomial random variable, μ = np and σ = √[np(1 − p)].',
+    sol: `<p>μ = np = ${B.n}(${B.p}) = <b>${F.g(mu)}</b>. σ = √[${B.n}(${B.p})(${F.g(1 - B.p)})] = <b>${F.r(sd, 2)}</b>.</p><p>${interp.choices[interp.answer]}</p>` };
+};
+
+/* ---------------- 2G ---------------- */
+G.s7 = () => {
+  const c = normCtx();
+  const pairs = [[-1, 1, '68%'], [-2, 2, '95%'], [-3, 3, '99.7%'], [-1, 2, '81.5%'], [-2, 1, '81.5%'], [0, 2, '47.5%'], [0, 1, '34%'], [1, 2, '13.5%'], [-1, 0, '34%'],
+    [2, 99, '2.5%'], [-99, -1, '16%'], [1, 99, '16%'], [-99, 1, '84%'], [-2, 99, '97.5%'], [-99, -2, '2.5%'], [-99, 0, '50%']];
+  const [a, b, ans] = R.pick(pairs), x = k => F.g(c.mu + k * c.sd);
+  const q = a === -99 ? `less than ${x(b)}` : b === 99 ? `greater than ${x(a)}` : `between ${x(a)} and ${x(b)}`;
+  const pool = ['68%', '95%', '99.7%', '81.5%', '47.5%', '34%', '2.5%', '16%', '13.5%', '84%', '97.5%', '50%'].filter(s => s !== ans);
+  return { stem: `The ${c.w} are approximately normally distributed with mean ${F.g(c.mu)} ${c.u} and standard deviation ${F.g(c.sd)} ${c.u}.`,
+    parts: [labPart('(a) Fill in the values that are 1, 2, and 3 standard deviations from the mean.', c.mu, c.sd),
+            mcPart(`(b) Using the empirical rule, about what percent of the ${c.w} are ${q} ${c.u}?`, ans, R.sample(pool, 3), { sortNum: true })],
+    hint: 'The middle tick is the mean. Add or subtract one standard deviation for each tick. Between neighboring ticks: 34%, 13.5%, 2.35%, and 0.15% on each side of the mean.',
+    sol: `<p>Ticks: ${[-3, -2, -1, 0, 1, 2, 3].map(x).join(', ')}.</p><p>Convert the values to SDs from the mean and add the empirical-rule pieces: <b>${ans}</b>.</p>${FIG.normal(c.mu, c.sd, { label: c.u, shade: [a === -99 ? -1e9 : c.mu + a * c.sd, b === 99 ? 1e9 : c.mu + b * c.sd] })}` };
+};
+function normalProb(c) {
+  const t = R.pick(['lt', 'gt', 'bt']), r1 = v => Math.round(v * 10) / 10;
+  const x1 = r1(c.mu + R.int(-22, 8) / 10 * c.sd), x2 = r1(x1 + R.int(6, 24) / 10 * c.sd);
+  if (t === 'lt') return { a: -Infinity, b: x1, sym: `P(${c.S} < ${F.g(x1)})`, words: `less than ${F.g(x1)}` };
+  if (t === 'gt') return { a: x2, b: Infinity, sym: `P(${c.S} > ${F.g(x2)})`, words: `greater than ${F.g(x2)}` };
+  return { a: x1, b: x2, sym: `P(${F.g(x1)} < ${c.S} < ${F.g(x2)})`, words: `between ${F.g(x1)} and ${F.g(x2)}` };
+}
+G.s8 = () => {
+  const c = normCtx(), E = normalProb(c), spec = { kind: 'ncdf', a: E.a, b: E.b, mu: c.mu, sd: c.sd }, val = calcValue(spec);
+  if (val < 0.001 || val > 0.999) return G.s8();
+  const good = `${c.S} = ${c.v} (in ${c.u}). ${c.S} is approximately normal with μ = ${F.g(c.mu)} and σ = ${F.g(c.sd)}. We want ${E.sym}.`;
+  const wrongSym = E.a === -Infinity ? E.sym.replace('<', '>') : E.b === Infinity ? E.sym.replace('>', '<') : `P(${c.S} < ${F.g(E.b)})`;
+  return { stem: `The ${c.w} are approximately normally distributed with mean ${F.g(c.mu)} ${c.u} and standard deviation ${F.g(c.sd)} ${c.u}. Find the probability that ${c.v} is ${E.words} ${c.u}.`,
+    parts: [mcPart('(a) Which statement correctly defines the random variable, states its distribution, and identifies the values of interest?', good,
+      [`${c.S} = ${c.v} (in ${c.u}). ${c.S} is approximately normal with μ = ${F.g(c.mu)} and σ = ${F.g(c.sd)}. We want ${wrongSym}.`,
+       `${c.S} = ${c.v} (in ${c.u}). ${c.S} is approximately normal with μ = ${F.g(c.sd)} and σ = ${F.g(c.mu)}. We want ${E.sym}.`,
+       `${c.S} = the mean of the ${c.w}. ${c.S} is binomial with n = ${F.g(c.mu)} and p = ${F.g(c.sd)}. We want ${E.sym}.`]),
+      calcPart('(b) Fill in the TI-84 command you would use.', spec), numPart(`(c) ${E.sym} = ?`, val, 0.0011, { isProb: true })],
+    hint: 'Sketch the curve and shade the area. normalcdf(lower, upper, μ, σ). For “less than,” the lower bound is −1E99; for “greater than,” the upper bound is 1E99.',
+    sol: `<p>${good}</p>${FIG.normal(c.mu, c.sd, { label: c.u, shade: [E.a === -Infinity ? -1e9 : E.a, E.b === Infinity ? 1e9 : E.b] })}<p>${E.sym} = <b>${F.r(val, 4)}</b></p>${ti(calcText(spec))}`,
+    fig: FIG.normal(c.mu, c.sd, { label: c.u }) };
+};
+G.s9 = () => {
+  const c = normCtx(), top = R.chance(0.5), p = R.pick([0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]), area = top ? 1 - p : p;
+  const x = c.mu + S.invphi(area) * c.sd, spec = { kind: 'inv', area, mu: c.mu, sd: c.sd };
+  const q = top ? `The ${R.pick(['top', 'highest'])} ${F.pct(p)} of values are at least what value?` : `The lowest ${F.pct(p)} of values are below what value?`;
+  return { stem: `The ${c.w} are approximately normally distributed with mean ${F.g(c.mu)} ${c.u} and standard deviation ${F.g(c.sd)} ${c.u}. ${q}`,
+    parts: [calcPart('(a) Fill in the TI-84 command you would use.', spec), numPart('(b) The boundary value is:', x, Math.max(0.051, c.sd * 0.003), { unit: c.u })],
+    hint: 'invNorm(area, μ, σ) uses the area to the LEFT of the boundary. For a top percent, the area to the left is 1 − p.',
+    sol: `<p>Area to the left = ${F.g(area)}. z = ${F.r(S.invphi(area), 3)}, so x = ${F.g(c.mu)} + (${F.r(S.invphi(area), 3)})(${F.g(c.sd)}) = <b>${F.r(x, 2)}</b> ${c.u}.</p>${ti(calcText(spec))}` };
+};
+G.s10 = () => {
+  const c = normCtx(), p = R.pick([0.02, 0.05, 0.1, 0.15, 0.2, 0.8, 0.85, 0.9, 0.95, 0.98]), z = S.invphi(p), findMu = R.chance(0.5);
+  const less = R.chance(0.5), shown = less ? p : 1 - p, area = p, word = less ? 'less than' : 'more than';
+  let stem, ans, sol;
+  if (findMu) {
+    const x = Math.round((c.mu + z * c.sd) * 10) / 10, mu = x - z * c.sd;
+    stem = `The ${c.w} are approximately normally distributed with standard deviation ${F.g(c.sd)} ${c.u}. ${F.pct(shown)} of values are ${word} ${F.g(x)} ${c.u}. Find the mean.`;
+    ans = mu; sol = `<p>Area to the left of ${F.g(x)} = ${F.g(area)}. z = invNorm(${F.g(area)}, 0, 1) = ${F.r(z, 3)}.</p><p>${F.r(z, 3)} = (${F.g(x)} − μ)/${F.g(c.sd)}, so μ = ${F.g(x)} − (${F.r(z, 3)})(${F.g(c.sd)}) = <b>${F.r(mu, 2)}</b> ${c.u}.</p>`;
+  } else {
+    const x = Math.round((c.mu + z * c.sd) * 10) / 10, sd = (x - c.mu) / z;
+    stem = `The ${c.w} are approximately normally distributed with mean ${F.g(c.mu)} ${c.u}. ${F.pct(shown)} of values are ${word} ${F.g(x)} ${c.u}. Find the standard deviation.`;
+    ans = sd; sol = `<p>Area to the left of ${F.g(x)} = ${F.g(area)}. z = invNorm(${F.g(area)}, 0, 1) = ${F.r(z, 3)}.</p><p>${F.r(z, 3)} = (${F.g(x)} − ${F.g(c.mu)})/σ, so σ = ${F.r(x - c.mu, 2)}/${F.r(z, 3)} = <b>${F.r(sd, 3)}</b> ${c.u}.</p>`;
+  }
+  const spec = { kind: 'inv', area, mu: 0, sd: 1 };
+  return { stem, parts: [calcPart('(a) Fill in the TI-84 command that gives the z-score.', spec), numPart('(b) z = ?', z, 0.006),
+      numPart(`(c) The ${findMu ? 'mean' : 'standard deviation'} is:`, ans, Math.max(0.021, Math.abs(ans) * 0.002), { unit: c.u })],
+    hint: 'Find z with invNorm(area to the left, 0, 1). Then substitute into z = (x − μ)/σ and solve for the unknown.', sol: sol + ti(calcText(spec)) };
+};
+
+/* ---------------- 2H ---------------- */
+G.s11 = () => {
+  if (R.chance(0.5)) {
+    const c = R.pick([['registered voters in a county', 'support a new park'], ['students at a large school', 'have a part-time job'], ['adults in a city', 'own an electric bike'], ['customers of a bank', 'use its mobile app']]);
+    const n = R.pick([80, 120, 150, 200, 250, 400]), k = R.int(Math.round(n * 0.15), Math.round(n * 0.85)), ph = F.g(Math.round(k / n * 1000) / 1000);
+    return one(mcPart(`To estimate the proportion of all ${c[0]} who ${c[1]}, a random sample of ${n} is selected, and ${k} of them ${c[1]}. Which gives the correct notation for and value of the point estimate?`,
+      `p̂ = ${ph}`, [`p = ${ph}`, `p̂ = ${k}`, `x̄ = ${ph}`]), { hint: 'Statistics (from samples) use x̄ and p̂. Parameters (populations) use μ and p.', sol: `<p>p̂ = ${k}/${n} = <b>${ph}</b> estimates p.</p>` });
+  }
+  const c = R.pick([['the mean weight (in ounces) of all apples from an orchard', 'apples', 5, 8], ['the mean time (in minutes) all customers wait at a bank', 'customers', 3, 9], ['the mean length (in cm) of all fish in a pond', 'fish', 18, 30]]);
+  const vals = Array.from({ length: 5 }, () => R.int(c[2] * 10, c[3] * 10) / 10), xb = F.g(Math.round(S.mean(vals) * 100) / 100), md = F.g(S.median(vals));
+  if (xb === md) return G.s11();
+  return one(mcPart(`To estimate ${c[0]}, a random sample of 5 ${c[1]} gives: ${vals.join(', ')}. Which gives the correct notation for and value of the point estimate?`,
+    `x̄ = ${xb}`, [`μ = ${xb}`, `x̄ = ${md}`, `p̂ = ${xb}`]), { hint: 'Statistics (from samples) use x̄ and p̂. Parameters (populations) use μ and p.', sol: `<p>x̄ = (${vals.join(' + ')})/5 = <b>${xb}</b> estimates μ.</p>` });
+};
+G.s12 = (variant) => {
+  const v = variant === 'sim' ? 'sim' : R.pick(['sim', 'sim', 'binom']);
+  if (v === 'binom') {
+    for (;;) {
+      const B = bin(), dir = R.pick(['less', 'more']), mean = B.n * B.p;
+      const k = dir === 'less' ? R.int(0, Math.max(0, Math.floor(mean) - 1)) : R.int(Math.ceil(mean) + 1, B.n);
+      const E = binEvent(B.n, B.p, k, dir === 'less' ? 'le' : 'ge');
+      if (E.val > 0.03 && E.val < 0.07) continue;
+      const conv = E.val < 0.05;
+      const c1 = conv ? `Yes. If p = ${B.p}, the probability of ${k} or ${dir === 'less' ? 'fewer' : 'more'} is ${F.r(E.val, 4)}, which is less than 0.05, so this result would be unlikely by chance alone.`
+                      : `No. If p = ${B.p}, the probability of ${k} or ${dir === 'less' ? 'fewer' : 'more'} is ${F.r(E.val, 4)}, which is greater than 0.05, so this result could plausibly happen by chance alone.`;
+      const c2 = conv ? `No. If p = ${B.p}, the probability of ${k} or ${dir === 'less' ? 'fewer' : 'more'} is ${F.r(E.val, 4)}, which is less than 0.05, so this result could plausibly happen by chance alone.`
+                      : `Yes. If p = ${B.p}, the probability of ${k} or ${dir === 'less' ? 'fewer' : 'more'} is ${F.r(E.val, 4)}, which is greater than 0.05, so this result would be unlikely by chance alone.`;
+      return { stem: `A company claims that ${F.pct(B.p)} of ${B.pop}. In a random sample of ${B.n} ${B.who}, ${k} ${B.did}. Is this convincing evidence that the true proportion is ${dir} than ${B.p}? Let X = the number in the sample who ${B.did}, and assume the claim is true.`,
+        parts: [calcPart(`(a) Fill in the TI-84 command for ${E.sym}.`, { kind: 'binom', cmd: E.cmd, n: B.n, p: B.p, x: E.x }), numPart(`(b) ${E.sym} = ?`, E.val, 0.0006, { isProb: true }),
+          mcPart('(c) What should you conclude?', c1, [c2, `Yes, because ${k} is ${dir === 'less' ? 'less' : 'more'} than the expected count of ${F.g(mean)}.`, `No, because ${k} is a possible value of X.`])],
+        hint: `Find the probability of getting a result at least as extreme as ${k} (that is, ${k} or ${dir === 'less' ? 'fewer' : 'more'}) if the claim is true. A probability less than 0.05 means the result is unlikely by chance alone.`,
+        sol: `<p>${E.sym} = ${F.r(E.val, 4)}.</p><p><b>${c1}</b></p>${ti(calcText({ kind: 'binom', cmd: E.cmd, n: B.n, p: B.p, x: E.x }))}` };
+    }
+  }
+  const ctx = R.pick([
+    { claim: p0 => `A company claims that ${F.pct(p0)} of its customers are satisfied`, who: 'customers', stat: 'proportion', dir: 'less', p0: () => R.pick([0.7, 0.75, 0.8, 0.85]), n: () => R.pick([40, 50, 60]) },
+    { claim: p0 => `About ${F.pct(p0)} of people are left-handed. A teacher suspects the proportion is higher at her school`, who: 'students', stat: 'proportion', dir: 'more', p0: () => R.pick([0.1, 0.12, 0.15]), n: () => R.pick([50, 60, 80]) },
+    { claim: p0 => `A seed company claims that ${F.pct(p0)} of its seeds sprout`, who: 'seeds', stat: 'proportion', dir: 'less', p0: () => R.pick([0.8, 0.85, 0.9]), n: () => R.pick([40, 50, 60]) }]);
+  const p0 = ctx.p0(), n = ctx.n();
+  const sim = Array.from({ length: 100 }, () => { let c = 0; for (let i = 0; i < n; i++) if (Math.random() < p0) c++; return c / n; });
+  const sig = R.chance(0.5), sorted = sim.slice().sort((a, b) => ctx.dir === 'less' ? a - b : b - a);
+  let obsCount;
+  const tail = o => sim.filter(x => ctx.dir === 'less' ? x <= o + 1e-9 : x >= o - 1e-9).length;
+  for (let tries = 0; tries < 50; tries++) {
+    const ref = sig ? sorted[R.int(0, 1)] : sorted[R.int(12, 25)];
+    let k = Math.round(ref * n) + (sig ? (ctx.dir === 'less' ? -1 : 1) * R.int(0, 1) : 0);
+    k = Math.max(0, Math.min(n, k)); const t = tail(k / n);
+    if (sig ? t <= 2 : t >= 12) { obsCount = k; break; }
+  }
+  if (obsCount === undefined) return G.s12('sim');
+  const ph = obsCount / n, k = tail(ph), phs = F.r(ph, 3).replace(/0+$/, '').replace(/\.$/, '');
+  const fig = FIG.dotplot(sim, { label: 'Simulated sample proportion', lo: Math.max(0, Math.floor((p0 - 0.25) * 20) / 20), hi: Math.min(1, Math.ceil((p0 + 0.25) * 20) / 20), unitStep: 1 / n, tick: 0.05, dot: 3.4 });
+  const ext = ctx.dir === 'less' ? 'or less' : 'or more';
+  const yes = `Yes. A sample proportion of ${phs} ${ext} occurred in only ${k} of the 100 simulated samples, so this result would be unlikely by chance alone if p = ${p0}.`;
+  const no = `No. A sample proportion of ${phs} ${ext} occurred in ${k} of the 100 simulated samples, so this result could plausibly happen by chance alone if p = ${p0}.`;
+  return one(mcPart(`${ctx.claim(p0)}. In a random sample of ${n} ${ctx.who}, ${obsCount} ${ctx.who === 'seeds' ? 'sprouted' : ctx.who === 'students' ? 'are left-handed' : 'are satisfied'} (p̂ = ${phs}). The dotplot shows the sample proportions in 100 simulated random samples of ${n} from a population with p = ${p0}. Do the data give convincing evidence that the true proportion is ${ctx.dir} than ${p0}?`,
+    sig ? yes : no, [sig ? no : yes, `${sig ? 'No' : 'Yes'}, because the simulated sample proportions are centered at about ${p0}.`, `Yes, because ${phs} is ${ctx.dir} than ${p0}.`]),
+    { fig, hint: `Count the dots at ${phs} ${ext}. If only a few of the 100 (fewer than about 5) are that extreme, the result is unlikely by chance alone and gives convincing evidence.`,
+      sol: `<p>${k} of the 100 simulated proportions were ${phs} ${ext} (estimated probability ≈ ${F.r(k / 100, 2)}).</p><p><b>${sig ? yes : no}</b></p>` });
+};
+G.s13 = (forceStat) => {
+  const ctx = R.pick([['dogs at a shelter', 'weights (in pounds)', 'pounds', 10, 60], ['members of a robotics team', 'numbers of hours worked last week', 'hours', 2, 20],
+    ['food trucks at a festival', 'wait times (in minutes)', 'minutes', 2, 18], ['players on a tennis team', 'numbers of matches won', 'matches', 1, 15]]);
+  const names = ['A', 'B', 'C', 'D', 'E'];
+  const stats = { mean: v => S.mean(v), median: v => S.median(v), range: v => Math.max(...v) - Math.min(...v), maximum: v => Math.max(...v), minimum: v => Math.min(...v) };
+  const stat = forceStat || R.pick(Object.keys(stats));
+  for (;;) {
+    const vals = R.sample(Array.from({ length: ctx[4] - ctx[3] + 1 }, (_, i) => i + ctx[3]), 5);
+    const pairs = []; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) pairs.push([i, j]);
+    const sv = pairs.map(([i, j]) => stats[stat]([vals[i], vals[j]])), m = S.mean(sv), par = stats[stat](vals);
+    if (stat !== 'mean' && Math.abs(m - par) < 0.3) continue;
+    const unb = Math.abs(m - par) < 1e-9;
+    const tab = FIG.table([['Sample', 'Values', `Sample ${stat}`], ...pairs.map(([i, j], q) => [`${names[i]}, ${names[j]}`, `${vals[i]}, ${vals[j]}`, F.g(sv[q])])], { firstColHead: false });
+    return { stem: `Five ${ctx[0]} (A–E) have ${ctx[1]} of ${vals.join(', ')}. The table shows all 10 possible SRSs of size n = 2 and the sample ${stat} for each.`, fig: tab,
+      parts: [numPart(`(a) What is the mean of the sampling distribution of the sample ${stat}?`, m, 0.051, { unit: ctx[2] }),
+        numPart(`(b) What is the population ${stat}?`, par, 0.051, { unit: ctx[2] }),
+        mcPart(`(c) Is the sample ${stat} an unbiased estimator of the population ${stat}?`,
+          unb ? `Yes, because the mean of the sampling distribution equals the population ${stat}.` : `No, because the mean of the sampling distribution does not equal the population ${stat}.`,
+          [unb ? `No, because the mean of the sampling distribution does not equal the population ${stat}.` : `Yes, because the mean of the sampling distribution equals the population ${stat}.`,
+           `Yes, because the samples were selected at random.`, `No, because the sample ${stat}s vary from sample to sample.`], { keepOrder: false }),
+        mcPart(`(d) How would the variability of the sampling distribution change if the sample size were n = 4 instead of n = 2?`,
+          'It would decrease, because larger samples tend to give statistics closer to the parameter.',
+          ['It would increase, because larger samples include more values.', 'It would stay the same, because the population did not change.', 'It would decrease, because larger samples are always unbiased.'])],
+      hint: `Add the 10 sample ${stat}s and divide by 10. Then find the ${stat} of all 5 values. Unbiased means those two numbers are equal.`,
+      sol: `<p>Mean of the sampling distribution = (${sv.map(F.g).join(' + ')})/10 = <b>${F.g(m)}</b>. Population ${stat} = <b>${F.g(par)}</b>.</p><p>${unb ? 'Equal, so the sample ' + stat + ' is <b>unbiased</b>.' : 'Not equal, so the sample ' + stat + ' is <b>biased</b>.'} Larger samples give <b>less variability</b>.</p>${FIG.dotplot(sv, { label: `Sample ${stat}`, unitStep: 0.5, tick: (Math.max(...sv) - Math.min(...sv)) > 20 ? 5 : 2, lo: Math.floor(Math.min(...sv)) - 1, hi: Math.ceil(Math.max(...sv)) + 1 })}` };
+  }
+};
+
+/* ---------------- FRQ-style (review sheet FRQ 1-4) ---------------- */
+G.f1 = () => {
+  const c = normCtx();
+  const E = normalProb(c), spec = { kind: 'ncdf', a: E.a, b: E.b, mu: c.mu, sd: c.sd }, val = calcValue(spec);
+  if (val < 0.001 || val > 0.999) return G.f1();
+  const top = R.pick([0.05, 0.1, 0.2]), ispec = { kind: 'inv', area: 1 - top, mu: c.mu, sd: c.sd }, x = calcValue(ispec);
+  const good = `${c.S} = ${c.v} (in ${c.u}). ${c.S} is approximately normal with μ = ${F.g(c.mu)} and σ = ${F.g(c.sd)}. We want ${E.sym}.`;
+  return { stem: `The ${c.w} are approximately normally distributed with mean ${F.g(c.mu)} ${c.u} and standard deviation ${F.g(c.sd)} ${c.u}.`, fig: FIG.normal(c.mu, c.sd, { label: c.u }),
+    parts: [mcPart(`(a) We want the probability that ${c.v} is ${E.words} ${c.u}. Which statement correctly defines the random variable, states its distribution, and identifies the values of interest?`, good,
+        [`${c.S} = ${c.v} (in ${c.u}). ${c.S} is approximately normal with μ = ${F.g(c.sd)} and σ = ${F.g(c.mu)}. We want ${E.sym}.`,
+         `${c.S} = the mean of the ${c.w}. ${c.S} is normal with μ = ${F.g(c.mu)} and σ = ${F.g(c.sd)}. We want ${E.sym}.`,
+         `${c.S} = ${c.v} (in ${c.u}). ${c.S} is binomial with n = ${F.g(c.mu)} and p = ${F.g(c.sd)}. We want ${E.sym}.`]),
+      calcPart(`(b) Fill in the TI-84 command for ${E.sym}.`, spec), numPart(`(c) ${E.sym} = ?`, val, 0.0011, { isProb: true }),
+      calcPart(`(d) The top ${F.pct(top)} of values are labeled “high.” Fill in the TI-84 command for the boundary.`, ispec),
+      numPart('(e) The boundary value is:', x, Math.max(0.051, c.sd * 0.003), { unit: c.u })],
+    hint: 'normalcdf(lower, upper, μ, σ) gives an area. invNorm(area to the LEFT, μ, σ) gives a boundary value.',
+    sol: `<p>${good}</p><p>${E.sym} = <b>${F.r(val, 4)}</b> ${ti(calcText(spec))}</p><p>Area to the left = ${F.g(1 - top)}, so the boundary is <b>${F.r(x, 2)}</b> ${c.u}. ${ti(calcText(ispec))}</p>`,
+    skills: ['s8', 's8', 's8', 's9', 's9'] };
+};
+G.f2 = () => {
+  for (;;) {
+    const B = bin(); if (B.n < 12) continue;
+    const mu = B.n * B.p, sd = Math.sqrt(B.n * B.p * (1 - B.p)), k = R.int(Math.max(0, Math.floor(mu) - 4), Math.max(0, Math.floor(mu) - 1));
+    const E = binEvent(B.n, B.p, k, 'le'); if (E.val < 0.002 || (E.val > 0.03 && E.val < 0.07)) continue;
+    const conv = E.val < 0.05, spec = { kind: 'binom', cmd: 'cdf', n: B.n, p: B.p, x: k };
+    return { stem: `A report says that ${F.pct(B.p)} of ${B.pop}. A random sample of ${B.n} ${B.who} is selected. Let X = the number in the sample who ${B.did}.`,
+      parts: [mcPart('(a) Which statement best explains why X has a binomial distribution?',
+          `Each one either does or does not (binary); the sample is random and ${B.n} is less than 10% of the population (independent); n = ${B.n} is fixed; p = ${B.p} is the same for each.`,
+          [`The sample is random, so X is approximately normal.`, `There are ${B.n} trials, and the probability of success changes after each trial.`, `We keep selecting ${B.who} until one qualifies, so the number of trials is fixed.`]),
+        numPart('(b) Mean of X:', mu, 0.006), numPart('(c) Standard deviation of X:', sd, 0.011),
+        calcPart(`(d) Assume the report is true. Fill in the TI-84 command for P(X ≤ ${k}).`, spec), numPart(`(e) P(X ≤ ${k}) = ?`, E.val, 0.0006, { isProb: true }),
+        mcPart(`(f) In the sample, only ${k} ${B.did}. Is this convincing evidence that fewer than ${F.pct(B.p)} of ${B.who} ${B.did}?`,
+          conv ? `Yes, because P(X ≤ ${k}) = ${F.r(E.val, 4)} < 0.05, so this result is unlikely by chance alone if the report is true.` : `No, because P(X ≤ ${k}) = ${F.r(E.val, 4)} > 0.05, so this result could plausibly happen by chance alone.`,
+          [conv ? `No, because P(X ≤ ${k}) = ${F.r(E.val, 4)} < 0.05, so this result could plausibly happen by chance alone.` : `Yes, because P(X ≤ ${k}) = ${F.r(E.val, 4)} > 0.05, so this result is unlikely by chance alone.`,
+           `Yes, because ${k} is less than the mean of ${F.g(mu)}.`, `No, because ${k} is a possible value of X.`])],
+      hint: 'Check BINS. μ = np, σ = √[np(1 − p)]. binomcdf(n, p, k) gives P(X ≤ k). Compare the probability to 0.05.',
+      sol: `<p>μ = ${B.n}(${B.p}) = <b>${F.g(mu)}</b>; σ = √[${B.n}(${B.p})(${F.g(1 - B.p)})] = <b>${F.r(sd, 2)}</b>.</p><p>P(X ≤ ${k}) = <b>${F.r(E.val, 4)}</b> ${ti(calcText(spec))}</p><p>${conv ? 'Less than 0.05: convincing evidence.' : 'Greater than 0.05: not convincing evidence.'}</p>`,
+      skills: ['s4', 's6', 's6', 's5', 's5', 's12'] };
+  }
+};
+G.f3 = () => { const p = G.s13(R.pick(['maximum', 'median', 'range', 'minimum'])); p.skills = ['s13', 's13', 's13', 's13']; return p; };
+G.f4 = () => {
+  const D = discrete(), m = R.int(0, 4), k = D.xs[R.int(1, 3)], ge = S.sum(D.ps.filter((_, i) => D.xs[i] >= k)), { mu, sd, v } = S.dist(D.xs, D.ps);
+  const ms = F.r(mu, 2);
+  return { stem: `Let ${D.S} = ${D.v}. The table shows the probability distribution of ${D.S}.`, fig: distTable(D, m),
+    parts: [numPart('(a) Find the missing probability.', D.ps[m], 0.001, { isProb: true }), numPart(`(b) Find P(${D.S} ≥ ${k}).`, ge, 0.0011, { isProb: true }),
+      numPart(`(c) Find the mean of ${D.S}.`, mu, 0.006),
+      mcPart('(d) Which is the best interpretation of the mean?', `If many, many ${D.who} were randomly selected, the average ${D.avg} would be about ${ms}.`,
+        [`Most ${D.who} have about ${ms}.`, `The ${D.avg} typically varies by about ${ms} from the mean.`, `Every one of the ${D.who} has at least ${ms}.`]),
+      numPart(`(e) Find the standard deviation of ${D.S}.`, sd, 0.011)],
+    hint: 'Probabilities add to 1. E(X) = Σ x·P(x). σ = √[Σ (x − μ)²·P(x)], or 1-Var Stats L1, L2 on the TI-84.',
+    sol: `<p>(a) <b>${D.ps[m].toFixed(2)}</b>. (b) <b>${F.r(ge, 2)}</b>. (c) μ = ${D.xs.map((x, i) => `${x}(${D.ps[i].toFixed(2)})`).join(' + ')} = <b>${ms}</b>. (e) σ = √${F.r(v, 4)} = <b>${F.r(sd, 2)}</b>.</p>${ti('L1 = values, L2 = probabilities; 1-Var Stats L1, L2')}`,
+    skills: ['s1', 's1', 's2', 's2', 's3'] };
+};
+
+/* ===================== UI ===================== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const KEY = 'apstatsU2BReviewer.v1';
+  const LV = ['help', 'think', 'can'], LVNAME = { help: 'I need help', think: 'I think I can', can: 'I can' };
+  let D = {};
+  try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { D = {}; }
+  D.rating = D.rating || {}; D.plan = D.plan || {}; D.stats = D.stats || {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* storage unavailable: keep in memory */ } };
+  const skill = id => SKILLS.find(s => s.id === id);
+  const lvl = id => LV.indexOf(D.rating[id] || 'think');
+  const pl = id => (D.plan[id] = D.plan[id] || { ok: 0, miss: 0, checked: false, att: 0 });
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+  /* ---------- tabs ---------- */
+  function showTab(name) {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === name));
+    ['ican', 'plan', 'sheet'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== name));
+    if (name === 'ican') renderSkills(); if (name === 'plan') renderPlan();
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+  /* ---------- "I can" ratings ---------- */
+  function badge(id) {
+    const s = D.stats[id];
+    if (!s || !s.a) return '';
+    return `<span class="badge">${s.c}/${s.a} right on the first try</span>`;
+  }
+  function renderSkills() {
+    let h = '';
+    for (const sec of SECTIONS) {
+      h += `<div class="unit">${sec.name}</div>`;
+      for (const s of SKILLS.filter(x => x.sec === sec.id)) {
+        const r = D.rating[s.id];
+        h += `<div class="skill"><div class="txt">${s.text} ${badge(s.id)}</div>
+          <div class="rate" role="radiogroup" aria-label="How confident are you: ${esc(s.short)}">
+            ${['can', 'think', 'help'].map(l => `<button class="rb r-${l}" role="radio" aria-checked="${r === l}" data-s="${s.id}" data-l="${l}">${LVNAME[l]}</button>`).join('')}
+          </div><button class="go" data-s="${s.id}">Practice</button></div>`;
+      }
+    }
+    $('skillList').innerHTML = h;
+    $('skillList').querySelectorAll('.rb').forEach(b => b.addEventListener('click', () => {
+      D.rating[b.dataset.s] = b.dataset.l; D.plan[b.dataset.s] = { ok: 0, miss: 0, checked: false, att: (D.plan[b.dataset.s] || {}).att || 0 }; save(); renderSkills(); }));
+    $('skillList').querySelectorAll('.go').forEach(b => b.addEventListener('click', () => start({ mode: 'skill', ids: [b.dataset.s], title: skill(b.dataset.s).short })));
+    const rated = SKILLS.filter(s => D.rating[s.id]).length;
+    $('rateCount').textContent = `${rated} of ${SKILLS.length} skills rated.`;
+  }
+  $('practiceHelp').addEventListener('click', () => {
+    const ids = SKILLS.filter(s => D.rating[s.id] === 'help').map(s => s.id);
+    if (!ids.length) { $('rateCount').textContent = 'No skills are marked “I need help” yet.'; return; }
+    start({ mode: 'skill', ids, title: 'My “I need help” skills' });
+  });
+
+  /* ---------- study plan ---------- */
+  const score = id => lvl(id) + (lvl(id) === 2 && pl(id).checked ? 1 : 0);  // 0..3
+  function phase() {
+    const m = Math.min(...SKILLS.map(s => lvl(s.id)));
+    if (m < 2) return m;                                     // 0 = need help, 1 = think I can
+    return SKILLS.some(s => !pl(s.id).checked) ? 2 : 3;      // 2 = final check, 3 = done
+  }
+  const PHASE = ['Step 1: “I need help” skills', 'Step 2: “I think I can” skills', 'Step 3: Final check of “I can” skills', 'Plan complete'];
+  function candidates() {
+    const ph = phase();
+    if (ph < 2) return SKILLS.filter(s => lvl(s.id) === ph).map(s => s.id);
+    if (ph === 2) return SKILLS.filter(s => !pl(s.id).checked).map(s => s.id);
+    return [];
+  }
+  function progressHTML() {
+    const tot = SKILLS.length * 3, got = S.sum(SKILLS.map(s => score(s.id))), pct = Math.round(got / tot * 100), ph = phase();
+    return `<div class="prog"><div class="progtop"><b>${PHASE[ph]}</b><span>${pct}% of the plan done</span></div>
+      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+      <div class="steps">${[0, 1, 2].map(i => `<span class="${ph > i ? 'done' : ph === i ? 'now' : ''}">${['Need help', 'Think I can', 'Final check'][i]}</span>`).join('')}</div></div>`;
+  }
+  function dots(id) {
+    const p = pl(id);
+    if (lvl(id) === 2) return p.checked ? '<span class="chk">✓ checked</span>' : `<span class="dots" title="Needs one first-try correct answer">○</span>`;
+    return `<span class="dots" title="${p.ok} of 3 first-try correct in a row">${'●'.repeat(p.ok)}${'○'.repeat(3 - p.ok)}</span>`;
+  }
+  function renderPlan() {
+    const unrated = SKILLS.filter(s => !D.rating[s.id]).length;
+    $('planNote').innerHTML = unrated ? `You haven’t rated ${unrated} skill${unrated > 1 ? 's' : ''} yet, so ${unrated > 1 ? 'they count' : 'it counts'} as “I think I can.” <a href="#" id="goRate">Rate your skills first</a> for a better plan.` : '';
+    const gr = $('goRate'); if (gr) gr.addEventListener('click', e => { e.preventDefault(); showTab('ican'); });
+    $('planProg').innerHTML = progressHTML();
+    let h = '';
+    for (const l of ['help', 'think', 'can']) {
+      const list = SKILLS.filter(s => LV[lvl(s.id)] === l);
+      h += `<div class="lvl l-${l}"><div class="lvh">${LVNAME[l]} <span>(${list.length})</span></div>${list.length ? list.map(s => `<div class="lvi"><span>${s.short}</span>${dots(s.id)}</div>`).join('') : '<div class="lvi empty">none</div>'}</div>`;
+    }
+    $('planLevels').innerHTML = h;
+    const ph = phase();
+    $('planStart').textContent = ph === 3 ? 'Plan complete! Practice everything again' : (SKILLS.some(s => pl(s.id).att) ? 'Continue my study plan' : 'Start my study plan');
+  }
+  $('planStart').addEventListener('click', () => {
+    if (phase() === 3) { start({ mode: 'skill', ids: SKILLS.map(s => s.id), title: 'Mixed: all Unit 2, Part II skills' }); return; }
+    start({ mode: 'plan', title: 'My study plan' });
+  });
+  $('planReset').addEventListener('click', () => {
+    if ($('planReset').dataset.armed) { D.plan = {}; save(); renderPlan(); $('planReset').textContent = 'Restart the plan'; delete $('planReset').dataset.armed; $('planMsg').textContent = 'Plan restarted. Your ratings are kept.'; }
+    else { $('planReset').dataset.armed = 1; $('planReset').textContent = 'Click again to confirm'; }
+  });
+  $('clearAll').addEventListener('click', () => {
+    if ($('clearAll').dataset.armed) { D = { rating: {}, plan: {}, stats: {} }; save(); renderPlan(); $('clearAll').textContent = 'Clear all my ratings and progress'; delete $('clearAll').dataset.armed; $('planMsg').textContent = 'Everything cleared.'; }
+    else { $('clearAll').dataset.armed = 1; $('clearAll').textContent = 'Click again to confirm'; }
+  });
+
+  /* ---------- review sheet ---------- */
+  function renderSheet() {
+    $('sheetGrid').innerHTML = Object.keys(SHEET).map(k => `<button class="qbtn" data-q="${k}"><b>Like #${k}</b><span>${SHEET_TOPIC[k]}</span></button>`).join('');
+    $('sheetGrid').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => start({ mode: 'sheet', key: SHEET[b.dataset.q], title: `Problems like review ${b.dataset.q}: ${SHEET_TOPIC[b.dataset.q]}` })));
+  }
+
+  /* ---------- practice ---------- */
+  let session = null, prob = null, ps = null;
+  function start(opts) {
+    session = { ...opts, n: 0, ok: 0, last: null };
+    $('home').classList.add('hidden'); $('practice').classList.remove('hidden');
+    $('pTitle').textContent = opts.title; next(); window.scrollTo(0, 0);
+  }
+  function pickKey() {
+    if (session.mode === 'sheet') return session.key;
+    let pool = session.mode === 'plan' ? candidates() : session.ids;
+    if (!pool.length) return null;
+    if (session.mode === 'plan') { const minAtt = Math.min(...pool.map(id => pl(id).att)); const f = pool.filter(id => pl(id).att <= minAtt + 1); if (f.length) pool = f; }
+    if (pool.length > 1) pool = pool.filter(id => id !== session.last);
+    return R.pick(pool);
+  }
+  function next() {
+    $('planBanner').innerHTML = ''; $('planBanner').className = 'banner';
+    if (session.mode === 'plan') {
+      $('planBox').classList.remove('hidden'); $('planBox').innerHTML = progressHTML();
+      if (phase() === 3) { $('card').classList.add('hidden'); $('doneBox').classList.remove('hidden'); return; }
+    } else $('planBox').classList.add('hidden');
+    $('card').classList.remove('hidden'); $('doneBox').classList.add('hidden');
+    const key = pickKey(); session.last = key;
+    const [id, variant] = key.split(':');
+    prob = null;
+    for (let i = 0; i < 20 && !prob; i++) { try { prob = G[id](variant); } catch (e) { prob = null; } }
+    if (!prob) { $('pStem').textContent = 'Something went wrong making that problem. Click Next problem.'; return; }
+    prob.key = id;
+    const sk = prob.skills || prob.parts.map(() => id.startsWith('f') ? (SHEET_SKILLS[id] || [])[0] : id);
+    prob.parts.forEach((p, j) => { p.skill = sk[j]; });
+    ps = prob.parts.map(() => ({ tries: 0, done: false, first: null }));
+    prob.recorded = false;
+    const chips = [...new Set(sk)].map(s => skill(s).short);
+    $('pChip').innerHTML = chips.map(c => `<span class="chip">${c}</span>`).join(' ');
+    $('pStem').innerHTML = prob.stem; $('pFig').innerHTML = prob.fig || '';
+    $('pParts').innerHTML = prob.parts.map((p, j) => partHTML(p, j)).join('');
+    prob.parts.forEach((p, j) => wirePart(p, j));
+    $('pHint').classList.remove('show'); $('pSol').classList.remove('show');
+    const vids = [...new Set(sk)].flatMap(s => VIDEOS[s] || []).slice(0, 3);
+    $('pHintTxt').innerHTML = prob.hint + (vids.length ? `<div class="vids"><b>Still stuck? Watch a short video:</b><ul>${vids.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener">▶ ${v.t}</a></li>`).join('')}</ul><span class="note">Videos by Mathispower4u (open YouTube in a new tab).</span></div>` : '');
+    $('pSolTxt').innerHTML = prob.sol;
+    $('hintBtn').disabled = false; $('solBtn').disabled = false;
+    showScore();
+  }
+
+  /* ---------- parts ---------- */
+  const inp = (j, f, ph, w = '') => `<input class="ci ${w}" id="c${j}_${f}" data-f="${f}" inputmode="decimal" autocomplete="off" placeholder="${ph}" aria-label="${ph}">`;
+  function calcFields(p, j) {
+    if (p.kind === 'ncdf') return `<code>normalcdf(</code>${inp(j, 'lower', 'lower')}<code>,</code>${inp(j, 'upper', 'upper')}<code>,</code>${inp(j, 'mu', 'μ')}<code>,</code>${inp(j, 'sd', 'σ')}<code>)</code>`;
+    if (p.kind === 'inv') return `<code>invNorm(</code>${inp(j, 'area', 'area')}<code>,</code>${inp(j, 'mu', 'μ')}<code>,</code>${inp(j, 'sd', 'σ')}<code>)</code>`;
+    return `<select class="ci sel" id="c${j}_cmd" data-f="cmd" aria-label="Command"><option value="">choose…</option><option value="pdf">binompdf</option><option value="cdf">binomcdf</option><option value="1-cdf">1 − binomcdf</option></select><code>(</code>${inp(j, 'n', 'n')}<code>,</code>${inp(j, 'p', 'p')}<code>,</code>${inp(j, 'x', 'x')}<code>)</code>`;
+  }
+  function labHTML(p, j) {
+    const W = 480, L = 20, Rr = W - 20, pos = k => (L + (k + 3.6) / 7.2 * (Rr - L)) / W * 100;
+    return `<div class="labwrap">${FIG.normal(p.mu, p.sd, { labels: false, H: 130 })}<div class="labrow">${[-3, -2, -1, 0, 1, 2, 3].map(k =>
+      `<input class="li" id="c${j}_${k}" data-k="${k}" inputmode="decimal" autocomplete="off" style="left:${pos(k)}%" placeholder="${k === 0 ? 'μ' : (k > 0 ? '+' : '−') + Math.abs(k) + 'σ'}" aria-label="${k === 0 ? 'mean' : (k > 0 ? 'plus ' : 'minus ') + Math.abs(k) + ' SD'}">`).join('')}</div></div>`;
+  }
+  function partHTML(p, j) {
+    let body;
+    if (p.type === 'mc') body = '<div class="choices" role="radiogroup">' + p.choices.map((c, i) => `<label><input type="radio" name="ch${j}" value="${i}"><span class="L">${'ABCD'[i]}</span><span>${c}</span></label>`).join('') + '</div>';
+    else if (p.type === 'num') body = `<div class="numrow"><input id="n${j}" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${p.unit ? `<span>${p.unit}</span>` : ''}</div>
+        <div class="note">${p.isProb ? 'Give probabilities as decimals (round to 4 places).' : 'Round to at least 2 decimal places.'}</div>`;
+    else if (p.type === 'calc') body = `<div class="calc">${calcFields(p, j)}</div><div class="note">Type the numbers you would enter on your TI-84 (use −1E99 or 1E99 for an open end). This checks your setup before you check the answer.</div>`;
+    else body = labHTML(p, j);
+    return `<div class="part" id="part${j}">${p.prompt ? `<div class="pp">${p.prompt}</div>` : ''}${body}
+      <div class="prow"><button class="btn sm" id="chk${j}">Check</button><div class="fb" id="fb${j}" role="status" aria-live="polite"></div></div></div>`;
+  }
+  function wirePart(p, j) {
+    $('chk' + j).addEventListener('click', () => checkPart(j));
+    $('part' + j).querySelectorAll('input:not([type=radio])').forEach(e => e.addEventListener('keydown', ev => { if (ev.key === 'Enter') checkPart(j); }));
+  }
+  function setFb(j, cls, html) { const e = $('fb' + j); e.className = 'fb ' + cls; e.innerHTML = html; }
+  function calcVals(p, j) { const o = {}; $('part' + j).querySelectorAll('.ci').forEach(e => { o[e.dataset.f] = e.value; }); return o; }
+  function revealPart(j) {
+    const p = prob.parts[j], P = $('part' + j);
+    if (p.type === 'mc') P.querySelectorAll('.choices label').forEach((l, i) => { if (i === p.answer) l.classList.add('right'); });
+    if (p.type === 'num') setFb(j, 'no', `Answer: <b>${F.r(p.answer, Math.abs(p.answer) < 1 ? 4 : 2)}</b>${p.unit ? ' ' + p.unit : ''}`);
+    if (p.type === 'calc') {
+      const fill = p.kind === 'ncdf' ? { lower: p.a === -Infinity ? '-1E99' : F.g(p.a), upper: p.b === Infinity ? '1E99' : F.g(p.b), mu: F.g(p.mu), sd: F.g(p.sd) }
+        : p.kind === 'inv' ? { area: F.g(p.area), mu: F.g(p.mu), sd: F.g(p.sd) } : { cmd: p.cmd, n: p.n, p: F.g(p.p), x: p.x };
+      P.querySelectorAll('.ci').forEach(e => { e.value = fill[e.dataset.f]; e.classList.remove('bad'); e.classList.add('good'); });
+      setFb(j, 'no', `Correct setup: <code>${calcText(p)}</code>`);
+    }
+    if (p.type === 'lab') { P.querySelectorAll('.li').forEach(e => { e.value = F.g(p.mu + (+e.dataset.k) * p.sd); e.classList.remove('bad'); e.classList.add('good'); }); setFb(j, 'no', 'Here are the correct values.'); }
+    finishPart(j);
+  }
+  function finishPart(j) {
+    ps[j].done = true; $('chk' + j).disabled = true;
+    $('part' + j).querySelectorAll('input,select').forEach(e => { e.disabled = true; });
+    if (ps.every(s => s.done)) allDone();
+  }
+  function checkPart(j) {
+    const p = prob.parts[j], st = ps[j]; if (st.done) return;
+    let ok = false, note = '';
+    if (p.type === 'mc') {
+      const sel = document.querySelector(`input[name=ch${j}]:checked`);
+      if (!sel) { setFb(j, 'no', 'Choose an answer first.'); return; }
+      ok = +sel.value === p.answer; if (!ok) sel.closest('label').classList.add('wrong');
+    } else if (p.type === 'num') {
+      const r = checkNum(p, $('n' + j).value);
+      if (r.bad) { setFb(j, 'no', 'Type a number (for example 0.4213, 12.5, or 3/8).'); return; }
+      ok = r.ok; note = r.note || '';
+    } else if (p.type === 'calc') {
+      const r = checkCalc(p, calcVals(p, j));
+      if (r.empty) { setFb(j, 'no', 'Fill in every box first.'); return; }
+      ok = r.ok; note = r.msg || '';
+      $('part' + j).querySelectorAll('.ci').forEach(e => { e.classList.toggle('bad', (r.wrong || []).includes(e.dataset.f)); e.classList.toggle('good', !(r.wrong || []).includes(e.dataset.f)); });
+    } else {
+      const ins = [...$('part' + j).querySelectorAll('.li')];
+      if (ins.some(e => !e.value.trim())) { setFb(j, 'no', 'Fill in all seven values first.'); return; }
+      let wrong = 0;
+      ins.forEach(e => { const good = Math.abs(parseAnswer(e.value) - (p.mu + (+e.dataset.k) * p.sd)) < 0.011; e.classList.toggle('bad', !good); e.classList.toggle('good', good); if (!good) wrong++; });
+      ok = !wrong; note = wrong ? `${wrong} value${wrong > 1 ? 's are' : ' is'} not right (marked in red). The middle tick is μ; each tick to the right adds σ.` : '';
+    }
+    st.tries++;
+    if (st.first === null) st.first = ok;
+    if (ok) { setFb(j, 'ok', (st.tries === 1 ? 'Correct!' : 'Correct on the second try.') + (p.type === 'num' && note ? ' ' + note : '')); finishPart(j); return; }
+    if (st.tries === 1) { setFb(j, 'no', 'Not quite. ' + (note ? note + ' ' : '') + 'Read the hint and try once more.'); $('pHint').classList.add('show'); $('hintBtn').disabled = true; }
+    else { revealPart(j); if (p.type === 'mc') setFb(j, 'no', `The answer is <b>${'ABCD'[p.answer]}</b>.`); }
+  }
+  function allDone() {
+    $('pSol').classList.add('show'); $('solBtn').disabled = true;
+    if (prob.recorded) return; prob.recorded = true;
+    const bySkill = {};
+    prob.parts.forEach((p, j) => { if (!p.skill) return; bySkill[p.skill] = (bySkill[p.skill] ?? true) && ps[j].first === true; });
+    const allFirst = Object.values(bySkill).every(Boolean);
+    session.n++; if (allFirst) session.ok++;
+    const msgs = [];
+    for (const [id, good] of Object.entries(bySkill)) {
+      const s = D.stats[id] || { a: 0, c: 0 }; s.a++; if (good) s.c++; D.stats[id] = s;
+      if (session.mode !== 'plan') continue;
+      const P = pl(id), before = lvl(id); P.att++;
+      if (good) {
+        P.ok++; P.miss = 0;
+        if (before < 2 && P.ok >= 3) { D.rating[id] = LV[before + 1]; P.ok = 0; msgs.push(['up', `⬆ <b>${skill(id).short}</b> moved up to “${LVNAME[LV[before + 1]]}.”`]); }
+        else if (before === 2 && !P.checked) { P.checked = true; msgs.push(['up', `✓ <b>${skill(id).short}</b> passed the final check.`]); }
+      } else {
+        P.miss++; P.ok = 0;
+        if (P.miss >= 2) { P.miss = 0; P.checked = false; if (before > 0) { D.rating[id] = LV[before - 1]; msgs.push(['down', `⬇ <b>${skill(id).short}</b> moved back to “${LVNAME[LV[before - 1]]}.” That’s OK — keep practicing it.`]); } }
+      }
+      if (!D.rating[id]) D.rating[id] = LV[lvl(id)];
+    }
+    save(); showScore();
+    if (session.mode === 'plan') {
+      $('planBox').innerHTML = progressHTML();
+      if (msgs.length) { $('planBanner').className = 'banner ' + (msgs.some(m => m[0] === 'down') ? 'b-down' : 'b-up'); $('planBanner').innerHTML = msgs.map(m => m[1]).join('<br>'); }
+    }
+  }
+  function showScore() { $('pScore').textContent = session.n ? `This session: ${session.ok}/${session.n} right on the first try` : ''; }
+  $('hintBtn').addEventListener('click', () => { $('pHint').classList.add('show'); $('hintBtn').disabled = true; });
+  $('solBtn').addEventListener('click', () => {
+    prob.parts.forEach((p, j) => { if (!ps[j].done) { if (ps[j].first === null) ps[j].first = false; revealPart(j); } });
+    if (ps.every(s => s.done)) allDone();
+  });
+  $('nextBtn').addEventListener('click', () => { next(); $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const back = () => { $('practice').classList.add('hidden'); $('home').classList.remove('hidden'); const t = document.querySelector('.tab[aria-selected=true]').dataset.tab; showTab(t); };
+  $('backBtn').addEventListener('click', back); $('doneBack').addEventListener('click', back);
+  renderSheet(); showTab('ican');
+  window.__app = { prob: () => prob, data: () => D, phase };
+})();
+
+</script>
 </body>
 </html>
