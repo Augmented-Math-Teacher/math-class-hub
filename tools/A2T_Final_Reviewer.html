@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2T Final Reviewer</title>
+<style>
+:root{--navy:#1b2a41;--teal:#2a7f8f;--teal-l:#d9e7ec;--ink:#1d2430;--muted:#5b6675;--line:#d5dbe3;--bg:#f4f6f8;--card:#fff;--good:#1d7a46;--good-l:#e3f4ea;--bad:#b3261e;--bad-l:#fbe7e6;--warn:#a05a00;--warn-l:#fff3df}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .wrap{max-width:900px;margin:0 auto}
+h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;color:#c8d3e0;font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+.chapbar{display:grid;grid-template-columns:repeat(var(--cols,7),1fr);gap:6px;margin-bottom:10px}
+.clsbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:600;color:var(--navy)}
+.clsb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:500;cursor:pointer;color:var(--ink)}
+.clsb[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.clsnote{font-weight:400;font-size:.88rem;color:var(--warn)}
+.chap{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;font:inherit;cursor:pointer;text-align:left;color:var(--ink);min-width:0}
+.chap b{display:block;font-size:1.05rem;color:var(--navy)}.chap span{display:block;font-size:.76rem;color:var(--muted);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.chap b i{font-style:normal}.chap[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}.chap[aria-pressed=true] b,.chap[aria-pressed=true] span{color:#fff}
+.chaptitle{font-weight:700;color:var(--navy);margin:2px 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{margin:0 0 4px;font-size:1.1rem;color:var(--navy)}
+.panel h3.sub2{margin:18px 0 4px;font-size:1.02rem;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.qbtn{text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;cursor:pointer;font:inherit}
+.qbtn:hover,.qbtn:focus-visible{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-l)}
+.qbtn b{display:block;color:var(--navy)}.qbtn span{font-size:.85rem;color:var(--muted)}
+.chhead{margin:18px 0 4px;font-weight:800;color:var(--navy);font-size:1.02rem;border-bottom:2px solid var(--navy);padding-bottom:2px}
+.unit{margin:14px 0 6px;padding:6px 10px;background:var(--teal-l);border-radius:8px;font-weight:700;color:var(--navy)}
+.skill{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #eef1f4}
+.skill .txt{font-size:.95rem}
+.rate{display:flex;gap:4px;flex-wrap:wrap}
+.rb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--muted);white-space:nowrap}
+.rb.r-can[aria-checked=true]{background:var(--good);border-color:var(--good);color:#fff}
+.rb.r-think[aria-checked=true]{background:#c98a00;border-color:#c98a00;color:#fff}
+.rb.r-help[aria-checked=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.go{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem;white-space:nowrap}
+.badge{display:inline-block;font-size:.75rem;border-radius:999px;padding:1px 8px;margin-left:4px;background:#eef1f4;color:var(--muted);white-space:nowrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;background:var(--teal);color:#fff}
+.btn.sm{padding:6px 14px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.plain{background:#eef1f4;color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.prog{margin:4px 0 12px}.progtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.95rem}
+.pbar{height:12px;background:#e6ebf0;border-radius:999px;overflow:hidden;margin:6px 0}.pbar div{height:100%;background:linear-gradient(90deg,var(--teal),var(--good));border-radius:999px;transition:width .4s}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}.steps span{padding:2px 10px;border-radius:999px;background:#eef1f4;color:var(--muted)}
+.steps span.now{background:var(--navy);color:#fff}.steps span.done{background:var(--good-l);color:var(--good)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.lvl{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.lvh{font-weight:700;margin-bottom:4px}.lvh span{color:var(--muted);font-weight:400}
+.l-help .lvh{color:var(--bad)}.l-think .lvh{color:var(--warn)}.l-can .lvh{color:var(--good)}
+.lvi{display:flex;justify-content:space-between;gap:6px;font-size:.88rem;padding:2px 0}.lvi.empty{color:var(--muted)}.lvi small{color:var(--muted);font-weight:700}
+.dots{letter-spacing:2px;color:var(--teal);white-space:nowrap}.chk{color:var(--good);font-size:.8rem;white-space:nowrap}
+.rules{font-size:.9rem;color:var(--muted);margin:6px 0 0;padding-left:18px}
+#practice .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#practice .title{font-weight:700;color:var(--navy)}
+.score{font-size:.9rem;color:var(--muted)}
+.chip{display:inline-block;background:var(--teal-l);color:var(--navy);font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.stem{font-size:1.02rem}
+.fig{display:block;width:100%;max-width:560px;height:auto;margin:10px auto}
+.fig .ax{stroke:#333;stroke-width:1.2}.fig .gr{stroke:#e1e5ea;stroke-width:1}.fig .tk{font-size:12px;text-anchor:middle;fill:#333}.fig .lb{font-size:13px;text-anchor:middle;fill:#222}
+.fig .dt{fill:#1b2a41}.fig .bar{fill:#cfdde3;stroke:#333;stroke-width:1}.fig .box{fill:#d9e7ec;stroke:#333;stroke-width:1.2}.fig .med{stroke:#1b2a41;stroke-width:2.6}
+.fig .crv{fill:none;stroke:#1b2a41;stroke-width:2}.fig .shade{fill:#2a7f8f;opacity:.35}.fig .dash{stroke:#b3261e;stroke-dasharray:5 4;stroke-width:1.4}
+.fig .vbox{fill:#fff;stroke:#333}.fig .vc{fill:#2a7f8f;fill-opacity:.12;stroke:#1b2a41;stroke-width:1.5}
+.tscroll{overflow-x:auto}
+.dt-table{border-collapse:collapse;margin:10px auto;font-size:.95rem}
+.dt-table th,.dt-table td{border:1px solid #9aa6b2;padding:4px 10px;text-align:center}
+.dt-table th{background:#eef3f6}
+.datalist{margin:8px 0;padding:8px 10px;background:#f4f7f9;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;word-spacing:2px}
+.stem table{border-collapse:collapse;margin:10px auto}
+.stem .s{text-align:right;padding-right:6px;border-right:2px solid #333;font-family:ui-monospace,monospace}.stem .l{padding-left:8px;font-family:ui-monospace,monospace;letter-spacing:3px}
+.stem .key{text-align:center;font-size:.85rem;color:var(--muted)}
+ol.roman{list-style:upper-roman;margin:8px 0 0 10px}
+.part{border-top:1px solid #eef1f4;margin-top:12px;padding-top:10px}
+.pp{font-weight:600;color:var(--navy)}
+.choices{margin:8px 0}
+.choices label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.choices label:hover{border-color:var(--teal)}
+.choices input{margin-top:4px}
+.choices .L{font-weight:700;color:var(--navy);min-width:20px}
+.choices label.right{border-color:var(--good);background:var(--good-l)}
+.choices label.wrong{border-color:var(--bad);background:var(--bad-l)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.numrow input{font:inherit;padding:8px 12px;border:1px solid #9aa6b2;border-radius:10px;width:180px}
+.ins{font:inherit;font-size:1.05rem;min-width:44px;padding:7px 10px;border:1px solid var(--teal);border-radius:10px;background:#fff;color:var(--teal);cursor:pointer}.ins:disabled{opacity:.45;cursor:not-allowed}
+.calc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 2px;padding:10px;background:#1f2a33;border-radius:10px;color:#e9f1f5}
+.calc code{font-size:1rem;color:#e9f1f5}
+.ci{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;width:84px;padding:5px 6px;border:2px solid #9aa6b2;border-radius:6px;background:#fff;color:var(--ink)}
+.ci.sel{width:auto}
+.ci.good,.li.good{border-color:var(--good);background:var(--good-l)}.ci.bad,.li.bad{border-color:var(--bad);background:var(--bad-l)}
+.labwrap{position:relative;max-width:560px;margin:4px auto 0}
+.labwrap .fig{margin:0 auto}
+.labrow{position:relative;height:40px;margin-top:-6.5%}
+.li{position:absolute;transform:translateX(-50%);width:12.5%;min-width:44px;font:inherit;font-size:.85rem;padding:4px 2px;text-align:center;border:2px solid #9aa6b2;border-radius:6px}
+.selfin{width:100%;font:inherit;padding:8px 10px;border:1px solid #9aa6b2;border-radius:10px;margin:8px 0 2px;resize:vertical}
+.model{margin-top:8px;padding:10px 12px;border-left:4px solid var(--teal);background:#f3f8fa;border-radius:6px}
+.selfrate{margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted)}
+.prow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.fb{border-radius:10px;padding:6px 12px;display:none;flex:1;min-width:200px}
+.fb.ok{display:block;background:var(--good-l);color:var(--good);font-weight:600}
+.fb.no{display:block;background:var(--bad-l);color:var(--bad)}
+.box2{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:none;background:#fbfcfd}
+.box2.show{display:block}
+.box2 h3{margin:0 0 4px;font-size:.95rem;color:var(--navy)}
+.tech{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.tech span{background:#eef3f6;border-radius:8px;padding:4px 10px;font-size:.88rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.banner{display:none}.banner.b-up,.banner.b-down{display:block;margin:10px 0;padding:10px 12px;border-radius:10px}
+.b-up{background:var(--good-l);color:var(--good)}.b-down{background:var(--warn-l);color:var(--warn)}
+.hidden{display:none!important}
+.gfig{display:block;width:100%;height:auto;margin:10px auto}
+.gfig .g{stroke:#1d2430;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.gfig .gd{stroke-dasharray:5 4;stroke-width:1.3}.gfig .thin{stroke-width:1.2}
+.gfig .gl{font-size:15px;text-anchor:middle;fill:#1d2430;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.gfig .gsm{font-size:12.5px}.gfig .gs{font-size:13.5px}
+.gfig .gdot{fill:#1d2430}.gfig .ghl{stroke:#2a7f8f;stroke-width:5}.gfig .gwood{stroke:#8a5a2b}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 3px;line-height:1.25}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.sol p{margin:6px 0}
+
+.vids{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.vids ul{margin:4px 0 2px;padding-left:0;list-style:none}.vids li{margin:2px 0}.vids a{color:var(--teal);text-decoration:none}.vids a:hover{text-decoration:underline}
+.foot{color:var(--muted);font-size:.82rem;margin:18px 0 6px;text-align:center}
+.foot a{color:var(--teal)}
+@media (max-width:640px){.chapbar{gap:4px;grid-template-columns:repeat(4,1fr)!important}.chap b{font-size:.88rem}.chap b i{display:none}.chap{padding:7px 2px}.chap span{display:none}.chap{text-align:center}.skill{grid-template-columns:1fr}.go{justify-self:start}.levels{grid-template-columns:1fr}.numrow input{width:auto;flex:1;min-width:110px}.ci{width:64px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Algebra 2/Trig · Fall Final Reviewer</h1>
+  <p>Lines and regression, functions, systems, quadratic functions, solving quadratics, and the topics from your class. Rate your skills, follow your study plan, and practice with new numbers every time, with hints and worked solutions. Have a graphing calculator and paper ready.</p>
+</div></header>
+<main>
+  <section id="home">
+    <div class="clsbar" role="group" aria-label="Choose your teacher">My teacher:
+      <button class="clsb" data-cls="D" aria-pressed="false">Mr. Dudley</button><button class="clsb" data-cls="M" aria-pressed="false">Mr. Murphy</button>
+      <span class="clsnote" id="clsNote"></span></div>
+    <nav class="chapbar" id="chapBar" aria-label="Choose a unit"></nav>
+    <div class="chaptitle" id="chapTitle"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="ican" aria-selected="true">1. Rate my skills</button>
+      <button class="tab" role="tab" data-tab="plan" aria-selected="false">2. My study plan</button>
+      <button class="tab" role="tab" data-tab="sheet" aria-selected="false">3. Mixed and multi-part practice</button>
+    </div>
+    <div class="panel" id="tab-ican">
+      <h2>How ready am I?</h2>
+      <p class="sub">For each skill, choose <b>I can</b>, <b>I think I can</b>, or <b>I need help</b>. Your ratings are saved on this device and set up your study plan. You can also practice any skill on its own.</p>
+      <div id="skillList"></div>
+      <div class="actions"><button class="btn" id="practiceHelp">Practice my “I need help” skills</button><span class="note" id="rateCount"></span></div>
+    </div>
+    <div class="panel hidden" id="tab-plan">
+      <h2>My study plan</h2>
+      <p class="sub">The plan covers the unit you picked above (or all units). It starts with your “I need help” skills, then your “I think I can” skills, and ends with a final check of every “I can” skill.</p>
+      <ul class="rules">
+        <li>Get <b>3 problems in a row right on the first try</b> and the skill moves up a level.</li>
+        <li><b>2 misses in a row</b> moves the skill down a level.</li>
+        <li>In the final check, each “I can” skill needs one problem right on the first try.</li>
+      </ul>
+      <p class="note" id="planNote"></p>
+      <div id="planProg"></div>
+      <div class="levels" id="planLevels"></div>
+      <div class="actions"><button class="btn" id="planStart">Start my study plan</button><button class="btn plain" id="planReset">Restart this plan</button><button class="btn plain" id="clearAll">Clear all my ratings and progress</button><span class="note" id="planMsg"></span></div>
+    </div>
+    <div class="panel hidden" id="tab-sheet">
+      <h2>Mixed practice</h2>
+      <p class="sub">Problems from every skill in a unit, in random order, like a test. Choose a unit above (or All for the whole final).</p>
+      <div class="grid" id="sheetGrid"></div>
+      <h3 class="sub2" id="frqTitle">Multi-part problems</h3>
+      <p class="sub">Several questions about one situation, like the free-response problems on the paper review. Each part is checked for you.</p>
+      <div class="grid" id="frqGrid"></div>
+    </div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <div class="top">
+      <button class="btn plain" id="backBtn">← Back</button>
+      <div class="title" id="pTitle"></div>
+      <div class="score" id="pScore"></div>
+    </div>
+    <div id="planBox" class="panel hidden" style="margin-bottom:12px"></div>
+    <div class="panel hidden" id="doneBox"><h2>🎉 Study plan complete!</h2><p class="sub">Every skill in this plan is at “I can” and passed the final check. Try another unit, or the All plan for the whole final.</p><button class="btn" id="doneBack">Back to my plan</button></div>
+    <div class="panel" id="card">
+      <div id="pChip"></div>
+      <div class="stem" id="pStem"></div>
+      <div id="pFig"></div>
+      <div id="pParts"></div>
+      <div class="banner" id="planBanner" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn ghost" id="hintBtn">Hint</button>
+        <button class="btn ghost" id="solBtn">Show solution</button>
+        <button class="btn plain" id="nextBtn">Next problem →</button>
+      </div>
+      <div class="box2" id="pHint"><h3>Hint</h3><div id="pHintTxt"></div></div>
+      <div class="box2" id="pSol"><h3>Solution</h3><div id="pSolTxt"></div></div>
+    </div>
+  </section>
+  <p class="foot">Made for the Algebra 2/Trig fall final review. The units match the “I can” table on your paper review. Your ratings and progress are saved only in this browser.</p>
+</main>
+<script>
+/* ===== core: random helpers, formatting, problem builders ===== */
+const R = {
+  int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+  nz: (a, b) => { let v = 0; while (v === 0) v = a + Math.floor(Math.random() * (b - a + 1)); return v; },
+  pick: a => a[Math.floor(Math.random() * a.length)],
+  shuffle: a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  sample: (a, k) => R.shuffle(a).slice(0, k),
+  chance: p => Math.random() < p,
+};
+const S = { sum: a => a.reduce((s, x) => s + x, 0), mean: a => a.reduce((s, x) => s + x, 0) / a.length };
+const F = {
+  r: (x, d = 2) => { const v = Math.round(x * 10 ** d) / 10 ** d; return (Object.is(v, -0) ? 0 : v).toFixed(d); },
+  g: x => String(Math.round(x * 1e6) / 1e6),
+};
+/* math formatting with a real minus sign */
+const M = s => String(s).replace(/-/g, '−');
+const n = x => M(F.g(x));                                        // number
+const nr = (x, d) => M(F.r(x, d));                               // rounded number
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const UF = { '0.5': '½', '0.25': '¼', '0.75': '¾', '0.333333': '⅓', '0.666667': '⅔' };
+function fr(p, q = 1) { // reduced fraction string p/q
+  if (q < 0) { p = -p; q = -q; }
+  const g = gcd(p, q); p /= g; q /= g;
+  if (q === 1) return n(p);
+  const u = UF[F.g(Math.abs(p / q))];
+  if (u && Math.abs(p) <= 2) return (p < 0 ? '−' : '') + u;
+  return (p < 0 ? '−' : '') + Math.abs(p) + '/' + q;
+}
+const coef = a => { // coefficient in front of a variable
+  if (a === 1) return ''; if (a === -1) return '−';
+  const u = UF[F.g(Math.abs(a))]; if (u) return (a < 0 ? '−' : '') + u;
+  return n(a);
+};
+/* polynomial a x² + b x + c (any zero terms dropped) */
+function poly(terms, v = 'x') { // terms: [[coef, power], ...]
+  let out = '';
+  for (const [c, p] of terms) {
+    if (c === 0) continue;
+    const varPart = p === 0 ? '' : p === 1 ? v : v + (p === 2 ? '²' : p === 3 ? '³' : p === 4 ? '⁴' : p === 5 ? '⁵' : '^' + p);
+    const mag = Math.abs(c), magS = p === 0 ? n(mag) : coef(mag);
+    if (!out) out = (c < 0 ? '−' : '') + magS + varPart;
+    else out += (c < 0 ? ' − ' : ' + ') + magS + varPart;
+  }
+  return out || '0';
+}
+const quad = (a, b, c) => poly([[a, 2], [b, 1], [c, 0]]);
+const lin = (m, b) => poly([[m, 1], [b, 0]]);
+const xm = h => h === 0 ? 'x' : h > 0 ? `(x − ${n(h)})` : `(x + ${n(-h)})`;   // (x − h)
+const xmp = h => h > 0 ? `x − ${n(h)}` : `x + ${n(-h)}`;                       // x − h without parentheses
+const sgn = k => k === 0 ? '' : k > 0 ? ` + ${n(k)}` : ` − ${n(-k)}`;
+const vform = (a, h, k) => `${coef(a)}${h === 0 ? 'x²' : xm(h) + '²'}${sgn(k)}`;
+const fform = (a, p, q) => `${coef(a)}${xm(p)}${xm(q)}`;
+const pt = (x, y) => `(${n(x)}, ${n(y)})`;
+const frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const ti = cmd => `<div class="tech"><span><b>Calculator:</b> <code>${cmd}</code></span></div>`;
+function dataTable(xl, yl, xs, ys) {
+  return `<div class="tscroll"><table class="dt-table"><tr><th>${xl}</th>${xs.map(x => `<td>${n(x)}</td>`).join('')}</tr><tr><th>${yl}</th>${ys.map(y => `<td>${n(y)}</td>`).join('')}</tr></table></div>`;
+}
+function linreg(xs, ys) {
+  const mx = S.mean(xs), my = S.mean(ys);
+  let sxy = 0, sxx = 0, syy = 0;
+  xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; });
+  const a = sxy / sxx; return { a, b: my - a * mx, r: sxy / Math.sqrt(sxx * syy) };
+}
+function quadRoots(a, b, c) { const D = b * b - 4 * a * c; if (D < 0) return []; const s = Math.sqrt(D); return [(-b - s) / (2 * a), (-b + s) / (2 * a)].sort((p, q) => p - q); }
+/* simplify √N → [k, r] with k√r */
+function sqrtSimp(N) { let k = 1, r = N; for (let f = 2; f * f <= r; f++) while (r % (f * f) === 0) { r /= f * f; k *= f; } return [k, r]; }
+const rad = (k, r) => r === 1 ? n(k) : (k === 1 ? '' : n(k)) + '√' + r;
+
+/* ---------- part builders ----------
+   A problem is { stem, fig, parts:[...], hint, sol, skills? }. Part types:
+   mc {choices, answer} · num {answer, tol, unit, show} · self {model}                                   */
+function mcPart(prompt, correct, distractors, extra = {}) {
+  const uniq = [...new Set([correct, ...distractors.filter(d => d !== correct)])].slice(0, 4);
+  if (uniq.length < 4) throw new Error('MC needs 4 unique options: ' + prompt);
+  const num = s => parseFloat(String(s).replace(/−/g, '-').replace(/[^\d.\-]/g, ''));
+  const ordered = extra.order ? extra.order.filter(o => uniq.includes(o)) : extra.sortNum ? uniq.slice().sort((a, b) => num(a) - num(b)) : R.shuffle(uniq);
+  return { type: 'mc', prompt, choices: ordered, answer: ordered.indexOf(correct), ...extra };
+}
+function numPart(prompt, answer, tol, extra = {}) {
+  if (!isFinite(answer)) throw new Error('bad numeric answer: ' + prompt);
+  return { type: 'num', prompt, answer, tol, ...extra };
+}
+function selfPart(prompt, model) { return { type: 'self', prompt, model }; }
+function one(part, extra) { const p = { ...part, prompt: '' }; return { stem: part.prompt, parts: [p], ...extra }; }
+function MC(stem, correct, distractors, extra = {}) { const { fig, hint, sol, ...rest } = extra; return one(mcPart(stem, correct, distractors, rest), { fig, hint, sol }); }
+function NUM(stem, answer, tol, extra = {}) { const { fig, hint, sol, ...rest } = extra; return one(numPart(stem, answer, tol, rest), { fig, hint, sol }); }
+/* exact answers (fractions allowed) and rounded answers */
+const numX = (prompt, ans, extra = {}) => numPart(prompt, ans, 0.001, { show: n(ans), ...extra });
+const NUMX = (stem, ans, extra = {}) => NUM(stem, ans, 0.001, { show: n(ans), ...extra });
+const num1 = (prompt, ans, extra = {}) => numPart(prompt, ans, 0.051, { show: nr(ans, 1), ...extra });
+const NUM1 = (stem, ans, extra = {}) => NUM(stem, ans, 0.051, { show: nr(ans, 1), ...extra });
+const num2 = (prompt, ans, extra = {}) => numPart(prompt, ans, 0.0051, { show: nr(ans, 2), note: 'Round to the nearest hundredth (round only at the end).', ...extra });
+const NUM2 = (stem, ans, extra = {}) => NUM(stem, ans, 0.0051, { show: nr(ans, 2), note: 'Round to the nearest hundredth (round only at the end).', ...extra });
+
+function parseAnswer(s) {
+  s = String(s).trim().replace(/½/g, '1/2').replace(/⅓/g, '1/3').replace(/⅔/g, '2/3').replace(/¼/g, '1/4').replace(/¾/g, '3/4').replace(/,/g, '').replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/°/g, '').replace(/^\$/, '')
+    .replace(/^[a-z]=/i, '').replace(/(cm|mm|m|in\.?|ft|yd|units?|s|sec|seconds|mi\/h|cups?)$/i, '').replace(/sqrt/gi, '√').replace(/\*/g, '');
+  if (!s) return NaN;
+  let m = s.match(/^(-?\d*\.?\d*)√\(?(\d*\.?\d+)\)?$/);
+  if (m) { const k = m[1] === '' ? 1 : m[1] === '-' ? -1 : Number(m[1]); return k * Math.sqrt(Number(m[2])); }
+  if (/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)) { const [a, b] = s.split('/').map(Number); return a / b; }
+  if (/^-?\d*\.?\d+$/.test(s)) return Number(s);
+  return NaN;
+}
+function checkNum(part, input) {
+  const v = parseAnswer(input);
+  if (isNaN(v)) return { ok: false, bad: true };
+  if (Math.abs(v - part.answer) <= part.tol) return { ok: true };
+  if (part.tol >= 0.005 && Math.abs(v - part.answer) <= part.tol * 3 && !/√|sqrt/i.test(input)) return { ok: false, note: 'You are very close. Check your rounding: round only at the last step.' };
+  return { ok: false };
+}
+
+/* registries */
+const CHAPTERS = [], SKILLS = [], G = {}, VIDEOS = {}, FRQS = [];
+
+/* =====================================================================
+   Units and skills (wording matches the paper review's "I can" table)
+   ===================================================================== */
+function unit(id, name, short, cls, list) {
+  CHAPTERS.push({ id, name, short, cls, secs: [[id, name]] });
+  list.forEach(([sid, sh, text]) => SKILLS.push({ id: sid, ch: id, sec: id, short: sh, text }));
+}
+unit('L', 'Lines and linear regression', 'Lines', null, [
+  ['l1', 'Slope from two points', 'I can find the slope of a line from two points.'],
+  ['l2', 'Write the equation of a line', 'I can write the equation of a line in slope-intercept or point-slope form.'],
+  ['l3', 'Standard form', 'I can find the slope and intercepts of a line in standard form, Ax + By = C.'],
+  ['l4', 'Linear models in context', 'I can write a linear model from a situation and interpret its slope and y-intercept.'],
+  ['l5', 'Linear regression', 'I can use linear regression on my calculator to make a prediction and interpret the slope.'],
+]);
+unit('F', 'Functions', 'Functions', null, [
+  ['f1', 'Is it a function?', 'I can tell whether a relation is a function.'],
+  ['f2', 'Evaluate a function', 'I can evaluate a function and solve f(x) = k.'],
+  ['f3', 'Domain and range', 'I can state the domain and range.'],
+  ['f4', 'Translations', 'I can describe and write translations, y = f(x − h) + k.'],
+]);
+unit('S', 'Systems of equations and inequalities', 'Systems', null, [
+  ['s1', 'Solve a system', 'I can solve a system by substitution or elimination.'],
+  ['s2', 'Number of solutions', 'I can tell whether a system has one solution, no solution, or infinitely many solutions.'],
+  ['s3', 'Linear inequalities', 'I can write and graph linear inequalities and test a point in a system of inequalities.'],
+]);
+unit('Q', 'Quadratic functions', 'Quadratics', null, [
+  ['q1', 'Vertex form features', 'I can find the vertex, axis of symmetry, and maximum or minimum from vertex form.'],
+  ['q2', 'Vertex form from a vertex and a point', 'I can write a quadratic in vertex form from its vertex and one other point.'],
+  ['q3', 'Expand or complete the square', 'I can rewrite a quadratic between vertex form and standard form (expand, or complete the square).'],
+  ['q4', 'Vertex from standard form', 'I can find the vertex from standard form using x = −b/(2a).'],
+  ['q5', 'Transformations of y = x²', 'I can describe the transformations of y = x².'],
+]);
+unit('E', 'Solving quadratic equations', 'Solving', null, [
+  ['e1', 'Discriminant', 'I can use the discriminant to find the number of real solutions.'],
+  ['e2', 'Quadratic formula', 'I can solve with the quadratic formula and give exact answers.'],
+  ['e3', 'Square roots', 'I can solve by taking square roots.'],
+  ['e4', 'Calculator solving in context', 'I can solve a quadratic on my calculator and choose the solution that fits the situation.'],
+]);
+unit('D', 'Mr. Dudley’s class: quadratics Days 1–5', 'Days 1–5', 'D', [
+  ['d1', 'Factored form', 'I can find the x-intercepts, axis of symmetry, and vertex from factored form.'],
+  ['d2', 'Write factored form', 'I can write a quadratic in factored form from its x-intercepts and one other point.'],
+  ['d3', 'Quadratic through three points', 'I can find the quadratic through three points (algebra, QuadReg, or PlySmlt2).'],
+  ['d4', 'The car jump', 'I can use a jump model to find the highest point, the launch height, and where to put the cup.'],
+]);
+unit('M', 'Mr. Murphy’s class', 'Murphy topics', 'M', [
+  ['m1', 'Absolute value equations', 'I can solve absolute value equations.'],
+  ['m2', 'Absolute value inequalities', 'I can solve absolute value inequalities.'],
+  ['m3', 'Complex numbers', 'I can add and multiply complex numbers and find complex solutions.'],
+  ['m4', 'Piecewise and absolute value graphs', 'I can evaluate a piecewise function and find the vertex of an absolute value graph.'],
+  ['m5', 'Exponents and end behavior', 'I can use exponent rules and describe the end behavior of a polynomial.'],
+]);
+
+const par = x => x < 0 ? `(${n(x)})` : n(x);
+const frx = (p, q) => { const g = gcd(p, q); p /= g; q /= g; if (q < 0) { p = -p; q = -q; } if (q === 1) return coef(p) + 'x'; const u = UF[F.g(Math.abs(p / q))]; return (p < 0 ? '−' : '') + (u && Math.abs(p) <= 2 ? u : `(${Math.abs(p)}/${q})`) + 'x'; };
+/* =====================================================================
+   Lines and linear regression
+   ===================================================================== */
+G.l1 = () => {
+  if (R.chance(0.2)) {
+    const x = R.int(-6, 6), y1 = R.int(-8, 8), y2 = R.nz(-8, 8) + y1, vert = R.chance(0.5);
+    const A = vert ? [x, y1] : [y1, x], B = vert ? [x, y2] : [y2, x];
+    return MC(`What is the slope of the line through ${pt(...A)} and ${pt(...B)}?`, vert ? 'undefined' : '0', [vert ? '0' : 'undefined', '1', '−1'],
+      { hint: 'Slope = (change in y)/(change in x). What happens when one of those changes is 0?', sol: vert ? `<p>The x-values are the same, so the change in x is 0. Dividing by 0 is undefined: this is a vertical line, so the slope is <b>undefined</b>.</p>` : `<p>The y-values are the same, so the change in y is 0. The slope is 0/${n(B[0] - A[0])} = <b>0</b> (a horizontal line).</p>` });
+  }
+  const x1 = R.int(-8, 8), y1 = R.int(-9, 9), x2 = R.int(-8, 8), y2 = R.int(-9, 9);
+  if (x1 === x2 || y1 === y2) throw 0;
+  const dy = y2 - y1, dx = x2 - x1;
+  return NUMX(`What is the slope of the line through ${pt(x1, y1)} and ${pt(x2, y2)}? (A fraction like −3/4 is fine.)`, dy / dx,
+    { show: fr(dy, dx), hint: 'Slope m = (y₂ − y₁)/(x₂ − x₁). Subtract in the same order on top and bottom, and watch the signs.',
+      sol: `<p>m = (${n(y2)} − ${y1 < 0 ? '(' + n(y1) + ')' : n(y1)}) / (${n(x2)} − ${x1 < 0 ? '(' + n(x1) + ')' : n(x1)}) = ${n(dy)}/${n(dx)} = <b>${fr(dy, dx)}</b></p>` });
+};
+G.l2 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) { // point + slope -> slope-intercept
+    const q = R.pick([1, 1, 2, 3]), p = R.nz(-5, 5), m = p / q, x1 = q * R.nz(-3, 3), y1 = R.int(-8, 8), b = y1 - m * x1;
+    if (gcd(p, q) !== 1) throw 0;
+    const mS = fr(p, q);
+    return MC(`Which equation is the line with slope ${mS} that passes through ${pt(x1, y1)}?`, 'y = ' + polyFrac(m, b, p, q),
+      ['y = ' + polyFrac(m, y1, p, q), 'y = ' + polyFrac(m, y1 + m * x1, p, q), 'y = ' + polyFrac(m, -b, p, q), 'y = ' + polyFrac(-m, b, -p, q)],
+      { hint: 'Start with y = mx + b. Substitute the slope and the point, then solve for b.', sol: `<p>${n(y1)} = ${mS}(${n(x1)}) + b, so ${n(y1)} = ${n(m * x1)} + b and b = <b>${n(b)}</b>.</p><p>y = ${polyFrac(m, b, p, q)}</p>` });
+  }
+  if (v === 1) { // two points -> slope-intercept
+    const m = R.nz(-5, 5), b = R.int(-9, 9), x1 = R.int(-4, 4), x2 = x1 + R.int(1, 4), y1 = m * x1 + b, y2 = m * x2 + b;
+    return MC(`Which equation, in slope-intercept form, is the line through ${pt(x1, y1)} and ${pt(x2, y2)}?`, 'y = ' + lin(m, b),
+      ['y = ' + lin(m, y1), 'y = ' + lin(-m, b), 'y = ' + lin(m, -b), 'y = ' + lin(m, y2)],
+      { hint: 'Find the slope first. Then put one point into y = mx + b and solve for b.', sol: `<p>m = (${n(y2)} − ${par(y1)})/(${n(x2)} − ${par(x1)}) = ${n(y2 - y1)}/${n(x2 - x1)} = ${n(m)}</p><p>${n(y1)} = ${n(m)}(${n(x1)}) + b, so b = ${n(b)}.</p><p><b>y = ${lin(m, b)}</b></p>` });
+  }
+  const m = R.nz(-6, 6), x1 = R.nz(-7, 7), y1 = R.nz(-7, 7);
+  const ps = (yy, xx, mm) => `y ${yy > 0 ? '− ' + n(yy) : '+ ' + n(-yy)} = ${n(mm)}(x ${xx > 0 ? '− ' + n(xx) : '+ ' + n(-xx)})`;
+  return MC(`Which equation, in point-slope form, is the line with slope ${n(m)} through ${pt(x1, y1)}?`, ps(y1, x1, m),
+    [ps(-y1, -x1, m), ps(y1, -x1, m), ps(x1, y1, m)],
+    { hint: 'Point-slope form is y − y₁ = m(x − x₁). Subtracting a negative number turns into adding.', sol: `<p>y − (${n(y1)}) = ${n(m)}(x − (${n(x1)}))</p><p><b>${ps(y1, x1, m)}</b></p>` });
+};
+function polyFrac(m, b, p = null, q = 1) { // y = (p/q)x + b, written with a fraction slope when needed
+  if (p === null || q === 1 || Number.isInteger(m)) return lin(m, b);
+  const g = gcd(p, q); p /= g; q /= g; if (q < 0) { p = -p; q = -q; }
+  return frx(p, q) + sgn(b);
+}
+G.l3 = () => {
+  const v = R.int(0, 3);
+  // build A x + B y = C from integer intercepts p (x-int) and r (y-int)
+  const p = R.nz(-9, 9), r = R.nz(-9, 9);
+  let A = r, B = p, C = p * r; const g = gcd(gcd(A, B), C); A /= g; B /= g; C /= g; if (A < 0) { A = -A; B = -B; C = -C; }
+  if (Math.abs(A) === Math.abs(B) && R.chance(0.5)) throw 0;
+  const eq = `${poly([[A, 1]])} ${B < 0 ? '− ' + coef(-B) : '+ ' + coef(B)}y = ${n(C)}`;
+  if (v === 0) return NUMX(`What is the x-coordinate of the x-intercept of ${eq}?`, p, { hint: 'At the x-intercept, y = 0. Put 0 in for y and solve for x.', sol: `<p>Put y = 0: ${coef(A)}x = ${n(C)}, so x = <b>${n(p)}</b>. The x-intercept is ${pt(p, 0)}.</p>` });
+  if (v === 1) return NUMX(`What is the y-coordinate of the y-intercept of ${eq}?`, r, { hint: 'At the y-intercept, x = 0. Put 0 in for x and solve for y.', sol: `<p>Put x = 0: ${coef(B)}y = ${n(C)}, so y = <b>${n(r)}</b>. The y-intercept is ${pt(0, r)}.</p>` });
+  if (v === 2) return NUMX(`What is the slope of ${eq}? (A fraction like −3/4 is fine.)`, -A / B, { show: fr(-A, B), hint: 'Solve for y to get slope-intercept form, or use slope = −A/B.', sol: `<p>${n(B)}y = ${poly([[-A, 1], [C, 0]])}, so y = ${frx(-A, B)} ${C / B < 0 ? '− ' + fr(-C, B) : '+ ' + fr(C, B)}.</p><p>The slope is <b>${fr(-A, B)}</b>.</p>` });
+  // y = (a/c)x + d  -> standard form
+  const c = R.pick([2, 3, 4, 5]), a = R.nz(-7, 7), d = R.nz(-6, 6); if (gcd(a, c) !== 1) throw 0;
+  let A2 = -a, B2 = c, C2 = c * d; if (A2 < 0) { A2 = -A2; B2 = -B2; C2 = -C2; }
+  const st = (aa, bb, cc) => `${poly([[aa, 1]])} ${bb < 0 ? '− ' + coef(-bb) : '+ ' + coef(bb)}y = ${n(cc)}`;
+  return MC(`Which is y = ${frx(a, c)} ${d < 0 ? '− ' + n(-d) : '+ ' + n(d)} written in standard form, Ax + By = C, with integers?`, st(A2, B2, C2),
+    [st(A2, -B2, C2), st(A2, B2, d), st(Math.abs(a), c, d), st(A2, B2, -C2)],
+    { hint: `Multiply every term by ${c} to clear the fraction. Then move the x-term to the left side.`, sol: `<p>${c}y = ${n(a)}x + ${n(c * d)}</p><p>${n(-a)}x + ${c}y = ${n(c * d)}${A2 !== -a ? `, then multiply by −1 so A is positive: ${st(A2, B2, C2)}` : ''}</p><p><b>${st(A2, B2, C2)}</b></p>` });
+};
+const CONTEXTS = [
+  { who: 'A plumber', fee: 'flat service fee', per: 'hour', x: 'h', xu: 'hours', y: 'C' },
+  { who: 'A rideshare company', fee: 'base fee', per: 'mile', x: 'm', xu: 'miles', y: 'C' },
+  { who: 'A gym', fee: 'sign-up fee', per: 'month', x: 'm', xu: 'months', y: 'C' },
+  { who: 'A phone plan', fee: 'one-time activation fee', per: 'month', x: 'm', xu: 'months', y: 'C' },
+  { who: 'A bowling alley', fee: 'shoe rental fee', per: 'game', x: 'g', xu: 'games', y: 'C' },
+];
+G.l4 = () => {
+  const c = R.pick(CONTEXTS), fee = R.int(4, 60), rate = R.pick([1.5, 2, 2.5, 3, 4, 4.5, 5, 6, 7.5, 8, 12, 15, 25, 35]);
+  const x1 = R.int(2, 4), x2 = x1 + R.int(2, 6), y1 = fee + rate * x1, y2 = fee + rate * x2;
+  const stem = `${c.who} charges a ${c.fee} plus a cost per ${c.per}. ${F.g(x1)} ${c.xu} cost $${y1.toFixed(2)}. ${F.g(x2)} ${c.xu} cost $${y2.toFixed(2)}.`;
+  const v = R.int(0, 3);
+  const work = `<p>Slope = (${y2.toFixed(2)} − ${y1.toFixed(2)})/(${x2} − ${x1}) = $${rate.toFixed(2)} per ${c.per}.</p><p>${y1.toFixed(2)} = ${F.g(rate)}(${x1}) + b, so b = $${fee.toFixed(2)}.</p><p>${c.y} = ${F.g(rate)}${c.x} + ${fee}</p>`;
+  if (v === 0) return NUMX(stem + ` What is the cost per ${c.per}, in dollars?`, rate, { show: '$' + rate.toFixed(2), hint: 'The cost per unit is the slope: (change in cost)/(change in ' + c.xu + ').', sol: work });
+  if (v === 1) return NUMX(stem + ` What is the ${c.fee}, in dollars?`, fee, { show: '$' + fee.toFixed(2), hint: 'Find the slope first, then put one data point into C = mx + b and solve for b. The fee is the y-intercept.', sol: work });
+  if (v === 2) { const x3 = x2 + R.int(2, 8); return NUMX(stem + ` What is the cost of ${x3} ${c.xu}, in dollars?`, fee + rate * x3, { show: '$' + (fee + rate * x3).toFixed(2), hint: 'Write the equation C = mx + b, then substitute.', sol: work + `<p>${c.y} = ${F.g(rate)}(${x3}) + ${fee} = <b>$${(fee + rate * x3).toFixed(2)}</b></p>` }); }
+  return MC(`${c.who} charges ${c.y} = ${F.g(rate)}${c.x} + ${fee} dollars for ${c.x} ${c.xu}. What does ${F.g(rate)} represent?`, `the cost for each additional ${c.per}`,
+    [`the ${c.fee}`, `the total cost for 1 ${c.per}`, `the number of ${c.xu} you can buy for $${fee}`],
+    { hint: 'In y = mx + b, the slope m is the change in y for each 1-unit increase in x.', sol: `<p>${F.g(rate)} is the slope: each additional ${c.per} adds $${rate.toFixed(2)}. The ${fee} is the ${c.fee} (the y-intercept).</p>` });
+};
+const REG = [
+  { xl: 'Hours studied, x', yl: 'Test score, y', xs: [1, 2, 3, 4, 5, 6, 7], m: [3, 6], b: [52, 65], noise: 3, what: 'hours studied', yw: 'test score', yu: 'points', xu: 'hour', each: 'each additional hour studied' },
+  { xl: 'Temperature (°F), x', yl: 'Cups of cocoa sold, y', xs: [30, 35, 40, 45, 50, 55], m: [-2, -1.2], b: [130, 160], noise: 3, what: 'temperature', yw: 'cups sold', yu: 'cups', xu: 'degree', each: 'each additional degree of temperature' },
+  { xl: 'Age of car (years), x', yl: 'Value ($1000s), y', xs: [1, 2, 3, 4, 5, 6, 7], m: [-3.2, -2], b: [26, 34], noise: 1.2, what: 'age', yw: 'value', yu: 'thousand dollars', xu: 'year', each: 'each additional year of age' },
+  { xl: 'Minutes of practice, x', yl: 'Free throws made (of 50), y', xs: [5, 10, 15, 20, 25, 30], m: [0.6, 1.1], b: [8, 15], noise: 2, what: 'practice time', yw: 'free throws made', yu: 'free throws', xu: 'minute', each: 'each additional minute of practice' },
+];
+function regData() {
+  const c = R.pick(REG), m = c.m[0] + Math.random() * (c.m[1] - c.m[0]), b = c.b[0] + Math.random() * (c.b[1] - c.b[0]);
+  const ys = c.xs.map(x => Math.round(m * x + b + (Math.random() * 2 - 1) * c.noise));
+  const L = linreg(c.xs, ys); if (Math.abs(L.r) < 0.9) throw 0;
+  return { c, ys, L };
+}
+G.l5 = () => {
+  const { c, ys, L } = regData(), a2 = +F.r(L.a, 2), b2 = +F.r(L.b, 2);
+  const eqS = (a, b) => `y = ${nr(a, 2)}x ${b < 0 ? '− ' + F.r(-b, 2) : '+ ' + F.r(b, 2)}`;
+  const tbl = dataTable(c.xl, c.yl, c.xs, ys), steps = ti('STAT → 1: Edit (x in L1, y in L2) → STAT → CALC → 4: LinReg(ax+b)');
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const rev = linreg(ys, c.xs);
+    return MC(`Use your calculator. Which is the linear regression equation, rounded to two decimal places?${tbl}`, eqS(L.a, L.b),
+      [eqS(L.b, L.a), eqS(rev.a, rev.b), eqS(L.a + (R.chance(.5) ? 0.5 : -0.5), L.b + 2)],
+      { hint: 'Enter x in L1 and y in L2, then run LinReg(ax+b). a is the slope and b is the y-intercept.' + steps, sol: `<p>LinReg gives a ≈ ${nr(L.a, 2)} and b ≈ ${nr(L.b, 2)} (r ≈ ${nr(L.r, 3)}).</p><p><b>${eqS(L.a, L.b)}</b></p>` });
+  }
+  if (v === 1) {
+    const x0 = c.xs[Math.floor(c.xs.length / 2)] + (c.xs[1] - c.xs[0]) / 2 + (R.chance(.5) ? 0 : c.xs[1] - c.xs[0]);
+    const yhat = L.a * x0 + L.b;
+    return NUM1(`Use linear regression on your calculator to predict the ${c.yw} when the ${c.what} is ${n(x0)}. Round to the nearest tenth.${tbl}`, yhat,
+      { hint: 'Find the regression equation with LinReg(ax+b), then substitute the x-value. Use the unrounded a and b if you can (VARS → Statistics → EQ → RegEQ).' + steps, sol: `<p>${eqS(L.a, L.b)}</p><p>ŷ = ${nr(L.a, 4)}(${n(x0)}) + ${nr(L.b, 4)} ≈ <b>${nr(yhat, 1)}</b> ${c.yu}</p>` });
+  }
+  const up = L.a > 0;
+  return MC(`The regression line for this data is ${eqS(L.a, L.b)}. What does the slope mean?${tbl}`,
+    `For ${c.each}, the predicted ${c.yw} ${up ? 'increases' : 'decreases'} by about ${nr(Math.abs(L.a), 2)} ${c.yu}.`,
+    [`For ${c.each}, the predicted ${c.yw} ${up ? 'decreases' : 'increases'} by about ${nr(Math.abs(L.a), 2)} ${c.yu}.`,
+     `When the ${c.what} is 0, the predicted ${c.yw} is ${nr(Math.abs(L.a), 2)} ${c.yu}.`,
+     `For each additional ${c.yu.replace(/s$/, '')} of ${c.yw}, the ${c.what} changes by about ${nr(Math.abs(L.a), 2)}.`],
+    { hint: 'The slope is the predicted change in y for each 1-unit increase in x. Use the units of both variables.', sol: `<p>The slope ${nr(L.a, 2)} means the predicted ${c.yw} ${up ? 'goes up' : 'goes down'} by about ${nr(Math.abs(L.a), 2)} ${c.yu} for each additional ${c.xu}.</p>` });
+};
+
+/* =====================================================================
+   Functions
+   ===================================================================== */
+function relSet(isFn) {
+  const xs = R.sample([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], 3); const pts = xs.map(x => [x, R.int(-5, 7)]);
+  if (!isFn) { const y2 = pts[0][1] + R.nz(-4, 4); pts.push([pts[0][0], y2]); pts.splice(1, 1); }
+  else if (R.chance(.5)) pts[1][1] = pts[0][1];   // repeated y-values are fine
+  return '{' + R.shuffle(pts).map(p => pt(...p)).join(', ') + '}';
+}
+G.f1 = () => {
+  if (R.chance(0.7)) {
+    const not = R.chance(0.5);
+    const right = relSet(!not), others = [relSet(not), relSet(not), relSet(not)];
+    return MC(`Which relation is ${not ? '<b>not</b> ' : ''}a function?`, right, others,
+      { hint: 'A relation is a function when every input (x-value) has exactly one output. Look for an x-value that repeats with a different y-value. Repeated y-values are fine.', sol: `<p>${not ? 'This relation has an x-value paired with two different y-values, so it is not a function' : 'Each x-value appears only once, so this is a function'}: <b>${right}</b>.</p>` });
+  }
+  const notFns = ['x = y²', 'x² + y² = 25', 'x = 4', 'y² = x + 1'], fns = ['y = x²', 'y = 3x − 2', 'y = |x|', 'y = −2', 'y = x² − 4x + 1'];
+  return MC('Which equation does <b>not</b> describe y as a function of x?', R.pick(notFns), R.sample(fns, 3),
+    { hint: 'Try an x-value. If it gives two different y-values, y is not a function of x (it fails the vertical line test).', sol: '<p>For example, in x = y², x = 4 gives y = 2 and y = −2. In x = 4, the graph is a vertical line. An equation like that is not a function.</p>' });
+};
+G.f2 = () => {
+  if (R.chance(0.6)) {
+    const a = R.nz(-3, 3), b = R.int(-6, 6), c = R.int(-9, 9), x = R.nz(-4, 4), val = a * x * x + b * x + c;
+    return NUMX(`If f(x) = ${quad(a, b, c)}, what is f(${n(x)})?`, val,
+      { hint: 'Replace every x with the number in parentheses. Square first, and remember (−3)² = 9 but −3² means −9.', sol: `<p>f(${n(x)}) = ${coef(a)}(${n(x)})² ${b < 0 ? '−' : '+'} ${n(Math.abs(b))}(${n(x)}) ${c < 0 ? '−' : '+'} ${n(Math.abs(c))} = ${n(a * x * x)} ${b * x < 0 ? '−' : '+'} ${n(Math.abs(b * x))} ${c < 0 ? '−' : '+'} ${n(Math.abs(c))} = <b>${n(val)}</b></p>` });
+  }
+  const m = R.nz(-6, 6), b = R.int(-10, 10), x = R.int(-8, 8), t = m * x + b;
+  return NUMX(`Let g(x) = ${lin(m, b)}. Find x when g(x) = ${n(t)}.`, x, { hint: 'Set the expression equal to the output and solve for x.', sol: `<p>${lin(m, b)} = ${n(t)}</p><p>${n(m)}x = ${n(t - b)}, so x = <b>${n(x)}</b>.</p>` });
+};
+G.f3 = () => {
+  if (R.chance(0.6)) {
+    const xs = R.sample([-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6], 4), ys = xs.map(() => R.int(-5, 6)); ys[2] = ys[0];
+    const pts = xs.map((x, i) => pt(x, ys[i])), dom = [...new Set(xs)].sort((a, b) => a - b), rng = [...new Set(ys)].sort((a, b) => a - b);
+    const set = a => '{' + a.map(n).join(', ') + '}', both = [...new Set([...xs, ...ys])].sort((a, b) => a - b);
+    const askD = R.chance(.5);
+    return MC(`What is the ${askD ? 'domain' : 'range'} of {${pts.join(', ')}}?`, set(askD ? dom : rng), [set(askD ? rng : dom), set(both), 'all real numbers'],
+      { hint: 'The domain is the set of x-values (inputs). The range is the set of y-values (outputs). List each value once.', sol: `<p>Domain (x-values): ${set(dom)}. Range (y-values): ${set(rng)}.</p><p>The ${askD ? 'domain' : 'range'} is <b>${set(askD ? dom : rng)}</b>.</p>` });
+  }
+  const a = R.pick([-3, -2, -1, -0.5, 0.5, 1, 2, 3]), h = R.int(-6, 6), k = R.int(-9, 9), up = a > 0;
+  return MC(`What is the range of y = ${vform(a, h, k)}?`, `y ${up ? '≥' : '≤'} ${n(k)}`, [`y ${up ? '≤' : '≥'} ${n(k)}`, `y ${up ? '≥' : '≤'} ${n(h)}`, 'all real numbers'],
+    { hint: 'Find the vertex (h, k). If the parabola opens up, k is the lowest y-value; if it opens down, k is the highest.', sol: `<p>The vertex is ${pt(h, k)} and a = ${n(a)} ${up ? '> 0, so it opens up and k is a minimum' : '< 0, so it opens down and k is a maximum'}.</p><p>Range: <b>y ${up ? '≥' : '≤'} ${n(k)}</b></p>` });
+};
+const trDesc = (h, k) => [h ? (h > 0 ? `right ${h}` : `left ${-h}`) : '', k ? (k > 0 ? `up ${k}` : `down ${-k}`) : ''].filter(Boolean).join(', ');
+G.f4 = () => {
+  const h = R.nz(-7, 7), k = R.nz(-7, 7), g = `f(${xmp(h)})${sgn(k)}`;
+  if (R.chance(0.5)) return MC(`The function g is defined by g(x) = ${g}. How is the graph of f moved to get the graph of g?`, trDesc(h, k), [trDesc(-h, k), trDesc(-h, -k), trDesc(k, h) === trDesc(h, k) ? trDesc(h, -k) : trDesc(k, h)],
+    { hint: 'Inside the parentheses, x − h moves the graph right h (the opposite of what it looks like). Outside, + k moves it up k.', sol: `<p>${xmp(h)} means ${h > 0 ? 'right' : 'left'} ${Math.abs(h)}; ${k > 0 ? '+ ' + k + ' means up ' + k : '− ' + -k + ' means down ' + -k}.</p><p><b>${trDesc(h, k)}</b></p>` });
+  return MC(`The graph of f is moved ${trDesc(h, k)}. Which function describes the new graph?`, `g(x) = ${g}`, [`g(x) = f(${xmp(-h)})${sgn(k)}`, `g(x) = f(${xmp(k)})${sgn(h)}`, `g(x) = f(${xmp(-h)})${sgn(-k)}`],
+    { hint: 'Right h is f(x − h). Up k is + k after the function.', sol: `<p>${h > 0 ? 'Right' : 'Left'} ${Math.abs(h)} → f(${xmp(h)}); ${k > 0 ? 'up' : 'down'} ${Math.abs(k)} → ${sgn(k).trim()}.</p><p><b>g(x) = ${g}</b></p>` });
+};
+
+/* =====================================================================
+   Systems
+   ===================================================================== */
+const stdEq = (A, B, C) => `${poly([[A, 1]])} ${B < 0 ? '− ' + coef(-B) : '+ ' + coef(B)}y = ${typeof C === 'string' ? C : n(C)}`;
+G.s1 = () => {
+  const x0 = R.int(-6, 6), y0 = R.int(-6, 6);
+  if (R.chance(0.5)) { // substitution
+    const m = R.nz(-4, 4), b = y0 - m * x0, A = R.nz(-5, 5), B = R.nz(-4, 4), C = A * x0 + B * y0;
+    if (A * 1 + B * m === 0) throw 0;
+    // distractors: fits only one equation
+    const xa = x0 + R.nz(-3, 3), da = [xa, m * xa + b];
+    const yb = R.int(-6, 6); if (A === 0) throw 0; const xb = (C - B * yb) / A; const db = Number.isInteger(xb) ? [xb, yb] : [y0, x0];
+    return MC(`Solve the system: y = ${lin(m, b)} and ${stdEq(A, B, C)}.`, pt(x0, y0), [pt(y0, x0), pt(...da), pt(...db), pt(-x0, -y0)].filter(s => s !== pt(x0, y0)),
+      { hint: 'Substitute the expression for y into the second equation, solve for x, then find y.', sol: `<p>${coef(A)}x ${B < 0 ? '−' : '+'} ${Math.abs(B) === 1 ? '' : n(Math.abs(B))}(${lin(m, b)}) = ${n(C)}</p><p>${coef(A + B * m)}x ${B * b < 0 ? '−' : '+'} ${n(Math.abs(B * b))} = ${n(C)}, so x = ${n(x0)}.</p><p>y = ${n(m)}(${n(x0)}) ${b < 0 ? '−' : '+'} ${n(Math.abs(b))} = ${n(y0)}. Solution: <b>${pt(x0, y0)}</b></p>` });
+  }
+  const B1 = R.nz(-5, 5), k = R.pick([1, 1, 2, 3]), B2 = -B1 * k, A1 = R.nz(-5, 5), A2 = R.nz(-5, 5);
+  if (A1 * k + A2 === 0) throw 0;
+  const C1 = A1 * x0 + B1 * y0, C2 = A2 * x0 + B2 * y0;
+  return { stem: `Solve the system by elimination: ${stdEq(A1, B1, C1)} and ${stdEq(A2, B2, C2)}.`, parts: [numX('x =', x0), numX('y =', y0)],
+    hint: k === 1 ? 'The y-terms are opposites. Add the equations to eliminate y.' : `Multiply the first equation by ${k} so the y-terms are opposites, then add.`,
+    sol: `<p>${k === 1 ? 'Add the equations' : `Multiply the first equation by ${k}: ${stdEq(A1 * k, B1 * k, C1 * k)}. Add`}: ${coef(A1 * k + A2)}x = ${n(C1 * k + C2)}, so x = ${n(x0)}.</p><p>Substitute: ${n(A1)}(${n(x0)}) ${B1 < 0 ? '−' : '+'} ${n(Math.abs(B1))}y = ${n(C1)}, so y = ${n(y0)}. Solution: <b>${pt(x0, y0)}</b></p>` };
+};
+G.s2 = () => {
+  const m = R.nz(-5, 5), b = R.int(-8, 8), kind = R.int(0, 2), k = R.pick([2, 3, -2]);
+  if (R.chance(0.25)) {
+    return NUMX(`For what value of c does the system y = ${lin(m, b)} and ${stdEq(-m * k, k, 'c')} have infinitely many solutions?`, b * k,
+      { hint: 'Infinitely many solutions means both equations describe the same line. Substitute y from the first equation into the second and simplify.', sol: `<p>${n(-m * k)}x + ${n(k)}(${lin(m, b)}) = ${n(-m * k)}x + ${n(m * k)}x + ${n(b * k)} = ${n(b * k)}.</p><p>So the second equation is the same line only when <b>c = ${n(b * k)}</b>.</p>` });
+  }
+  let eq2, ans;
+  if (kind === 0) { const b2 = b + R.nz(-6, 6); eq2 = `y = ${lin(m, b2)}`; ans = 'no solution'; }
+  else if (kind === 1) { eq2 = stdEq(-m * k, k, b * k); ans = 'infinitely many solutions'; }
+  else { const m2 = m + R.nz(-3, 3); eq2 = `y = ${lin(m2, R.int(-8, 8))}`; ans = 'one solution'; }
+  return MC(`How many solutions does the system y = ${lin(m, b)} and ${eq2} have?`, ans, ['one solution', 'no solution', 'infinitely many solutions', 'exactly two solutions'].filter(x => x !== ans),
+    { hint: 'Write both equations in slope-intercept form. Different slopes → one solution. Same slope, different y-intercept → no solution. Same line → infinitely many.', sol: `<p>${kind === 0 ? 'Same slope, different y-intercepts: the lines are parallel' : kind === 1 ? `The second equation simplifies to y = ${lin(m, b)}: the same line` : 'Different slopes: the lines cross once'}. <b>${ans}</b>.</p>` });
+};
+G.s3 = () => {
+  if (R.chance(0.5)) {
+    const A = R.nz(-5, 5), B = R.nz(-4, 4), C = R.int(-12, 12), op = R.pick(['<', '≤', '>', '≥']);
+    const flip = B < 0, opy = flip ? { '<': '>', '≤': '≥', '>': '<', '≥': '≤' }[op] : op;
+    const solid = op === '≤' || op === '≥', above = opy === '>' || opy === '≥';
+    const ans = `a ${solid ? 'solid' : 'dashed'} line, shaded ${above ? 'above' : 'below'}`;
+    return MC(`The graph of ${poly([[A, 1]])} ${B < 0 ? '− ' + coef(-B) : '+ ' + coef(B)}y ${op} ${n(C)} has:`, ans,
+      ['a solid line, shaded above', 'a solid line, shaded below', 'a dashed line, shaded above', 'a dashed line, shaded below'].filter(x => x !== ans),
+      { hint: 'Solve for y. Dividing by a negative number flips the inequality sign. ≤ and ≥ use a solid line; < and > use a dashed line. y > or y ≥ means shade above.', sol: `<p>${n(B)}y ${op} ${poly([[-A, 1], [C, 0]])}</p><p>y ${opy} ${frx(-A, B)} ${C / B < 0 ? '− ' + fr(-C, B) : '+ ' + fr(C, B)}${flip ? ' (sign flipped: divided by a negative)' : ''}</p><p><b>${ans}</b></p>` });
+  }
+  const m1 = R.nz(-3, 3), b1 = R.int(-4, 4), m2 = R.nz(-3, 3), b2 = R.int(-4, 4), o1 = R.pick(['>', '≥']), o2 = R.pick(['<', '≤']);
+  if (m1 === m2) throw 0;
+  const ok = (x, y) => (o1 === '>' ? y > m1 * x + b1 : y >= m1 * x + b1) && (o2 === '<' ? y < m2 * x + b2 : y <= m2 * x + b2);
+  const cands = []; for (let x = -5; x <= 5; x++) for (let y = -6; y <= 6; y++) cands.push([x, y]);
+  const yes = R.shuffle(cands.filter(p => ok(...p))), no = R.shuffle(cands.filter(p => !ok(...p)));
+  if (!yes.length || no.length < 3) throw 0;
+  const [x0, y0] = yes[0];
+  return MC(`Which point is a solution of the system y ${o1} ${lin(m1, b1)} and y ${o2} ${lin(m2, b2)}?`, pt(x0, y0), no.slice(0, 3).map(p => pt(...p)),
+    { hint: 'Substitute the point into BOTH inequalities. It must make both true. On a strict inequality (< or >), a point on the line does not count.', sol: `<p>${pt(x0, y0)}: ${n(y0)} ${o1} ${n(m1 * x0 + b1)} ✓ and ${n(y0)} ${o2} ${n(m2 * x0 + b2)} ✓. Both are true, so <b>${pt(x0, y0)}</b> is a solution.</p>` });
+};
+
+/* =====================================================================
+   Quadratic functions
+   ===================================================================== */
+const AV = [-3, -2, -1, -0.5, 0.5, 1, 2, 3];
+G.q1 = () => {
+  const a = R.pick(AV), h = R.nz(-6, 6), k = R.int(-9, 9), f = `y = ${vform(a, h, k)}`, v = R.int(0, 3);
+  if (v === 0) return MC(`What is the vertex of ${f}?`, pt(h, k), [pt(-h, k), pt(h, -k), pt(k, h)].filter(s => s !== pt(h, k)).concat([pt(-h, -k)]),
+    { hint: 'In y = a(x − h)² + k the vertex is (h, k). The sign of h is the opposite of what you see in the parentheses.', sol: `<p>${xm(h)} gives h = ${n(h)}, and k = ${n(k)}. Vertex: <b>${pt(h, k)}</b></p>` });
+  if (v === 1) return NUMX(`The axis of symmetry of ${f} is x = ?`, h, { hint: 'The axis of symmetry is the vertical line through the vertex, x = h.', sol: `<p>Vertex ${pt(h, k)}, so the axis is <b>x = ${n(h)}</b>.</p>` });
+  if (v === 2) { const up = a > 0, ans = `${up ? 'minimum' : 'maximum'} value ${n(k)}`;
+    return MC(`Which is true for ${f}?`, `It has a ${ans}.`, [`It has a ${up ? 'maximum' : 'minimum'} value ${n(k)}.`, `It has a ${up ? 'minimum' : 'maximum'} value ${n(h)}.`, `It has a ${up ? 'minimum' : 'maximum'} value ${n(a)}.`],
+      { hint: 'If a > 0 the parabola opens up, so the vertex is the lowest point (a minimum). If a < 0 it opens down (a maximum). The value is the y-coordinate, k.', sol: `<p>a = ${n(a)} ${up ? '> 0: opens up' : '< 0: opens down'}. The ${up ? 'minimum' : 'maximum'} value is k = <b>${n(k)}</b>.</p>` }); }
+  const yi = a * h * h + k;
+  return NUMX(`What is the y-intercept of ${f}? (Give the y-value.)`, yi, { hint: 'Put x = 0 into the equation. Square first, then multiply by a, then add k.', sol: `<p>y = ${n(a)}(0 ${h > 0 ? '− ' + n(h) : '+ ' + n(-h)})² ${k < 0 ? '−' : '+'} ${n(Math.abs(k))} = ${n(a)}(${n(h * h)}) ${k < 0 ? '−' : '+'} ${n(Math.abs(k))} = <b>${n(yi)}</b></p>` });
+};
+G.q2 = () => {
+  const a = R.pick([-3, -2, -1, 1, 2, 3, 4, -4]), h = R.int(-6, 6), k = R.int(-9, 9), d = R.nz(-3, 3), x1 = h + d, y1 = a * d * d + k;
+  const wrongA = (y1 - k) / d;
+  return MC(`A parabola has vertex ${pt(h, k)} and passes through ${pt(x1, y1)}. Which is its equation?`, `y = ${vform(a, h, k)}`,
+    [`y = ${vform(a, -h, k)}`, Number.isInteger(wrongA) && wrongA !== a ? `y = ${vform(wrongA, h, k)}` : `y = ${vform(-a, h, k)}`, `y = ${vform(a === 1 ? 2 : 1, h, k)}`, `y = ${vform(a, h, -k)}`],
+    { hint: 'Start with y = a(x − h)² + k using the vertex. Substitute the other point for x and y, then solve for a.', sol: `<p>${n(y1)} = a(${n(x1)} ${h > 0 ? '− ' + n(h) : '+ ' + n(-h)})² ${k < 0 ? '−' : '+'} ${n(Math.abs(k))}</p><p>${n(y1 - k)} = ${coef(d * d)}a, so a = ${n(a)}.</p><p><b>y = ${vform(a, h, k)}</b></p>` });
+};
+G.q3 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) { // expand
+    const a = R.pick([-3, -2, -1, 2, 3]), h = R.nz(-6, 6), k = R.int(-9, 9), B = -2 * a * h, C = a * h * h + k;
+    return MC(`Which is y = ${vform(a, h, k)} written in standard form?`, `y = ${quad(a, B, C)}`,
+      [`y = ${quad(a, 0, a * h * h + k)}`, `y = ${quad(a, B, h * h + k)}`, `y = ${quad(a, -a * h, C)}`, `y = ${quad(a, -B, C)}`],
+      { hint: 'Square the binomial first: (x − h)² = x² − 2hx + h². Then distribute a to every term, then add k.', sol: `<p>${xm(h)}² = ${quad(1, -2 * h, h * h)}</p><p>${n(a)}(${quad(1, -2 * h, h * h)})${sgn(k)} = ${quad(a, B, a * h * h)}${sgn(k)}</p><p><b>y = ${quad(a, B, C)}</b></p>` });
+  }
+  const a = v === 1 ? 1 : R.pick([2, 3, -1, -2]), h = R.nz(-6, 6), k = R.int(-9, 9), B = -2 * a * h, C = a * h * h + k;
+  return MC(`Which is y = ${quad(a, B, C)} written in vertex form?`, `y = ${vform(a, h, k)}`,
+    [`y = ${vform(a, h, C)}`, `y = ${vform(a, -h, k)}`, a !== 1 ? `y = ${vform(a, h, C - h * h)}` : `y = ${vform(a, 2 * h, C - 4 * h * h)}`, `y = ${vform(a, h, -k)}`],
+    { hint: a === 1 ? 'Take half of the x-coefficient and square it. Add it inside and subtract it outside to keep the equation balanced.' : `Factor ${n(a)} out of the x² and x terms first. Whatever you add inside the parentheses gets multiplied by ${n(a)}, so subtract that amount outside.`,
+      sol: a === 1 ? `<p>Half of ${n(B)} is ${n(-h)}; (${n(-h)})² = ${n(h * h)}.</p><p>y = (${quad(1, B, h * h)}) ${C < 0 ? '− ' + n(-C) : '+ ' + n(C)} − ${n(h * h)}</p><p><b>y = ${vform(1, h, k)}</b></p>`
+        : `<p>y = ${n(a)}(${quad(1, -2 * h, 0)}) ${C < 0 ? '− ' + n(-C) : '+ ' + n(C)}</p><p>y = ${n(a)}(${quad(1, -2 * h, h * h)}) ${C < 0 ? '− ' + n(-C) : '+ ' + n(C)} ${a * h * h < 0 ? '+ ' + n(-a * h * h) : '− ' + n(a * h * h)} (we added ${n(a)} × ${n(h * h)} = ${n(a * h * h)} inside)</p><p><b>y = ${vform(a, h, k)}</b></p>` });
+};
+G.q4 = () => {
+  const a = R.pick([-3, -2, -1, 1, 2, 3, 4]), h = R.nz(-5, 5), k = R.int(-12, 12), B = -2 * a * h, C = a * h * h + k;
+  if (R.chance(0.6)) return MC(`What is the vertex of f(x) = ${quad(a, B, C)}?`, pt(h, k),
+    [pt(-h, a * h * h - B * h + C), pt(h, C), pt(-h, k), pt(2 * h, a * 4 * h * h + B * 2 * h + C)],
+    { hint: 'The x-coordinate of the vertex is x = −b/(2a). Substitute it into f(x) to find the y-coordinate.', sol: `<p>x = −(${n(B)})/(2 · ${par(a)}) = ${n(h)}</p><p>f(${n(h)}) = ${n(a)}(${n(h)})² ${B < 0 ? '−' : '+'} ${n(Math.abs(B))}(${n(h)}) ${C < 0 ? '−' : '+'} ${n(Math.abs(C))} = ${n(k)}</p><p>Vertex: <b>${pt(h, k)}</b></p>` });
+  return NUMX(`What is the ${a > 0 ? 'minimum' : 'maximum'} value of f(x) = ${quad(a, B, C)}?`, k,
+    { hint: 'Find x = −b/(2a), then substitute to get the y-value at the vertex. That y-value is the max or min.', sol: `<p>x = −(${n(B)})/(2 · ${par(a)}) = ${n(h)}; f(${n(h)}) = <b>${n(k)}</b>.</p>` });
+};
+const trWords = (a, h, k) => {
+  const w = [];
+  if (a < 0) w.push('reflected over the x-axis');
+  const m = Math.abs(a); if (m !== 1) w.push(m > 1 ? `vertical stretch by ${n(m)}` : `vertical compression by ${coef(m) || n(m)}`);
+  if (h) w.push(h > 0 ? `right ${h}` : `left ${-h}`); if (k) w.push(k > 0 ? `up ${k}` : `down ${-k}`);
+  return w.join(', ');
+};
+G.q5 = () => {
+  const a = R.pick([-3, -2, -0.5, 0.5, 2, 3, -1]), h = R.nz(-6, 6), k = R.nz(-8, 8);
+  return MC(`Which describes how the graph of y = ${vform(a, h, k)} is transformed from y = x²?`, trWords(a, h, k),
+    [trWords(a, -h, k), trWords(-a, h, k), trWords(Math.abs(a) === 1 ? a * 2 : (a > 0 ? 1 / a : 1 / a), h, k)],
+    { hint: 'a < 0 reflects over the x-axis. |a| > 1 is a vertical stretch; 0 < |a| < 1 is a compression. (x − h) moves right h; + k moves up k.', sol: `<p>a = ${n(a)}, h = ${n(h)}, k = ${n(k)}.</p><p><b>${trWords(a, h, k)}</b></p>` });
+};
+
+/* =====================================================================
+   Solving quadratic equations
+   ===================================================================== */
+G.e1 = () => {
+  const kind = R.int(0, 2); let a, b, c;
+  if (kind === 1) { const p = R.nz(-6, 6), s = R.pick([1, 2, 3]); a = s * s; b = -2 * s * p; c = p * p; if (R.chance(.5)) { a = -a; b = -b; c = -c; } }
+  else { a = R.nz(-4, 4); b = R.int(-9, 9); c = R.int(-9, 9); }
+  const D = b * b - 4 * a * c; if (kind === 0 && D <= 0) throw 0; if (kind === 2 && D >= 0) throw 0;
+  const ans = D > 0 ? 'two real solutions' : D === 0 ? 'exactly one real solution' : 'no real solutions';
+  if (R.chance(0.3)) return NUMX(`What is the value of the discriminant of ${quad(a, b, c)} = 0?`, D, { hint: 'The discriminant is b² − 4ac. Watch the signs: if a and c have opposite signs, −4ac is positive.', sol: `<p>b² − 4ac = (${n(b)})² − 4(${n(a)})(${n(c)}) = ${n(b * b)} ${-4 * a * c < 0 ? '−' : '+'} ${n(Math.abs(4 * a * c))} = <b>${n(D)}</b></p>` });
+  return MC(`Use the discriminant. How many real solutions does ${quad(a, b, c)} = 0 have?`, ans, ['two real solutions', 'exactly one real solution', 'no real solutions', 'infinitely many solutions'].filter(x => x !== ans),
+    { hint: 'Find b² − 4ac. Positive → two real solutions; zero → one; negative → none.', sol: `<p>b² − 4ac = (${n(b)})² − 4(${n(a)})(${n(c)}) = ${n(D)}</p><p>${D > 0 ? 'Positive' : D === 0 ? 'Zero' : 'Negative'}: <b>${ans}</b>.</p>` });
+};
+G.e2 = () => {
+  if (R.chance(0.55)) { // x² + bx + c, irrational roots
+    const p = R.nz(-6, 6), d = R.pick([2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 18, 20]), b = -2 * p, c = p * p - d;
+    const [k, r] = sqrtSimp(d); if (r === 1) throw 0;
+    const ans = `x = ${n(p)} ± ${rad(k, r)}`, [k4, r4] = sqrtSimp(4 * d);
+    return MC(`Use the quadratic formula to solve ${quad(1, b, c)} = 0.`, ans,
+      [`x = ${n(-p)} ± ${rad(k, r)}`, `x = ${n(p)} ± ${rad(k4, r4)}`, `x = ${n(2 * p)} ± ${rad(k4, r4)}`, `x = ${n(p)} ± ${n(d)}`],
+      { hint: 'x = (−b ± √(b² − 4ac))/(2a). Simplify the square root, then divide EVERY term on top by 2a.', sol: `<p>x = (${n(-b)} ± √(${n(b * b)} ${-4 * c < 0 ? '−' : '+'} ${n(Math.abs(4 * c))}))/2 = (${n(-b)} ± √${4 * d})/2 = (${n(-b)} ± ${rad(k4, r4)})/2</p><p><b>${ans}</b></p>` });
+  }
+  const p = R.nz(-5, 5), q = R.pick([2, 3]), s = R.nz(-5, 5), a = q, b = -(q * s + p), c = p * s; // (qx − p)(x − s)
+  if (gcd(p, q) !== 1 || p / q === s) throw 0;
+  const r1 = fr(p, q), r2 = n(s), pair = (u, v) => `x = ${u} or x = ${v}`;
+  return MC(`Use the quadratic formula to solve ${quad(a, b, c)} = 0.`, pair(r1, r2), [pair(fr(-p, q), n(-s)), pair(n(p), n(s * q)), pair(fr(p * 2, q), n(s * 2))],
+    { hint: 'Identify a, b, and c (with their signs). Then x = (−b ± √(b² − 4ac))/(2a).', sol: `<p>a = ${a}, b = ${n(b)}, c = ${n(c)}; b² − 4ac = ${n(b * b - 4 * a * c)}, √ = ${n(Math.sqrt(b * b - 4 * a * c))}.</p><p>x = (${n(-b)} ± ${n(Math.sqrt(b * b - 4 * a * c))})/${2 * a}: <b>${pair(r1, r2)}</b></p>` });
+};
+G.e3 = () => {
+  const a = R.pick([1, 1, 2, 3, 4, -2]), h = R.nz(-6, 6), s = R.int(1, 7), k = R.int(-9, 9), t = a * s * s + k;
+  const lhs = `${coef(a)}${xm(h)}²${sgn(k)}`, pair = (u, v) => `x = ${n(Math.min(u, v))} or x = ${n(Math.max(u, v))}`;
+  return MC(`Solve ${lhs} = ${n(t)}.`, pair(h - s, h + s), [`x = ${n(h + s)} only`, pair(-h - s, -h + s), pair(h - (t - k), h + (t - k))],
+    { hint: 'Undo the operations in reverse order: move k, divide by a, then take the square root. Don’t forget ± !', sol: `<p>${coef(a)}${xm(h)}² = ${n(t - k)}${a !== 1 ? `, so ${xm(h)}² = ${n(s * s)}` : ''}</p><p>${xmp(h)} = ±${s}, so x = ${n(h)} ± ${s}: <b>${pair(h - s, h + s)}</b></p>` });
+};
+G.e4 = () => {
+  const v = R.int(0, 2);
+  if (v === 0) {
+    const v0 = R.int(10, 28), h0 = R.pick([0.8, 1.2, 1.5, 2, 2.5]), [t1, t2] = quadRoots(-4.9, v0, h0);
+    return NUM2(`A ball is thrown upward. Its height in meters after t seconds is h(t) = −4.9t² + ${v0}t + ${h0}. When does the ball hit the ground? Use your calculator.`, t2,
+      { hint: 'The ball hits the ground when h(t) = 0. Use PlySmlt2 (a = −4.9, b = ' + v0 + ', c = ' + h0 + ') or graph and use 2nd TRACE → 2: zero. Time can’t be negative.' + ti('APPS → PlySmlt2 → 1: Poly Root Finder → degree 2'), sol: `<p>−4.9t² + ${v0}t + ${h0} = 0 gives t ≈ ${nr(t1, 2)} or t ≈ ${nr(t2, 2)}.</p><p>Reject the negative time. <b>t ≈ ${nr(t2, 2)} s</b></p>` });
+  }
+  if (v === 1) {
+    const v0 = R.int(14, 28), h0 = R.pick([1, 1.5, 2]), top = h0 + v0 * v0 / 19.6, H = Math.round(top * R.pick([0.4, 0.5, 0.6, 0.7]));
+    const [t1, t2] = quadRoots(-4.9, v0, h0 - H), first = R.chance(0.5);
+    return NUM2(`A ball’s height in meters after t seconds is h(t) = −4.9t² + ${v0}t + ${h0}. When is the ball ${H} m high ${first ? 'the first time (on the way up)' : 'the second time (on the way down)'}? Use your calculator.`, first ? t1 : t2,
+      { hint: `Set −4.9t² + ${v0}t + ${h0} = ${H}, move ${H} to the left so the equation equals 0, then solve. There are two times: the smaller is on the way up.` + ti(`Y1 = −4.9X² + ${v0}X + ${h0}, Y2 = ${H} → 2nd TRACE → 5: intersect`), sol: `<p>−4.9t² + ${v0}t + ${n(h0 - H)} = 0 gives t ≈ ${nr(t1, 2)} or t ≈ ${nr(t2, 2)}.</p><p>The ${first ? 'first' : 'second'} time is <b>${nr(first ? t1 : t2, 2)} s</b>.</p>` });
+  }
+  const L = R.pick([140, 150, 160, 170, 180, 200]), back = R.pick([60, 80, 90, 100, 120]), a = -R.pick([0.004, 0.005, 0.006]); // y = a(x − L)(x + back)
+  const B = -a * (L - back), C0 = -a * L * back, launch = C0; if (launch < 60 || launch > 100) throw 0;
+  const cup = R.int(20, Math.floor(launch) - 10), [x1, x2] = quadRoots(a, B, C0 - cup);
+  return NUM1(`A toy car leaves a table edge and follows y = ${n(a)}x² + ${n(+F.r(B, 4))}x + ${n(+F.r(C0, 2))}, where x is the distance from the table edge and y is the height above the floor (both in cm). A cup’s opening is ${cup} cm above the floor. How far from the table edge should the cup go? Round to the nearest tenth.`, x2,
+    { hint: `Set the path equal to ${cup}, move ${cup} to the left, and solve. One solution is negative (behind the launch), so reject it.`, sol: `<p>${n(a)}x² + ${n(+F.r(B, 4))}x + ${n(+F.r(C0 - cup, 2))} = 0 gives x ≈ ${nr(x1, 1)} or x ≈ ${nr(x2, 1)}.</p><p>The negative one is behind the table. <b>x ≈ ${nr(x2, 1)} cm</b></p>` });
+};
+
+/* =====================================================================
+   Mr. Dudley's class: quadratics Days 1–5
+   ===================================================================== */
+G.d1 = () => {
+  const a = R.pick([-3, -2, -1, 1, 2, 3]), p = R.nz(-8, 6), q = p + 2 * R.int(1, 5), h = (p + q) / 2, k = a * (h - p) * (h - q), f = `y = ${fform(a, p, q)}`;
+  if (q === 0) throw 0;
+  const v = R.int(0, 2);
+  if (v === 0) return MC(`What is the vertex of ${f}?`, pt(h, k), [pt(-h, k), pt(h, -k), pt(h, a * p * q)],
+    { hint: 'The x-intercepts are x = ' + n(p) + ' and x = ' + n(q) + ' (the values that make each factor 0). The axis is halfway between them. Substitute that x to get the y-coordinate.', sol: `<p>x-intercepts ${n(p)} and ${n(q)}; axis x = (${n(p)} + ${par(q)})/2 = ${n(h)}.</p><p>y = ${n(a)}(${n(h - p)})(${n(h - q)}) = ${n(k)}. Vertex: <b>${pt(h, k)}</b></p>` });
+  if (v === 1) return NUMX(`What is the axis of symmetry of ${f}? Give x = ?`, h, { hint: 'Find the x-intercepts (set each factor equal to 0), then take the value halfway between them.', sol: `<p>x = (${n(p)} + ${par(q)})/2 = <b>${n(h)}</b></p>` });
+  return NUMX(`What is the y-intercept of ${f}? (Give the y-value.)`, a * p * q, { hint: 'Put x = 0 in each factor and multiply.', sol: `<p>y = ${coef(a)}(0 ${p > 0 ? '− ' + n(p) : '+ ' + n(-p)})(0 ${q > 0 ? '− ' + n(q) : '+ ' + n(-q)}) = ${coef(a)}(${n(-p)})(${n(-q)}) = <b>${n(a * p * q)}</b></p>` });
+};
+G.d2 = () => {
+  const a = R.pick([-3, -2, -1, 2, 3, 4]), p = R.nz(-6, 3), q = p + R.int(2, 7), x1 = R.pick([p - 1, (p + q) % 2 === 0 ? (p + q) / 2 : q - 1, q + 1, q + 2]);
+  if (x1 === p || x1 === q || q === 0) throw 0;
+  const y1 = a * (x1 - p) * (x1 - q);
+  return MC(`A parabola has x-intercepts ${n(p)} and ${n(q)} and passes through ${pt(x1, y1)}. Which is its equation?`, `y = ${fform(a, p, q)}`,
+    [`y = ${fform(-a, p, q)}`, `y = ${fform(a, -p, -q)}`, `y = ${fform(2 * a, p, q)}`, `y = ${fform(a, p, -q)}`],
+    { hint: 'Write y = a(x − p)(x − q) with the intercepts. Substitute the other point, then solve for a.', sol: `<p>y = a${xm(p)}${xm(q)}</p><p>${n(y1)} = a(${n(x1 - p)})(${n(x1 - q)}) = ${coef((x1 - p) * (x1 - q))}a, so a = ${n(a)}.</p><p><b>y = ${fform(a, p, q)}</b></p>` });
+};
+G.d3 = () => {
+  const a = R.pick([-3, -2, -1, 1, 2, 3]), b = R.int(-6, 6), c = R.int(-8, 9), withZero = R.chance(0.6);
+  const xs = withZero ? [0, 1, R.pick([2, 3, -1])] : R.sample([-3, -2, -1, 1, 2, 3, 4], 3).sort((u, v) => u - v);
+  const f = x => a * x * x + b * x + c, pts = xs.map(x => pt(x, f(x))).join(', ');
+  const fits = (A, B, Cc) => xs.filter(x => A * x * x + B * x + Cc === f(x)).length;
+  const ds = [[a, -b, c], [b === 0 ? a + 1 : b, a, c], [a + 1, b - 1, c], [-a, b + 2 * a * (xs[1] + xs[0]) || b + 1, c]].filter(t => fits(...t) < 3);
+  return MC(`Which quadratic passes through ${pts}? You may use QuadReg, PlySmlt2, or algebra.`, `y = ${quad(a, b, c)}`, ds.map(t => `y = ${quad(...t)}`),
+    { hint: (withZero ? 'The point with x = 0 gives c right away. ' : '') + 'Substitute each point into y = ax² + bx + c to get three equations, or enter the points in L1 and L2 and run QuadReg.' + ti('STAT → CALC → 5: QuadReg'), sol: `<p>${xs.map(x => `${pt(x, f(x))}: ${n(f(x))} = ${n(x * x)}a ${x < 0 ? '− ' + n(-x) : '+ ' + n(x)}b + c`).join('<br>')}</p><p>Solving gives a = ${n(a)}, b = ${n(b)}, c = ${n(c)}: <b>y = ${quad(a, b, c)}</b></p>` });
+};
+G.d4 = () => {
+  const v = R.int(0, 2);
+  if (v < 2) {
+    const a = -R.pick([0.01, 0.02, 0.03, 0.04, 0.05]), h = R.pick([5, 10, 15, 20, 25]), k = R.int(80, 110), launch = a * h * h + k;
+    const path = `y = ${n(a)}(x − ${h})² + ${k}`, ctx = `A toy car’s jump follows ${path}, where x is the distance from the table edge and y is the height above the floor (both in cm).`;
+    if (v === 0) return NUMX(ctx + ' The car launches from the table edge at x = 0. How high is the table edge, in cm?', launch,
+      { hint: 'The launch is at x = 0. Substitute 0 for x: square first, then multiply by a, then add k.', sol: `<p>y = ${n(a)}(0 − ${h})² + ${k} = ${n(a)}(${h * h}) + ${k} = ${n(a * h * h)} + ${k} = <b>${n(launch)} cm</b></p>` });
+    return MC(ctx + ' Where is the car’s highest point?', pt(h, k), [pt(-h, k), pt(k, h), pt(0, launch)],
+      { hint: 'In vertex form y = a(x − h)² + k, the vertex (h, k) is the highest point when a < 0.', sol: `<p>Vertex (${h}, ${k}): the car reaches ${k} cm, ${h} cm past the table edge. <b>${pt(h, k)}</b></p>` });
+  }
+  const a = -R.pick([0.004, 0.005, 0.008, 0.01]), b = R.pick([0.2, 0.3, 0.4, 0.5]), c = R.int(70, 95), xv = -b / (2 * a), yv = c - b * b / (4 * a);
+  return NUM1(`A toy car’s jump follows y = ${n(a)}x² + ${n(b)}x + ${c} (cm). How far from the table edge is the highest point? Round to the nearest tenth.`, xv,
+    { hint: 'Use x = −b/(2a). Here b = ' + n(b) + ' and a = ' + n(a) + '.', sol: `<p>x = −${n(b)}/(2 · ${n(a)}) = <b>${nr(xv, 1)} cm</b>. (The height there is about ${nr(yv, 1)} cm.)</p>` });
+};
+
+/* =====================================================================
+   Mr. Murphy's class
+   ===================================================================== */
+G.m1 = () => {
+  const a = R.pick([1, 1, 2, 3]), b = R.int(-8, 8), x1 = R.int(-8, 8), c = R.int(1, 12), outer = R.chance(0.3);
+  // |a x + b| = c, solutions (c − b)/a and (−c − b)/a
+  const s1 = (c - b) / a, s2 = (-c - b) / a;
+  const inside = poly([[a, 1], [b, 0]]);
+  const pair = (u, v) => `x = ${fr(Math.round(Math.min(u, v) * a), a)} or x = ${fr(Math.round(Math.max(u, v) * a), a)}`;
+  if (R.chance(0.15)) return MC(`Solve |${inside}| ${outer ? '+ 5' : ''} = ${outer ? n(5 - c) : n(-c)}.`, 'no solution', [pair(s1, s2), `x = ${fr(c - b, a)} only`, pair(-s1, -s2)],
+    { hint: 'Get the absolute value by itself first. An absolute value can never equal a negative number.', sol: `<p>|${inside}| = ${n(-c)}, which is negative. <b>No solution.</b></p>` });
+  const stem = outer ? `Solve 2|${inside}| − 3 = ${n(2 * c - 3)}.` : `Solve |${inside}| = ${n(c)}.`;
+  return MC(stem, pair(s1, s2), [`x = ${fr(c - b, a)} only`, pair((c + b) / a, (-c + b) / a), pair((c - b) / a, (c + b) / a)],
+    { hint: (outer ? 'Isolate the absolute value first (add 3, divide by 2). ' : '') + 'Then split into two equations: inside = ' + c + ' or inside = −' + c + '.', sol: `<p>${outer ? `2|${inside}| = ${n(2 * c)}, so |${inside}| = ${n(c)}.</p><p>` : ''}${inside} = ${n(c)} or ${inside} = ${n(-c)}</p><p><b>${pair(s1, s2)}</b></p>` });
+};
+G.m2 = () => {
+  const b = R.nz(-8, 8), c = R.int(1, 9), less = R.chance(0.5), strict = R.chance(0.5);
+  const s = strict ? '<' : '≤', g = strict ? '>' : '≥', inside = xmp(-b), op = less ? s : g;
+  const AND = (lo, hi) => `${n(lo)} ${s} x ${s} ${n(hi)}`, OR = (lo, hi) => `x ${s} ${n(lo)} or x ${g} ${n(hi)}`;
+  const lo = -c - b, hi = c - b, lo2 = Math.min(-c + b, c + b), hi2 = Math.max(-c + b, c + b);
+  const ans = less ? AND(lo, hi) : OR(lo, hi);
+  return MC(`Solve |${inside}| ${op} ${c}.`, ans, [less ? OR(lo, hi) : AND(lo, hi), less ? AND(lo2, hi2) : OR(lo2, hi2), `x ${op} ${n(hi)}`],
+    { hint: 'Less than (|A| < c): −c < A < c, an “and” (between). Greater than (|A| > c): A < −c or A > c, an “or” (outside).', sol: `<p>${less ? `${n(-c)} ${s} ${inside} ${s} ${c}` : `${inside} ${s} ${n(-c)} or ${inside} ${g} ${c}`}</p><p>${b > 0 ? 'Subtract ' + n(b) : 'Add ' + n(-b)} on every part: <b>${ans}</b></p>` });
+};
+const cx = (a, b) => b === 0 ? n(a) : a === 0 ? `${b === 1 ? '' : b === -1 ? '−' : n(b)}i` : `${n(a)} ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : n(Math.abs(b))}i`;
+G.m3 = () => {
+  const v = R.int(0, 3);
+  if (v === 0) {
+    const e = R.int(5, 40), r = e % 4, val = ['1', 'i', '−1', '−i'][r];
+    return MC(`Simplify i${String(e).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}.`, val, ['1', 'i', '−1', '−i'].filter(x => x !== val),
+      { order: ['1', 'i', '−1', '−i'], hint: 'The powers of i repeat every 4: i¹ = i, i² = −1, i³ = −i, i⁴ = 1. Divide the exponent by 4 and use the remainder.', sol: `<p>${e} ÷ 4 has remainder ${r}, so i^${e} = i^${r || 4} = <b>${val}</b>.</p>` });
+  }
+  const a = R.int(-6, 6), b = R.nz(-6, 6), c = R.int(-6, 6), d = R.nz(-6, 6);
+  if (v === 1) {
+    const re = a * c - b * d, im = a * d + b * c;
+    return MC(`Simplify (${cx(a, b)})(${cx(c, d)}).`, cx(re, im), [cx(a * c + b * d, im), cx(a * c, b * d), cx(re, a * d - b * c)],
+      { hint: 'Multiply like binomials (FOIL), then replace i² with −1 and combine like terms.', sol: `<p>${n(a * c)} ${a * d < 0 ? '−' : '+'} ${n(Math.abs(a * d))}i ${b * c < 0 ? '−' : '+'} ${n(Math.abs(b * c))}i ${b * d < 0 ? '−' : '+'} ${n(Math.abs(b * d))}i²</p><p>= ${n(a * c)} ${a * d + b * c < 0 ? '−' : '+'} ${n(Math.abs(a * d + b * c))}i ${-b * d < 0 ? '−' : '+'} ${n(Math.abs(b * d))} = <b>${cx(re, im)}</b></p>` });
+  }
+  if (v === 2) {
+    const minus = R.chance(0.5), re = minus ? a - c : a + c, im = minus ? b - d : b + d;
+    if (im === 0) throw 0;
+    return MC(`Simplify (${cx(a, b)}) ${minus ? '−' : '+'} (${cx(c, d)}).`, cx(re, im), [cx(minus ? a + c : a - c, im), cx(re, minus ? b + d : b - d), n(re + im) + 'i'],
+      { hint: 'Combine the real parts and the imaginary parts separately. Subtracting changes the sign of both parts of the second number.', sol: `<p>Real: ${n(a)} ${minus ? '−' : '+'} (${n(c)}) = ${n(re)}. Imaginary: ${n(b)} ${minus ? '−' : '+'} (${n(d)}) = ${n(im)}.</p><p><b>${cx(re, im)}</b></p>` });
+  }
+  const p = R.nz(-5, 5), q = R.int(1, 6), B = -2 * p, C = p * p + q * q; // roots p ± qi
+  return MC(`Solve ${quad(1, B, C)} = 0.`, `x = ${p === 0 ? '' : n(p) + ' '}± ${q === 1 ? '' : q}i`.replace('=  ±', '= ±'),
+    [`x = ${p === 0 ? '' : n(-p) + ' '}± ${q === 1 ? '' : q}i`.replace('=  ±', '= ±'), `x = ${p === 0 ? '' : n(p) + ' '}± ${q * 2}i`.replace('=  ±', '= ±'), `x = ${n(p)} ± ${q}`, 'no solution'],
+    { hint: 'Use the quadratic formula. The discriminant is negative, so √(negative) = i√(positive).', sol: `<p>b² − 4ac = ${n(B * B)} − ${n(4 * C)} = ${n(B * B - 4 * C)}; √${n(B * B - 4 * C)} = ${2 * q}i.</p><p>x = (${n(-B)} ± ${2 * q}i)/2 = <b>${n(p)} ± ${q === 1 ? '' : q}i</b></p>` });
+};
+G.m4 = () => {
+  if (R.chance(0.5)) {
+    const a = R.pick([-3, -2, -1, 2, 3]), h = R.nz(-6, 6), k = R.int(-8, 8), f = `y = ${coef(a)}|${xmp(h)}|${sgn(k)}`;
+    return MC(`What is the vertex of ${f}, and which way does it open?`, `${pt(h, k)}, opens ${a > 0 ? 'up' : 'down'}`,
+      [`${pt(-h, k)}, opens ${a > 0 ? 'up' : 'down'}`, `${pt(h, k)}, opens ${a > 0 ? 'down' : 'up'}`, `${pt(h, -k)}, opens ${a > 0 ? 'up' : 'down'}`],
+      { hint: 'y = a|x − h| + k has vertex (h, k). It opens up if a > 0 and down if a < 0.', sol: `<p>h = ${n(h)}, k = ${n(k)}, a = ${n(a)}. <b>${pt(h, k)}, opens ${a > 0 ? 'up' : 'down'}</b></p>` });
+  }
+  const br = R.int(-1, 3), m1 = R.nz(-3, 3), b1 = R.int(-5, 5), m2 = R.nz(-3, 3), b2 = R.int(-5, 8), x = R.pick([br - 2, br, br, br + 2]);
+  const val = x < br ? x * x + b1 : m2 * x + b2;
+  return NUMX(`For the piecewise function below, what is f(${n(x)})?<div class="datalist">f(x) = x² ${b1 < 0 ? '− ' + n(-b1) : '+ ' + n(b1)}, if x < ${n(br)}<br>f(x) = ${lin(m2, b2)}, if x ≥ ${n(br)}</div>`, val,
+    { hint: `Decide which rule applies: is ${n(x)} less than ${n(br)}, or at least ${n(br)}? Watch the boundary value.`, sol: `<p>${n(x)} ${x < br ? '<' : '≥'} ${n(br)}, so use ${x < br ? `x² ${sgn(b1)}` : lin(m2, b2)}: f(${n(x)}) = <b>${n(val)}</b></p>` });
+};
+const SUP = e => String(e).replace('-', '⁻').split('').map(d => d === '⁻' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+const mono = (c, ex, ey) => { const parts = []; if (ex) parts.push('x' + (ex === 1 ? '' : SUP(ex))); if (ey) parts.push('y' + (ey === 1 ? '' : SUP(ey))); return (c === 1 ? '' : c === -1 ? '−' : n(c)) + parts.join(''); };
+const posExp = (c, ex, ey) => { const top = [], bot = []; if (ex > 0) top.push('x' + (ex === 1 ? '' : SUP(ex))); if (ex < 0) bot.push('x' + (ex === -1 ? '' : SUP(-ex))); if (ey > 0) top.push('y' + (ey === 1 ? '' : SUP(ey))); if (ey < 0) bot.push('y' + (ey === -1 ? '' : SUP(-ey))); const t = (c === 1 && top.length ? '' : c === -1 && top.length ? '−' : n(c)) + top.join(''); return bot.length ? `${t}/${bot.join('')}` : t; };
+G.m5 = () => {
+  if (R.chance(0.5)) {
+    const c1 = R.pick([2, 3, 4, -2]), a1 = R.int(1, 4), b1 = R.int(-3, 2), c2 = R.pick([-2, 2, 3, -1]), a2 = R.int(1, 3), b2 = R.int(1, 2), p = R.pick([2, 3]);
+    const C = c1 * c2 ** p, ex = a1 + a2 * p, ey = b1 + b2 * p;
+    return MC(`Simplify (${mono(c1, a1, b1)})(${mono(c2, a2, b2)})${SUP(p)}. Write the answer with positive exponents.`, posExp(C, ex, ey),
+      [posExp(-C === C ? C + 1 : -C, ex, ey), posExp(c1 * c2 * p, ex, ey), posExp(C, a1 + a2 + p, ey), posExp(C, a1 * a2 * p, ey)],
+      { hint: 'Do the power first: raise each factor inside the parentheses to the power (multiply exponents). Then multiply: multiply coefficients and ADD exponents of the same base.', sol: `<p>(${mono(c2, a2, b2)})${SUP(p)} = ${mono(c2 ** p, a2 * p, b2 * p)}</p><p>(${mono(c1, a1, b1)})(${mono(c2 ** p, a2 * p, b2 * p)}) = ${mono(C, ex, ey)} = <b>${posExp(C, ex, ey)}</b></p>` });
+  }
+  const deg = R.int(2, 5), lc = R.nz(-4, 4), f = poly([[lc, deg], [R.int(-5, 5), deg - 1], [R.int(-6, 6), 0]]);
+  const even = deg % 2 === 0, pos = lc > 0;
+  const ans = even ? (pos ? 'rises on both ends' : 'falls on both ends') : (pos ? 'falls left and rises right' : 'rises left and falls right');
+  return MC(`Describe the end behavior of f(x) = ${f}.`, ans, ['rises on both ends', 'falls on both ends', 'falls left and rises right', 'rises left and falls right'].filter(x => x !== ans),
+    { hint: 'Look only at the leading term (highest power). Even degree: both ends go the same way. Odd degree: opposite ways. A positive leading coefficient rises on the right.', sol: `<p>Degree ${deg} (${even ? 'even' : 'odd'}), leading coefficient ${n(lc)} (${pos ? 'positive' : 'negative'}): <b>${ans}</b>.</p>` });
+};
+
+/* =====================================================================
+   Multi-part problems (like the free-response questions on the paper review)
+   ===================================================================== */
+FRQS.push({ id: 'fL', ch: 'L', title: 'A linear model in context', skills: ['l4', 'l2'] });
+G.fL = () => {
+  const c = R.pick(CONTEXTS), fee = R.int(4, 40), rate = R.pick([1.5, 1.8, 2.25, 3, 4.5, 6, 12, 25]), x1 = R.int(2, 4), x2 = x1 + R.int(3, 6), x3 = x2 + R.int(3, 8);
+  const y1 = fee + rate * x1, y2 = fee + rate * x2;
+  return { stem: `${c.who} charges a ${c.fee} plus a cost per ${c.per}. ${x1} ${c.xu} cost $${y1.toFixed(2)}. ${x2} ${c.xu} cost $${y2.toFixed(2)}.`,
+    parts: [numX(`(a) Find the cost per ${c.per} (the slope), in dollars.`, rate, { show: '$' + rate.toFixed(2) }),
+      mcPart('(b) What does the slope mean?', `Each additional ${c.per} adds $${rate.toFixed(2)} to the cost.`, [`The cost starts at $${rate.toFixed(2)}.`, `The ${c.fee} is $${rate.toFixed(2)}.`, `It costs $${rate.toFixed(2)} for every $1 spent.`]),
+      numX(`(c) Find the ${c.fee} (the y-intercept), in dollars.`, fee, { show: '$' + fee.toFixed(2) }),
+      numX(`(d) Use your equation to find the cost of ${x3} ${c.xu}.`, fee + rate * x3, { show: '$' + (fee + rate * x3).toFixed(2) })],
+    hint: 'Slope = (change in cost)/(change in ' + c.xu + '). Then put one point into C = mx + b to find b.',
+    sol: `<p>(a) (${y2.toFixed(2)} − ${y1.toFixed(2)})/(${x2} − ${x1}) = $${rate.toFixed(2)} per ${c.per}</p><p>(b) Each extra ${c.per} adds $${rate.toFixed(2)}.</p><p>(c) ${y1.toFixed(2)} = ${F.g(rate)}(${x1}) + b, so b = $${fee.toFixed(2)}.</p><p>(d) ${c.y} = ${F.g(rate)}(${x3}) + ${fee} = $${(fee + rate * x3).toFixed(2)}</p>`,
+    skills: ['l4', 'l4', 'l2', 'l4'] };
+};
+FRQS.push({ id: 'fR', ch: 'L', title: 'Linear regression from a table', skills: ['l5'] });
+G.fR = () => {
+  const { c, ys, L } = regData(), x0 = c.xs[c.xs.length - 1] + (c.xs[1] - c.xs[0]) * 2, up = L.a > 0;
+  return { stem: `Use the data for every part.${dataTable(c.xl, c.yl, c.xs, ys)}`,
+    parts: [numPart('(a) Use LinReg(ax+b). What is the slope a? Round to the nearest hundredth.', L.a, 0.0051, { show: nr(L.a, 2), note: 'Round to the nearest hundredth.' }),
+      numPart('(b) What is the y-intercept b? Round to the nearest hundredth.', L.b, 0.0051, { show: nr(L.b, 2), note: 'Round to the nearest hundredth.' }),
+      numPart('(c) What is the correlation coefficient r? Round to the nearest thousandth.', L.r, 0.00051, { show: nr(L.r, 3), note: 'Round to the nearest thousandth. (Turn on DiagnosticOn if r does not show.)' }),
+      num1(`(d) Predict the ${c.yw} when the ${c.what} is ${n(x0)}. Round to the nearest tenth.`, L.a * x0 + L.b),
+      mcPart('(e) What does the slope mean?', `For ${c.each}, the predicted ${c.yw} ${up ? 'increases' : 'decreases'} by about ${nr(Math.abs(L.a), 2)} ${c.yu}.`,
+        [`For ${c.each}, the predicted ${c.yw} ${up ? 'decreases' : 'increases'} by about ${nr(Math.abs(L.a), 2)} ${c.yu}.`, `When the ${c.what} is 0, the predicted ${c.yw} is ${nr(Math.abs(L.a), 2)} ${c.yu}.`, `The ${c.yw} is always ${nr(Math.abs(L.a), 2)} ${c.yu}.`])],
+    hint: 'Enter x in L1 and y in L2, then STAT → CALC → 4: LinReg(ax+b). For (d), substitute into the equation.' + ti('STAT → CALC → 4: LinReg(ax+b)'),
+    sol: `<p>(a) a ≈ ${nr(L.a, 2)} (b) b ≈ ${nr(L.b, 2)} (c) r ≈ ${nr(L.r, 3)}</p><p>(d) ŷ = ${nr(L.a, 4)}(${n(x0)}) + ${nr(L.b, 4)} ≈ ${nr(L.a * x0 + L.b, 1)}</p><p>(e) The slope is the predicted change in ${c.yw} for each additional ${c.xu}.</p>`,
+    skills: ['l5', 'l5', 'l5', 'l5', 'l5'] };
+};
+FRQS.push({ id: 'fS', ch: 'S', title: 'Ticket sales: a system and an inequality', skills: ['s1', 's3'] });
+G.fS = () => {
+  const ps = R.pick([5, 6, 8, 10]), pa = ps + R.pick([2, 4, 5, 6]), xs = R.int(8, 25) * 10, ya = R.int(5, 20) * 10, T = xs + ya, $ = ps * xs + pa * ya, goal = Math.ceil(($ + R.int(2, 6) * 100) / 100) * 100;
+  const tx = R.int(5, 20) * 10, ty = R.int(5, 20) * 10, meets = ps * tx + pa * ty >= goal;
+  return { stem: `A school sells student tickets for $${ps} and adult tickets for $${pa}. It sells ${T} tickets and collects $${$.toLocaleString()}. Let x = student tickets and y = adult tickets.`,
+    parts: [mcPart('(a) Which system describes this situation?', `x + y = ${T} and ${ps}x + ${pa}y = ${$}`, [`x + y = ${$} and ${ps}x + ${pa}y = ${T}`, `x + y = ${T} and ${pa}x + ${ps}y = ${$}`, `${ps}x + ${pa}y = ${T} and x + y = ${$}`]),
+      numX('(b) How many student tickets were sold?', xs), numX('(c) How many adult tickets were sold?', ya),
+      mcPart(`(d) Next time the school needs to collect at least $${goal.toLocaleString()}. Which inequality shows this?`, `${ps}x + ${pa}y ≥ ${goal}`, [`${ps}x + ${pa}y ≤ ${goal}`, `${ps}x + ${pa}y > ${goal}`, `x + y ≥ ${goal}`]),
+      mcPart(`(e) Would ${tx} student and ${ty} adult tickets meet the goal?`, meets ? `Yes: ${ps}(${tx}) + ${pa}(${ty}) = ${ps * tx + pa * ty} ≥ ${goal}` : `No: ${ps}(${tx}) + ${pa}(${ty}) = ${ps * tx + pa * ty} < ${goal}`,
+        [meets ? `No: ${ps}(${tx}) + ${pa}(${ty}) = ${ps * tx + pa * ty} < ${goal}` : `Yes: ${ps}(${tx}) + ${pa}(${ty}) = ${ps * tx + pa * ty} ≥ ${goal}`, `Yes: ${tx} + ${ty} = ${tx + ty} tickets`, `No: ${tx} + ${ty} = ${tx + ty} tickets`])],
+    hint: 'One equation counts tickets; the other counts dollars. Solve by substitution (y = ' + T + ' − x) or elimination. “At least” means ≥.',
+    sol: `<p>(a) x + y = ${T}; ${ps}x + ${pa}y = ${$}</p><p>(b)(c) ${ps}x + ${pa}(${T} − x) = ${$} → ${n(ps - pa)}x = ${n($ - pa * T)} → x = ${xs}, y = ${ya}</p><p>(d) ${ps}x + ${pa}y ≥ ${goal}</p><p>(e) ${ps}(${tx}) + ${pa}(${ty}) = ${ps * tx + pa * ty}, which ${meets ? 'meets' : 'does not meet'} the goal.</p>`,
+    skills: ['s1', 's1', 's1', 's3', 's3'] };
+};
+FRQS.push({ id: 'fQ', ch: 'Q', title: 'Analyze a quadratic', skills: ['q3', 'q4', 'q1', 'e1', 'e2'] });
+G.fQ = () => {
+  const a = R.pick([1, 2, -1, -2, 3]), h = R.nz(-4, 4), k = R.nz(-9, 9), B = -2 * a * h, C = a * h * h + k, D = B * B - 4 * a * C, up = a > 0;
+  if (D <= 0 || Number.isInteger(Math.sqrt(D))) throw 0;
+  const [r1, r2] = quadRoots(a, B, C);
+  return { stem: `Use f(x) = ${quad(a, B, C)} for every part.`,
+    parts: [mcPart('(a) Which is f(x) in vertex form?', `f(x) = ${vform(a, h, k)}`, [`f(x) = ${vform(a, -h, k)}`, `f(x) = ${vform(a, h, C)}`, `f(x) = ${vform(a, h, -k)}`]),
+      numX('(b) What is the x-coordinate of the vertex?', h), numX('(c) What is the y-coordinate of the vertex?', k),
+      mcPart('(d) What is the range?', `y ${up ? '≥' : '≤'} ${n(k)}`, [`y ${up ? '≤' : '≥'} ${n(k)}`, `y ${up ? '≥' : '≤'} ${n(h)}`, 'all real numbers']),
+      numX('(e) What is the discriminant?', D),
+      num2('(f) Solve f(x) = 0. What is the larger solution, to the nearest hundredth?', r2)],
+    hint: 'Complete the square (or use x = −b/2a) for the vertex. The discriminant is b² − 4ac. Use the quadratic formula for (f).',
+    sol: `<p>(a) f(x) = ${vform(a, h, k)} (b)(c) vertex ${pt(h, k)}</p><p>(d) a ${up ? '> 0, minimum' : '< 0, maximum'}: y ${up ? '≥' : '≤'} ${n(k)}</p><p>(e) ${n(B * B)} − 4(${n(a)})(${n(C)}) = ${n(D)}</p><p>(f) x = (${n(-B)} ± √${D})/${n(2 * a)} ≈ ${nr(r1, 2)} or ${nr(r2, 2)}</p>`,
+    skills: ['q3', 'q4', 'q4', 'q1', 'e1', 'e2'] };
+};
+FRQS.push({ id: 'fD', ch: 'D', title: 'The car jump from three points', skills: ['d3', 'd4', 'd1', 'e4'] });
+G.fD = () => {
+  const L = R.pick([150, 160, 170, 180]), back = R.pick([80, 90, 100, 110]), a = -R.pick([0.004, 0.005]);
+  const B = -a * (L - back), C0 = -a * L * back; if (C0 < 60 || C0 > 100) throw 0;
+  const xc = L - R.pick([30, 40, 50]), yc = a * (xc - L) * (xc + back); if (!Number.isInteger(Math.round(yc * 10) / 10)) { /* fine */ }
+  const xv = -B / (2 * a), yv = C0 - B * B / (4 * a), cup = R.int(30, Math.floor(C0) - 5), [, x2] = quadRoots(a, B, C0 - cup);
+  return { stem: `A team measured three points on their toy car’s jump (cm from the table edge, cm above the floor): the launch ${pt(0, +F.r(C0, 1))}, the chair seat ${pt(xc, +F.r(yc, 1))}, and the floor ${pt(L, 0)}.`,
+    parts: [numX('(a) Use QuadReg or PlySmlt2 to find y = ax² + bx + c. What is a?', a), numX('(b) What is b?', +F.r(B, 4)), numX('(c) What is c?', +F.r(C0, 4)),
+      num1('(d) How far from the table edge is the highest point? Round to the nearest tenth.', xv), num1('(e) How high is the highest point? Round to the nearest tenth.', yv),
+      num1(`(f) A cup’s opening is ${cup} cm above the floor. How far from the table should the cup go? Round to the nearest tenth.`, x2)],
+    hint: 'Enter the x-values in L1 and the y-values in L2, then STAT → CALC → 5: QuadReg. The vertex is at x = −b/(2a). For the cup, set the path equal to the cup height and keep the positive solution.' + ti('STAT → CALC → 5: QuadReg'),
+    sol: `<p>(a)–(c) y = ${n(a)}x² + ${n(+F.r(B, 4))}x + ${n(+F.r(C0, 2))}</p><p>(d)(e) x = −${n(+F.r(B, 4))}/(2 · ${n(a)}) = ${nr(xv, 1)}; y ≈ ${nr(yv, 1)}</p><p>(f) ${n(a)}x² + ${n(+F.r(B, 4))}x + ${n(+F.r(C0 - cup, 2))} = 0 → x ≈ ${nr(x2, 1)} cm (reject the negative solution).</p>`,
+    skills: ['d3', 'd3', 'd3', 'd4', 'd4', 'e4'] };
+};
+FRQS.push({ id: 'fM', ch: 'M', title: 'Absolute value and complex numbers', skills: ['m1', 'm2', 'm3'] });
+G.fM = () => {
+  const b = R.nz(-6, 6), c = R.int(2, 9), d = R.int(1, 6), s1 = c - b, s2 = -c - b;
+  const pair = (u, v) => `x = ${n(Math.min(u, v))} or x = ${n(Math.max(u, v))}`;
+  const lo2 = Math.min(-c + b, c + b), hi2 = Math.max(-c + b, c + b);
+  const A = R.int(-5, 5), Bi = R.nz(-5, 5), Cc = R.int(-5, 5), Di = R.nz(-5, 5), re = A * Cc - Bi * Di, im = A * Di + Bi * Cc;
+  const p = R.nz(-4, 4), q = R.int(1, 5);
+  const root = (pp, qq) => `x = ${n(pp)} ± ${qq === 1 ? '' : qq}i`;
+  return { stem: 'Answer each part.',
+    parts: [mcPart(`(a) Solve |${xmp(-b)}| + ${d} = ${c + d}.`, pair(s1, s2), [`x = ${n(s1)} only`, pair(-c + b, c + b), pair(s1 + d, s2 - d)]),
+      mcPart(`(b) Solve |${xmp(-b)}| ≥ ${c}.`, `x ≤ ${n(s2)} or x ≥ ${n(s1)}`, [`${n(s2)} ≤ x ≤ ${n(s1)}`, `x ≥ ${n(s1)}`, `x ≤ ${n(lo2)} or x ≥ ${n(hi2)}`]),
+      mcPart(`(c) Simplify (${cx(A, Bi)})(${cx(Cc, Di)}).`, cx(re, im), [cx(A * Cc + Bi * Di, im), cx(A * Cc, Bi * Di), cx(re, A * Di - Bi * Cc)]),
+      mcPart(`(d) Solve ${quad(1, -2 * p, p * p + q * q)} = 0.`, root(p, q), [root(-p, q), `x = ${n(p)} ± ${q}`, 'no solution'])],
+    hint: 'Isolate the absolute value, then split into two cases. “≥” means outside (an “or”). For (c), FOIL and replace i² with −1. For (d), the discriminant is negative, so the solutions are complex.',
+    sol: `<p>(a) |${xmp(-b)}| = ${c} → ${xmp(-b)} = ${c} or ${xmp(-b)} = −${c} → ${pair(s1, s2)}</p><p>(b) ${xmp(-b)} ≤ −${c} or ${xmp(-b)} ≥ ${c} → x ≤ ${n(s2)} or x ≥ ${n(s1)}</p><p>(c) ${n(A * Cc)} ${A * Di < 0 ? '−' : '+'} ${n(Math.abs(A * Di))}i ${Bi * Cc < 0 ? '−' : '+'} ${n(Math.abs(Bi * Cc))}i ${Bi * Di < 0 ? '−' : '+'} ${n(Math.abs(Bi * Di))}i² = ${cx(re, im)}</p><p>(d) b² − 4ac = ${n(4 * p * p)} − ${n(4 * (p * p + q * q))} = ${n(-4 * q * q)}, so x = (${n(2 * p)} ± ${2 * q}i)/2 = ${root(p, q)}</p>`,
+    skills: ['m1', 'm2', 'm3', 'm3'] };
+};
+
+/* ===================== UI ===================== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const KEY = 'a2tFinalReviewer.v1';
+  const LV = ['help', 'think', 'can'], LVNAME = { help: 'I need help', think: 'I think I can', can: 'I can' };
+  let D = {};
+  try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { D = {}; }
+  D.rating = D.rating || {}; D.plan = D.plan || {}; D.stats = D.stats || {}; D.ch = D.ch || 'L'; D.cls = D.cls || null;
+  const vis = () => CHAPTERS.filter(c => !c.cls || c.cls === D.cls);
+  if (D.ch !== 'All' && !vis().some(c => c.id === D.ch)) D.ch = 'L';
+  const cName = id => CHAPTERS.find(c => c.id === id);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { /* storage unavailable: keep in memory */ } };
+  const skill = id => SKILLS.find(s => s.id === id);
+  const lvl = id => LV.indexOf(D.rating[id] || 'think');
+  const pl = id => (D.plan[id] = D.plan[id] || { ok: 0, miss: 0, checked: false, att: 0 });
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const chName = ch => ch === 'All' ? 'All units (the whole final)' : cName(ch).name;
+  const chSkills = (ch = D.ch) => ch === 'All' ? SKILLS.filter(s => vis().some(c => c.id === s.ch)) : SKILLS.filter(s => s.ch === ch);
+  const chWord = ch => ch === 'All' ? 'all units' : cName(ch).short;
+
+  /* ---------- chapter bar + tabs ---------- */
+  function renderChapters() {
+    const ids = [...vis().map(c => c.id), 'All'];
+    $('chapBar').style.setProperty('--cols', ids.length);
+    $('chapBar').innerHTML = ids.map(id => `<button class="chap" data-ch="${id}" aria-pressed="${D.ch === id}"><b>${id === 'All' ? 'All' : cName(id).short}</b><span>${id === 'All' ? 'Whole final' : cName(id).name}</span></button>`).join('');
+    document.querySelectorAll('.clsb').forEach(b => b.setAttribute('aria-pressed', D.cls === b.dataset.cls));
+    $('clsNote').textContent = D.cls ? '' : 'Choose your teacher to add your class’s unit.';
+    $('chapBar').querySelectorAll('.chap').forEach(b => b.addEventListener('click', () => { D.ch = b.dataset.ch; save(); renderChapters(); showTab(curTab); }));
+    $('chapTitle').textContent = chName(D.ch);
+  }
+  let curTab = 'ican';
+  function showTab(name) {
+    curTab = name;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === name));
+    ['ican', 'plan', 'sheet'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== name));
+    if (name === 'ican') renderSkills(); if (name === 'plan') renderPlan(); if (name === 'sheet') renderSheet();
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+
+  /* ---------- "I can" ratings ---------- */
+  function badge(id) { const s = D.stats[id]; return s && s.a ? `<span class="badge">${s.c}/${s.a} right on the first try</span>` : ''; }
+  function skillRow(s) {
+    const r = D.rating[s.id];
+    return `<div class="skill"><div class="txt">${s.text} ${badge(s.id)}</div>
+      <div class="rate" role="radiogroup" aria-label="How confident are you: ${esc(s.short)}">
+        ${['can', 'think', 'help'].map(l => `<button class="rb r-${l}" role="radio" aria-checked="${r === l}" data-s="${s.id}" data-l="${l}">${LVNAME[l]}</button>`).join('')}
+      </div><button class="go" data-s="${s.id}">Practice</button></div>`;
+  }
+  function renderSkills() {
+    let h = '';
+    for (const c of vis().filter(c => D.ch === 'All' || c.id === D.ch)) {
+      for (const [sec, nm] of c.secs) {
+        const list = SKILLS.filter(x => x.ch === c.id && x.sec === sec);
+        if (!list.length) continue;
+        h += `<div class="unit">${nm}</div>` + list.map(skillRow).join('');
+      }
+    }
+    $('skillList').innerHTML = h;
+    $('skillList').querySelectorAll('.rb').forEach(b => b.addEventListener('click', () => {
+      D.rating[b.dataset.s] = b.dataset.l; D.plan[b.dataset.s] = { ok: 0, miss: 0, checked: false, att: (D.plan[b.dataset.s] || {}).att || 0 }; save(); renderSkills(); }));
+    $('skillList').querySelectorAll('.go').forEach(b => b.addEventListener('click', () => start({ mode: 'skill', ids: [b.dataset.s], title: skill(b.dataset.s).short })));
+    const sk = chSkills(), rated = sk.filter(s => D.rating[s.id]).length;
+    $('rateCount').textContent = `${rated} of ${sk.length} skills rated in ${chWord(D.ch)}.`;
+  }
+  $('practiceHelp').addEventListener('click', () => {
+    const ids = chSkills().filter(s => D.rating[s.id] === 'help').map(s => s.id);
+    if (!ids.length) { $('rateCount').textContent = 'No skills here are marked “I need help” yet.'; return; }
+    start({ mode: 'skill', ids, title: `My “I need help” skills (${chWord(D.ch)})` });
+  });
+
+  /* ---------- study plan (for the selected chapter, or all) ---------- */
+  const score = id => lvl(id) + (lvl(id) === 2 && pl(id).checked ? 1 : 0);
+  function phase(ch) {
+    const sk = chSkills(ch), m = Math.min(...sk.map(s => lvl(s.id)));
+    if (m < 2) return m;
+    return sk.some(s => !pl(s.id).checked) ? 2 : 3;
+  }
+  const PHASE = ['Step 1: “I need help” skills', 'Step 2: “I think I can” skills', 'Step 3: Final check of “I can” skills', 'Plan complete'];
+  function candidates(ch) {
+    const ph = phase(ch), sk = chSkills(ch);
+    if (ph < 2) return sk.filter(s => lvl(s.id) === ph).map(s => s.id);
+    if (ph === 2) return sk.filter(s => !pl(s.id).checked).map(s => s.id);
+    return [];
+  }
+  function progressHTML(ch) {
+    const sk = chSkills(ch), tot = sk.length * 3, got = S.sum(sk.map(s => score(s.id))), pct = Math.round(got / tot * 100), ph = phase(ch);
+    return `<div class="prog"><div class="progtop"><b>${ch === 'All' ? 'All units' : cName(ch).short} · ${PHASE[ph]}</b><span>${pct}% of the plan done</span></div>
+      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+      <div class="steps">${[0, 1, 2].map(i => `<span class="${ph > i ? 'done' : ph === i ? 'now' : ''}">${['Need help', 'Think I can', 'Final check'][i]}</span>`).join('')}</div></div>`;
+  }
+  function dots(id) {
+    const p = pl(id);
+    if (lvl(id) === 2) return p.checked ? '<span class="chk">✓ checked</span>' : '<span class="dots" title="Needs one first-try correct answer">○</span>';
+    return `<span class="dots" title="${p.ok} of 3 first-try correct in a row">${'●'.repeat(p.ok)}${'○'.repeat(3 - p.ok)}</span>`;
+  }
+  function renderPlan() {
+    const sk = chSkills(), unrated = sk.filter(s => !D.rating[s.id]).length;
+    $('planNote').innerHTML = unrated ? `You haven’t rated ${unrated} skill${unrated > 1 ? 's' : ''} here yet, so ${unrated > 1 ? 'they count' : 'it counts'} as “I think I can.” <a href="#" id="goRate">Rate your skills first</a> for a better plan.` : '';
+    const gr = $('goRate'); if (gr) gr.addEventListener('click', e => { e.preventDefault(); showTab('ican'); });
+    $('planProg').innerHTML = progressHTML(D.ch);
+    let h = '';
+    for (const l of ['help', 'think', 'can']) {
+      const list = sk.filter(s => LV[lvl(s.id)] === l);
+      h += `<div class="lvl l-${l}"><div class="lvh">${LVNAME[l]} <span>(${list.length})</span></div>${list.length ? list.map(s => `<div class="lvi"><span>${D.ch === 'All' ? `<small>${cName(s.ch).short}</small> ` : ''}${s.short}</span>${dots(s.id)}</div>`).join('') : '<div class="lvi empty">none</div>'}</div>`;
+    }
+    $('planLevels').innerHTML = h;
+    $('planStart').textContent = phase(D.ch) === 3 ? 'Plan complete! Practice everything again' : (sk.some(s => pl(s.id).att) ? 'Continue my study plan' : 'Start my study plan');
+  }
+  $('planStart').addEventListener('click', () => {
+    if (phase(D.ch) === 3) { start({ mode: 'skill', ids: chSkills().map(s => s.id), title: `Mixed: ${chName(D.ch)}` }); return; }
+    start({ mode: 'plan', ch: D.ch, title: `My study plan: ${chWord(D.ch)}` });
+  });
+  $('planReset').addEventListener('click', () => {
+    if ($('planReset').dataset.armed) { chSkills().forEach(s => { delete D.plan[s.id]; }); save(); renderPlan(); $('planReset').textContent = 'Restart this plan'; delete $('planReset').dataset.armed; $('planMsg').textContent = 'Plan restarted. Your ratings are kept.'; }
+    else { $('planReset').dataset.armed = 1; $('planReset').textContent = 'Click again to confirm'; }
+  });
+  $('clearAll').addEventListener('click', () => {
+    if ($('clearAll').dataset.armed) { D = { rating: {}, plan: {}, stats: {}, ch: D.ch, cls: D.cls }; save(); renderPlan(); $('clearAll').textContent = 'Clear all my ratings and progress'; delete $('clearAll').dataset.armed; $('planMsg').textContent = 'Everything cleared.'; }
+    else { $('clearAll').dataset.armed = 1; $('clearAll').textContent = 'Click again to confirm'; }
+  });
+
+  /* ---------- review sheet + FRQ practice ---------- */
+  function renderSheet() {
+    const chs = D.ch === 'All' ? [...vis().map(c => c.id), 'All'] : [D.ch];
+    $('sheetGrid').innerHTML = chs.map(c => `<button class="qbtn" data-c="${c}"><b>${c === 'All' ? 'Whole final' : cName(c).short}</b><span>${c === 'All' ? 'Every skill, all units' : cName(c).name + ' · ' + chSkills(c).length + ' skills'}</span></button>`).join('');
+    $('sheetGrid').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => start({ mode: 'skill', ids: chSkills(b.dataset.c).map(s => s.id), title: `Mixed practice: ${b.dataset.c === 'All' ? 'the whole final' : cName(b.dataset.c).name}` })));
+    const fr = FRQS.filter(f => (D.ch === 'All' && vis().some(c => c.id === f.ch)) || f.ch === D.ch);
+    $('frqTitle').textContent = `Multi-part problems: ${chWord(D.ch)}`;
+    $('frqGrid').innerHTML = fr.length ? fr.map(f => `<button class="qbtn" data-f="${f.id}"><b>${cName(f.ch).short} · ${f.title}</b><span>${[...new Set(f.skills)].map(s => skill(s).short).join(' · ')}</span></button>`).join('') : '<p class="note">No multi-part problems for this unit. Try All.</p>';
+    $('frqGrid').querySelectorAll('.qbtn').forEach(b => b.addEventListener('click', () => { const f = FRQS.find(x => x.id === b.dataset.f); start({ mode: 'sheet', key: f.id, title: `Multi-part: ${f.title}` }); }));
+  }
+
+  /* ---------- practice ---------- */
+  let session = null, prob = null, ps = null;
+  function start(opts) {
+    session = { ...opts, n: 0, ok: 0, last: null };
+    $('home').classList.add('hidden'); $('practice').classList.remove('hidden');
+    $('pTitle').textContent = opts.title; next(); window.scrollTo(0, 0);
+  }
+  function pickKey() {
+    if (session.mode === 'sheet') return session.key;
+    let pool = session.mode === 'plan' ? candidates(session.ch) : session.ids;
+    if (!pool.length) return null;
+    if (session.mode === 'plan') { const minAtt = Math.min(...pool.map(id => pl(id).att)); const f = pool.filter(id => pl(id).att <= minAtt + 1); if (f.length) pool = f; }
+    if (pool.length > 1) pool = pool.filter(id => id !== session.last);
+    return R.pick(pool);
+  }
+  function next() {
+    $('planBanner').innerHTML = ''; $('planBanner').className = 'banner';
+    if (session.mode === 'plan') {
+      $('planBox').classList.remove('hidden'); $('planBox').innerHTML = progressHTML(session.ch);
+      if (phase(session.ch) === 3) { $('card').classList.add('hidden'); $('doneBox').classList.remove('hidden'); return; }
+    } else $('planBox').classList.add('hidden');
+    $('card').classList.remove('hidden'); $('doneBox').classList.add('hidden');
+    const key = pickKey(); session.last = key;
+    const [id, variant] = key.split(':');
+    prob = null;
+    for (let i = 0; i < 25 && !prob; i++) { try { prob = G[id](variant); } catch (e) { prob = null; } }
+    if (!prob) { $('pStem').textContent = 'Something went wrong making that problem. Click Next problem.'; $('pParts').innerHTML = ''; return; }
+    const tidy = t => typeof t === 'string' ? t.replace(/\b(in|ft|yd)\.([²³]?)\./g, '$1.$2') : t;
+    prob.stem = tidy(prob.stem); prob.sol = tidy(prob.sol); prob.hint = tidy(prob.hint); prob.parts.forEach(p => { p.prompt = tidy(p.prompt); if (p.choices) p.choices = p.choices.map(tidy); });
+    const sk = prob.skills || prob.parts.map(() => id);
+    prob.parts.forEach((p, j) => { p.skill = sk[j] || sk[0]; });
+    ps = prob.parts.map(() => ({ tries: 0, done: false, first: null }));
+    prob.recorded = false;
+    $('pChip').innerHTML = [...new Set(sk)].map(s => `<span class="chip">${cName(skill(s).ch).short} · ${skill(s).short}</span>`).join(' ');
+    $('pStem').innerHTML = prob.stem; $('pFig').innerHTML = prob.fig || '';
+    $('pParts').innerHTML = prob.parts.map((p, j) => partHTML(p, j)).join('');
+    prob.parts.forEach((p, j) => wirePart(p, j));
+    $('pHint').classList.remove('show'); $('pSol').classList.remove('show');
+    const vids = [...new Set(sk)].flatMap(s => VIDEOS[s] || []).filter((v, i, a) => a.findIndex(w => w.u === v.u) === i).slice(0, 3);
+    $('pHintTxt').innerHTML = prob.hint + (vids.length ? `<div class="vids"><b>Still stuck? Watch a short video:</b><ul>${vids.map(v => `<li><a href="${v.u}" target="_blank" rel="noopener">▶ ${v.t}</a></li>`).join('')}</ul><span class="note">Videos by Mathispower4u (they open YouTube in a new tab).</span></div>` : '');
+    $('pSolTxt').innerHTML = `<div class="sol">${prob.sol}</div>` + modelAnswers();
+    $('hintBtn').disabled = false; $('solBtn').disabled = false;
+    showScore();
+  }
+  const modelAnswers = () => prob.parts.filter(p => p.type === 'self').map(p => `<p><b>${p.prompt.split(')')[0]})</b> ${p.model}</p>`).join('');
+
+  /* ---------- parts ---------- */
+  function partHTML(p, j) {
+    let body;
+    if (p.type === 'mc') body = '<div class="choices" role="radiogroup">' + p.choices.map((c, i) => `<label><input type="radio" name="ch${j}" value="${i}"><span class="L">${'ABCD'[i]}</span><span>${c}</span></label>`).join('') + '</div>';
+    else if (p.type === 'num') body = `<div class="numrow"><input id="n${j}" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${p.unit ? `<span>${p.unit}</span>` : ''}<button type="button" class="ins" data-ins="−" aria-label="Insert minus sign">−</button><button type="button" class="ins" data-ins="√" aria-label="Insert square root">√</button></div>
+        <div class="note">${p.note || (p.tol >= 0.05 ? 'Round to the nearest tenth (round only at the end).' : 'Type the exact number. Fractions like <code>-3/4</code> are fine.')}</div>`;
+    else if (p.type === 'self') body = `<textarea class="selfin" id="t${j}" rows="3" placeholder="Write your answer here (or on paper), then click “Show model answer.”" aria-label="Your written answer"></textarea>
+        <div class="model hidden" id="m${j}"><b>Model answer:</b> ${p.model}<div class="selfrate">How did your answer compare?
+          <button class="rb r-can" data-r="got">Got it</button><button class="rb r-think" data-r="partly">Partly</button><button class="rb r-help" data-r="not">Not yet</button></div></div>`;
+    const btn = p.type === 'self' ? `<button class="btn sm" id="chk${j}">Show model answer</button>` : `<button class="btn sm" id="chk${j}">Check</button>`;
+    return `<div class="part" id="part${j}">${p.prompt ? `<div class="pp">${p.prompt}</div>` : ''}${p.fig || ''}${body}
+      <div class="prow">${btn}<div class="fb" id="fb${j}" role="status" aria-live="polite"></div></div></div>`;
+  }
+  function wirePart(p, j) {
+    $('part' + j).querySelectorAll('.ins').forEach(bt => bt.addEventListener('click', () => {
+      const e = $('n' + j); if (e.disabled) return;
+      const a = e.selectionStart ?? e.value.length, z = e.selectionEnd ?? e.value.length;
+      e.value = e.value.slice(0, a) + bt.dataset.ins + e.value.slice(z); e.focus(); e.setSelectionRange(a + 1, a + 1);
+    }));
+    $('chk' + j).addEventListener('click', () => checkPart(j));
+    if (p.type === 'self') $('m' + j).querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => rateSelf(j, b.dataset.r)));
+    else $('part' + j).querySelectorAll('input:not([type=radio])').forEach(e => e.addEventListener('keydown', ev => { if (ev.key === 'Enter') checkPart(j); }));
+  }
+  function rateSelf(j, r) {
+    const st = ps[j]; if (st.done) return;
+    st.tries = 1; st.first = r === 'got';
+    $('m' + j).querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-checked', b.dataset.r === r));
+    setFb(j, r === 'got' ? 'ok' : 'no', r === 'got' ? 'Nice work.' : r === 'partly' ? 'Compare carefully: what did the model answer include that yours did not?' : 'Study the model answer, then try a similar problem.');
+    finishPart(j);
+  }
+  function setFb(j, cls, html) { const e = $('fb' + j); e.className = 'fb ' + cls; e.innerHTML = html; }
+  function revealPart(j) {
+    const p = prob.parts[j], P = $('part' + j);
+    if (p.type === 'mc') P.querySelectorAll('.choices label').forEach((l, i) => { if (i === p.answer) l.classList.add('right'); });
+    if (p.type === 'num') setFb(j, 'no', `Answer: <b>${p.show ?? F.g(p.answer)}</b>${p.unit ? ' ' + p.unit : ''}`);
+    if (p.type === 'self') { $('m' + j).classList.remove('hidden'); setFb(j, 'no', 'Compare your answer with the model answer.'); }
+    finishPart(j);
+  }
+  function finishPart(j) {
+    ps[j].done = true; $('chk' + j).disabled = true;
+    $('part' + j).querySelectorAll('input,select,textarea,button.ins').forEach(e => { e.disabled = true; });
+    if (ps.every(s => s.done)) allDone();
+  }
+  function checkPart(j) {
+    const p = prob.parts[j], st = ps[j]; if (st.done) return;
+    if (p.type === 'self') { $('m' + j).classList.remove('hidden'); $('chk' + j).classList.add('hidden'); $('fb' + j).className = 'fb'; return; }
+    let ok = false, note = '';
+    if (p.type === 'mc') {
+      const sel = document.querySelector(`input[name=ch${j}]:checked`);
+      if (!sel) { setFb(j, 'no', 'Choose an answer first.'); return; }
+      ok = +sel.value === p.answer; if (!ok) sel.closest('label').classList.add('wrong');
+    } else if (p.type === 'num') {
+      const r = checkNum(p, $('n' + j).value);
+      if (r.bad) { setFb(j, 'no', 'Type a number (for example 12.5, -3/4, or 2√3).'); return; }
+      ok = r.ok; note = r.note || '';
+    }
+    st.tries++;
+    if (st.first === null) st.first = ok;
+    if (ok) { setFb(j, 'ok', (st.tries === 1 ? 'Correct!' : 'Correct on the second try.')); finishPart(j); return; }
+    if (st.tries === 1) { setFb(j, 'no', 'Not quite. ' + (note ? note + ' ' : '') + 'Read the hint and try once more.'); $('pHint').classList.add('show'); $('hintBtn').disabled = true; }
+    else { revealPart(j); if (p.type === 'mc') setFb(j, 'no', `The answer is <b>${'ABCD'[p.answer]}</b>.`); }
+  }
+  function allDone() {
+    $('pSol').classList.add('show'); $('solBtn').disabled = true;
+    if (prob.recorded) return; prob.recorded = true;
+    const bySkill = {};
+    prob.parts.forEach((p, j) => { if (!p.skill) return; bySkill[p.skill] = (bySkill[p.skill] ?? true) && ps[j].first === true; });
+    const allFirst = Object.values(bySkill).every(Boolean);
+    session.n++; if (allFirst) session.ok++;
+    const msgs = [];
+    for (const [id, good] of Object.entries(bySkill)) {
+      const s = D.stats[id] || { a: 0, c: 0 }; s.a++; if (good) s.c++; D.stats[id] = s;
+      if (session.mode !== 'plan') continue;
+      const P = pl(id), before = lvl(id); P.att++;
+      if (good) {
+        P.ok++; P.miss = 0;
+        if (before < 2 && P.ok >= 3) { D.rating[id] = LV[before + 1]; P.ok = 0; msgs.push(['up', `⬆ <b>${skill(id).short}</b> moved up to “${LVNAME[LV[before + 1]]}.”`]); }
+        else if (before === 2 && !P.checked) { P.checked = true; msgs.push(['up', `✓ <b>${skill(id).short}</b> passed the final check.`]); }
+      } else {
+        P.miss++; P.ok = 0;
+        if (P.miss >= 2) { P.miss = 0; P.checked = false; if (before > 0) { D.rating[id] = LV[before - 1]; msgs.push(['down', `⬇ <b>${skill(id).short}</b> moved back to “${LVNAME[LV[before - 1]]}.” That’s OK — keep practicing it.`]); } }
+      }
+      if (!D.rating[id]) D.rating[id] = LV[lvl(id)];
+    }
+    save(); showScore();
+    if (session.mode === 'plan') {
+      $('planBox').innerHTML = progressHTML(session.ch);
+      if (msgs.length) { $('planBanner').className = 'banner ' + (msgs.some(m => m[0] === 'down') ? 'b-down' : 'b-up'); $('planBanner').innerHTML = msgs.map(m => m[1]).join('<br>'); }
+    }
+  }
+  function showScore() { $('pScore').textContent = session.n ? `This session: ${session.ok}/${session.n} right on the first try` : ''; }
+  $('hintBtn').addEventListener('click', () => { $('pHint').classList.add('show'); $('hintBtn').disabled = true; });
+  $('solBtn').addEventListener('click', () => {
+    prob.parts.forEach((p, j) => { if (!ps[j].done) { if (ps[j].first === null) ps[j].first = false; revealPart(j); } });
+    if (ps.every(s => s.done)) allDone();
+  });
+  $('nextBtn').addEventListener('click', () => { next(); $('practice').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const back = () => { $('practice').classList.add('hidden'); $('home').classList.remove('hidden'); showTab(curTab); };
+  $('backBtn').addEventListener('click', back); $('doneBack').addEventListener('click', back);
+  document.querySelectorAll('.clsb').forEach(b => b.addEventListener('click', () => { D.cls = b.dataset.cls; if (D.ch !== 'All' && !vis().some(c => c.id === D.ch)) D.ch = 'L'; save(); renderChapters(); showTab(curTab); }));
+  renderChapters(); showTab('ican');
+  window.__app = { prob: () => prob, data: () => D, phase, start };
+})();
+
+</script>
+</body>
+</html>
