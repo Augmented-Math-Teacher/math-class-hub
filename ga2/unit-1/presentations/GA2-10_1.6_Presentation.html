@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA2-10 Lesson 1.6: Inequalities in Two Variables</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--surface:#181b24;--surface2:#1e2230;--border:#2a2e3d;--text:#e4e6ed;--text-muted:#8b90a0;--accent:#6c9fff;--accent-glow:rgba(108,159,255,.15);--green:#5de8a0;--green-glow:rgba(93,232,160,.12);--orange:#ffb066;--red:#ff6b8a;--purple:#b18cff;--t:.45s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow:hidden}
+#presentation{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:48px 72px 160px;opacity:0;pointer-events:none;transform:translateX(60px);transition:opacity var(--t),transform var(--t);overflow-y:auto}
+.slide.active{opacity:1;pointer-events:all;transform:none;z-index:2}
+.slide-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.slide-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,52px);font-weight:800;line-height:1.15;margin-bottom:12px;background:linear-gradient(135deg,var(--text) 0%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.slide-subtitle{font-size:16px;color:var(--text-muted);margin-bottom:28px}
+h3{font-size:18px;font-weight:700;margin:18px 0 10px;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 30px;margin-bottom:18px;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,var(--accent),transparent)}
+.card.green::before{background:linear-gradient(90deg,var(--green),transparent)}
+.card.orange::before{background:linear-gradient(90deg,var(--orange),transparent)}
+.card.red::before{background:linear-gradient(90deg,var(--red),transparent)}
+.card.purple::before{background:linear-gradient(90deg,var(--purple),transparent)}
+.problem-text{font-size:19px;line-height:1.7;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+.step{display:none;background:var(--surface2);border-left:3px solid var(--green);padding:12px 18px;margin:8px 0;border-radius:0 10px 10px 0;font-size:17px;line-height:1.7;animation:in .35s ease}
+.step.visible{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green-glow);border:1px solid rgba(93,232,160,.25);color:var(--green);padding:8px 18px;border-radius:8px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;margin-top:8px}
+.btn:hover{background:rgba(93,232,160,.22)}
+.btn.ghost{background:transparent;border-color:var(--border);color:var(--text-muted);margin-left:8px}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:1px;padding:3px 10px;border-radius:6px;margin-right:8px;vertical-align:middle}
+.mild{background:rgba(93,232,160,.15);color:var(--green)}.medium{background:rgba(255,176,102,.15);color:var(--orange)}.spicy{background:rgba(255,107,138,.15);color:var(--red)}
+ul.items{list-style:none}ul.items li{padding:9px 0;border-bottom:1px solid var(--border);font-size:18px;line-height:1.6}ul.items li:last-child{border:none}
+.big{font-size:24px;text-align:center;padding:10px 0}
+.nav-btn{position:fixed;bottom:36px;width:56px;height:56px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:22px;cursor:pointer;z-index:100}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+#prevBtn{left:36px}#nextBtn{right:36px}
+.slide-indicator{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer}.dot.active{background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scale(1.3)}
+/* timer */
+#timer{position:fixed;top:22px;right:28px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:10px;box-shadow:0 6px 30px rgba(0,0,0,.4)}
+#timer.show{display:flex}
+#tDisplay{font:600 34px 'JetBrains Mono',monospace;min-width:118px;text-align:center;color:var(--green)}
+#timer.warn #tDisplay{color:var(--orange)}
+#timer.done{animation:flash 1s infinite}#timer.done #tDisplay{color:var(--red)}
+@keyframes flash{50%{background:rgba(255,107,138,.25)}}
+.tb{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font:600 13px 'DM Sans',sans-serif}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+canvas{background:#12141c;border-radius:10px;display:block;margin:0 auto}
+.calc{font-size:18px;line-height:1.9;margin-top:12px}
+</style>
+
+</head>
+<body>
+<div id="timer"><span id="tDisplay">5:00</span>
+<button class="tb" onclick="tToggle()" id="tPlay">▶ Start</button>
+<button class="tb" onclick="tAdd(-60)">−1</button><button class="tb" onclick="tAdd(60)">+1</button>
+<button class="tb" onclick="tReset()">↺</button></div>
+<div id="presentation">
+<section class="slide active">
+<div class="slide-label">GA2-10 · Unit 1 · Block 5</div>
+<div class="slide-title">Lesson 1.6<br>Inequalities in Two Variables</div><div class="slide-subtitle">+ Unit 1 Review</div>
+<div class="card "><h3>Today</h3><ul class="items"><li><b>1.K</b> I can graph a linear inequality in two variables and a system of them.</li><li>Then: review for Test 1 (Lessons 1.1–1.5)</li></ul></div>
+</section>
+<section class="slide" data-timer="480">
+<div class="slide-label">Homework Quiz</div>
+<div class="slide-title">HWQ 1.5</div>
+<div class="card "><ul class="items"><li>Version A or B · on your own · 8 minutes</li></ul></div>
+</section>
+<section class="slide" data-timer="900">
+<div class="slide-label">Thinking Task · at the boards</div>
+<div class="slide-title">Which Side?</div>
+<div class="grid2"><div class="card purple"><p class="problem-text"><b>Part 1.</b> Plot 6 points that make \(y>2x-3\) true and 3 that make it false. What do you notice?<br><b>Part 2.</b> Same for \(2x+3y\le6\). Should the line itself be included?</p><div class="step">True points are all above the line y = 2x − 3; the line is not included (dashed)</div><div class="step">For 2x + 3y ≤ 6 the true points are below; the line is included (solid)</div></div><div class="card "><canvas class="graph" width="340" height="340" data-spec='{"R": 6, "items": [{"t": "line", "m": 2, "b": -3, "dash": true}], "answer": [{"t": "shade", "list": [[2, -3, ">"]]}]}'></canvas></div></div><div><button class="btn" onclick="revealAll(this)">▶ Reveal answers</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div>
+</section>
+<section class="slide">
+<div class="slide-label">Note sheet Part I</div>
+<div class="slide-title">Graphing an Inequality</div>
+<div class="grid2"><div class="card green"><h3>Steps</h3><ul class="items"><li>&lt; or &gt;: <b>dashed</b> &nbsp; ≤ or ≥: <b>solid</b></li><li>Test a point not on the line, e.g. (0, 0)</li><li>True → shade its side; false → the other side</li></ul></div><div class="card "><canvas class="graph" width="320" height="320" data-spec='{"R": 6, "items": [{"t": "line", "m": -0.6666666666666666, "b": 2}], "answer": [{"t": "shade", "list": [[-0.6666666666666666, 2, "<"]]}]}'></canvas><p class="problem-text">Ex 2: \(2x+3y\le6\)</p><button class="btn" onclick="revealNext(this)">▶ Shade</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div></div>
+</section>
+<section class="slide">
+<div class="slide-label">Note sheet Part II</div>
+<div class="slide-title">Systems of Inequalities</div>
+<div class="grid2"><div class="card "><p class="problem-text"><b>Ex 3.</b> \(y\ge x-1\) and \(y<-2x+5\). Is (0, 0) a solution? (3, 3)?</p><div class="step">(0, 0): \(0\ge-1\) ✓, \(0<5\) ✓ → yes</div><div class="step">(3, 3): \(3\ge2\) ✓, \(3<-1\) ✗ → no</div><div><button class="btn" onclick="revealNext(this)">▶ Next step</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div></div><div class="card "><canvas class="graph" width="340" height="340" data-spec='{"R": 6, "items": [{"t": "line", "m": 1, "b": -1}, {"t": "line", "m": -2, "b": 5, "dash": true}], "answer": [{"t": "shade", "list": [[1, -1, ">"], [-2, 5, "<"]]}]}'></canvas></div></div><div><button class="btn" onclick="revealAll(this)">▶ Reveal answers</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div>
+</section>
+<section class="slide" data-timer="240">
+<div class="slide-label">Check Your Understanding</div>
+<div class="slide-title">CYU 1–2</div>
+<div class="grid2"><div class="card green"><span class="tag mild">MILD</span><p class="problem-text">1. Is (2, −1) a solution of \(y<3x-5\)?</p><div class="step">\(-1<1\) ✓ yes</div></div><div class="card orange"><span class="tag medium">MEDIUM</span><p class="problem-text">2. Graph \(y\le-\frac12x+2\).</p><canvas class="graph" width="300" height="300" data-spec='{"R": 6, "items": [], "answer": [{"t": "line", "m": -0.5, "b": 2}, {"t": "shade", "list": [[-0.5, 2, "<"]]}]}'></canvas></div></div><div><button class="btn" onclick="revealAll(this)">▶ Reveal answers</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div>
+</section>
+<section class="slide" data-timer="1800">
+<div class="slide-label">Unit 1 Review</div>
+<div class="slide-title">Review Stations</div>
+<div class="grid2"><div class="card green"><ul class="items"><li>A · Distance, midpoint, formulas (1–5, 24)</li><li>B · Circles (6–8)</li><li>C · Lines (9–13)</li></ul></div><div class="card orange"><ul class="items"><li>D · Models (14, 23)</li><li>E · Equations &amp; inequalities (15–18, 25)</li><li>F · Systems (19–22)</li></ul></div></div><div class="card purple"><p class="problem-text">Answer key is at the front. Check each station before moving on. <b>Test 1 is next class.</b></p></div>
+</section>
+<section class="slide" data-timer="300">
+<div class="slide-label">Exit Ticket &amp; Homework</div>
+<div class="slide-title">Before You Go</div>
+<div class="grid2"><div class="card "><h3>Exit ticket</h3><ul class="items"><li>2 questions on 2-D inequalities · 5 minutes</li></ul></div><div class="card green"><h3>Homework</h3><ul class="items"><li><b>GA2-10 1.6 Homework</b> (9 items)</li><li>Finish the <b>Unit 1 Review</b></li><li><b>Unit 1 Test next class</b> (1.1–1.5)</li></ul></div></div>
+</section>
+</div>
+<button class="nav-btn" id="prevBtn" onclick="go(-1)">‹</button>
+<button class="nav-btn" id="nextBtn" onclick="go(1)">›</button>
+<div class="slide-indicator" id="dots"></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i?'':' active');d.onclick=()=>show(i);dots.appendChild(d)});
+function show(i){if(i<0||i>=slides.length)return;slides[cur].classList.remove('active');dots.children[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');dots.children[cur].classList.add('active');setupTimer()}
+function go(n){show(cur+n)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)});
+function card(b){return b.closest('.card')||b.closest('.slide')}
+function revealAll(b){const s=b.closest('.slide');s.querySelectorAll('.step').forEach(x=>x.classList.add('visible'));s.querySelectorAll('canvas.graph').forEach(c=>draw(c,true))}
+function hideAll(b){const c=card(b);c.querySelectorAll('.step').forEach(s=>s.classList.remove('visible'));c.querySelectorAll('canvas.graph').forEach(x=>draw(x,false))}
+function revealNext(b){const c=card(b);const s=[...c.querySelectorAll('.step')].find(x=>!x.classList.contains('visible'));if(s)s.classList.add('visible');else c.querySelectorAll('canvas.graph').forEach(x=>draw(x,true))}
+let tLeft=0,tStart=0,tInt=null;const T=document.getElementById('timer'),TD=document.getElementById('tDisplay');
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){TD.textContent=fmt(tLeft);T.classList.toggle('warn',tLeft>0&&tLeft<=60);T.classList.toggle('done',tLeft<=0&&tStart>0)}
+function setupTimer(){const v=slides[cur].dataset.timer;tStop();if(!v){T.classList.remove('show');return}T.classList.add('show');tStart=+v;tLeft=+v;T.classList.remove('done');paint()}
+function tStop(){clearInterval(tInt);tInt=null;document.getElementById('tPlay').textContent='▶ Start'}
+function tToggle(){if(tInt){tStop();return}if(tLeft<=0)return;document.getElementById('tPlay').textContent='❚❚ Pause';tInt=setInterval(()=>{tLeft--;paint();if(tLeft<=0){tStop();beep()}},1000)}
+function tAdd(s){tLeft=Math.max(0,tLeft+s);T.classList.remove('done');paint()}
+function tReset(){tStop();tLeft=tStart;T.classList.remove('done');paint()}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.6)}catch(e){}}
+const COL=['#5de8a0','#6c9fff','#ffb066','#b18cff','#ff6b8a'];
+function draw(cv,ans){const sp=JSON.parse(cv.dataset.spec);const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);x.fillStyle='#12141c';x.fillRect(0,0,W,H);
+ if(sp.nl){return drawNL(cv,x,sp,ans)}
+ const R=sp.R||10,tx=v=>(v+R)/(2*R)*W,ty=v=>H-(v+R)/(2*R)*H;
+ x.strokeStyle='#1e2230';x.lineWidth=1;for(let i=-R;i<=R;i++){x.beginPath();x.moveTo(tx(i),0);x.lineTo(tx(i),H);x.stroke();x.beginPath();x.moveTo(0,ty(i));x.lineTo(W,ty(i));x.stroke()}
+ x.strokeStyle='#444b5e';x.lineWidth=2;x.beginPath();x.moveTo(tx(0),0);x.lineTo(tx(0),H);x.stroke();x.beginPath();x.moveTo(0,ty(0));x.lineTo(W,ty(0));x.stroke();
+ x.fillStyle='#5a5f70';x.font='10px DM Sans';x.textAlign='center';for(let i=-R;i<=R;i+=(R>10?5:2)){if(i)x.fillText(i,tx(i),ty(0)+12)}x.textAlign='right';for(let i=-R;i<=R;i+=(R>10?5:2)){if(i)x.fillText(i,tx(0)-4,ty(i)+3)}
+ const items=(sp.items||[]).concat(ans?(sp.answer||[]):[]);let ci=0;
+ items.forEach(it=>{const c=it.c||COL[ci++%COL.length];x.strokeStyle=c;x.fillStyle=c;x.lineWidth=2.6;x.setLineDash(it.dash?[8,6]:[]);
+  if(it.t==='shade'){const img=x.getImageData(0,0,W,H);x.fillStyle='rgba(108,159,255,0.28)';for(let px=0;px<W;px+=3)for(let py=0;py<H;py+=3){const X=-R+px/W*2*R,Y=R-py/H*2*R;if(it.list.every(s=>s[0]==='v'?(s[2]==='>'?X>s[1]:X<s[1]):(s[2]==='>'?Y>s[0]*X+s[1]:Y<s[0]*X+s[1])))x.fillRect(px,py,3,3)}}
+  else if(it.t==='line'){x.beginPath();x.moveTo(0,ty(it.m*-R+it.b));x.lineTo(W,ty(it.m*R+it.b));x.stroke()}
+  else if(it.t==='v'){x.beginPath();x.moveTo(tx(it.x),0);x.lineTo(tx(it.x),H);x.stroke()}
+  else if(it.t==='circle'){x.beginPath();x.arc(tx(it.h),ty(it.k),it.r/(2*R)*W,0,7);x.stroke();x.beginPath();x.arc(tx(it.h),ty(it.k),3,0,7);x.fill()}
+  else if(it.t==='pt'){x.setLineDash([]);x.beginPath();x.arc(tx(it.x),ty(it.y),5,0,7);x.fill();if(it.label){x.fillStyle='#e4e6ed';x.font='12px DM Sans';x.textAlign='left';x.fillText(it.label,tx(it.x)+7,ty(it.y)-7)}}
+  x.setLineDash([])})}
+function drawNL(cv,x,sp,ans){const W=cv.width,H=cv.height,lo=sp.lo,hi=sp.hi,tx=v=>40+(v-lo)/(hi-lo)*(W-80),y=H/2;
+ x.strokeStyle='#8b90a0';x.lineWidth=2;x.beginPath();x.moveTo(15,y);x.lineTo(W-15,y);x.stroke();x.fillStyle='#8b90a0';x.font='12px DM Sans';x.textAlign='center';
+ for(let i=lo;i<=hi;i++){x.beginPath();x.moveTo(tx(i),y-6);x.lineTo(tx(i),y+6);x.stroke();x.fillText(i,tx(i),y+22)}
+ if(!ans)return;x.strokeStyle='#5de8a0';x.lineWidth=6;(sp.segs||[]).forEach(s=>{const a=s[0]===null?15:tx(s[0]),b=s[1]===null?W-15:tx(s[1]);x.beginPath();x.moveTo(a,y);x.lineTo(b,y);x.stroke()});
+ (sp.pts||[]).forEach(p=>{x.beginPath();x.arc(tx(p[0]),y,7,0,7);x.fillStyle=p[1]?'#5de8a0':'#12141c';x.fill();x.lineWidth=3;x.strokeStyle='#5de8a0';x.stroke()})}
+window.addEventListener('load',()=>{document.querySelectorAll('canvas.graph').forEach(c=>draw(c,false));setupTimer();if(window.extraInit)extraInit()});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA2-10 Lesson 1.1: Distance, Midpoint &amp; Formulas</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--surface:#181b24;--surface2:#1e2230;--border:#2a2e3d;--text:#e4e6ed;--text-muted:#8b90a0;--accent:#6c9fff;--accent-glow:rgba(108,159,255,.15);--green:#5de8a0;--green-glow:rgba(93,232,160,.12);--orange:#ffb066;--red:#ff6b8a;--purple:#b18cff;--t:.45s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow:hidden}
+#presentation{width:100vw;height:100vh;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:48px 72px 160px;opacity:0;pointer-events:none;transform:translateX(60px);transition:opacity var(--t),transform var(--t);overflow-y:auto}
+.slide.active{opacity:1;pointer-events:all;transform:none;z-index:2}
+.slide-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.slide-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,52px);font-weight:800;line-height:1.15;margin-bottom:12px;background:linear-gradient(135deg,var(--text) 0%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.slide-subtitle{font-size:16px;color:var(--text-muted);margin-bottom:28px}
+h3{font-size:18px;font-weight:700;margin:18px 0 10px;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 30px;margin-bottom:18px;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,var(--accent),transparent)}
+.card.green::before{background:linear-gradient(90deg,var(--green),transparent)}
+.card.orange::before{background:linear-gradient(90deg,var(--orange),transparent)}
+.card.red::before{background:linear-gradient(90deg,var(--red),transparent)}
+.card.purple::before{background:linear-gradient(90deg,var(--purple),transparent)}
+.problem-text{font-size:19px;line-height:1.7;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+.step{display:none;background:var(--surface2);border-left:3px solid var(--green);padding:12px 18px;margin:8px 0;border-radius:0 10px 10px 0;font-size:17px;line-height:1.7;animation:in .35s ease}
+.step.visible{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green-glow);border:1px solid rgba(93,232,160,.25);color:var(--green);padding:8px 18px;border-radius:8px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;margin-top:8px}
+.btn:hover{background:rgba(93,232,160,.22)}
+.btn.ghost{background:transparent;border-color:var(--border);color:var(--text-muted);margin-left:8px}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:1px;padding:3px 10px;border-radius:6px;margin-right:8px;vertical-align:middle}
+.mild{background:rgba(93,232,160,.15);color:var(--green)}.medium{background:rgba(255,176,102,.15);color:var(--orange)}.spicy{background:rgba(255,107,138,.15);color:var(--red)}
+ul.items{list-style:none}ul.items li{padding:9px 0;border-bottom:1px solid var(--border);font-size:18px;line-height:1.6}ul.items li:last-child{border:none}
+.big{font-size:24px;text-align:center;padding:10px 0}
+.nav-btn{position:fixed;bottom:36px;width:56px;height:56px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:22px;cursor:pointer;z-index:100}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+#prevBtn{left:36px}#nextBtn{right:36px}
+.slide-indicator{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer}.dot.active{background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scale(1.3)}
+/* timer */
+#timer{position:fixed;top:22px;right:28px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:10px;box-shadow:0 6px 30px rgba(0,0,0,.4)}
+#timer.show{display:flex}
+#tDisplay{font:600 34px 'JetBrains Mono',monospace;min-width:118px;text-align:center;color:var(--green)}
+#timer.warn #tDisplay{color:var(--orange)}
+#timer.done{animation:flash 1s infinite}#timer.done #tDisplay{color:var(--red)}
+@keyframes flash{50%{background:rgba(255,107,138,.25)}}
+.tb{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font:600 13px 'DM Sans',sans-serif}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+canvas{background:#12141c;border-radius:10px;display:block;margin:0 auto}
+.calc{font-size:18px;line-height:1.9;margin-top:12px}
+</style>
+
+</head>
+<body>
+<div id="timer"><span id="tDisplay">5:00</span>
+<button class="tb" onclick="tToggle()" id="tPlay">▶ Start</button>
+<button class="tb" onclick="tAdd(-60)">−1</button><button class="tb" onclick="tAdd(60)">+1</button>
+<button class="tb" onclick="tReset()">↺</button></div>
+<div id="presentation">
+<section class="slide active">
+<div class="slide-label">GA2-10 · Unit 1: Coordinates, Lines &amp; Systems · Jan 5</div>
+<div class="slide-title">Lesson 1.1<br>Distance, Midpoint &amp; Formulas</div><div class="slide-subtitle">Larson 1.1 &amp; A.5 · Math Medic 0.1, 0.4</div>
+<div class="card "><h3>Learning targets</h3><ul class="items"><li><b>1.A</b> I can find the distance between two points.</li><li><b>1.B</b> I can find a midpoint and a missing endpoint.</li><li><b>1.C</b> I can solve a formula for a given variable.</li></ul></div>
+</section>
+<section class="slide" data-timer="180">
+<div class="slide-label">Warm-Up · on your note sheet</div>
+<div class="slide-title">Get Your Brain Moving</div>
+<div class="grid2"><div class="card green"><span class="tag mild">MILD</span><p class="problem-text">1. A right triangle has legs 5 and 12. How long is the hypotenuse?</p><div class="step">\(5^2+12^2=169\Rightarrow c=13\)</div></div><div class="card orange"><span class="tag medium">MEDIUM</span><p class="problem-text">2. Solve \(2x+7=19\). Then solve \(2x+c=k\) for \(x\).</p><div class="step">\(x=6\)</div><div class="step">Same moves: \(x=\dfrac{k-c}{2}\)</div></div></div><div><button class="btn" onclick="revealAll(this)">▶ Reveal answers</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div>
+</section>
+<section class="slide">
+<div class="slide-label">Note sheet Part I</div>
+<div class="slide-title">The Distance Formula</div>
+<div class="grid2">
+<div class="card"><canvas id="dGraph" width="460" height="460"></canvas>
+<div style="text-align:center"><button class="btn" onclick="newPoints()">🎲 New points</button><button class="btn ghost" onclick="setPts(-2,6,4,1)">Example 1</button></div></div>
+<div><div class="card green"><h3>It's the Pythagorean Theorem</h3>
+<p class="problem-text">\(a^2+b^2=c^2\) becomes</p>
+<p class="big">\(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</p></div>
+<div class="card"><h3>Live calculation</h3><div class="calc" id="dCalc"></div></div></div>
+</div>
+
+</section>
+<section class="slide">
+<div class="slide-label">Note sheet Part II</div>
+<div class="slide-title">The Midpoint Formula</div>
+<div class="card green"><p class="big">\(M=\left(\dfrac{x_1+x_2}{2},\ \dfrac{y_1+y_2}{2}\right)\)</p><p class="problem-text" style="text-align:center">average the x's, average the y's</p></div><div class="grid2"><div class="card "><p class="problem-text"><b>Example 2.</b> Find the midpoint of C(−2, −6) and D(4, −1).</p><div class="step">\(\left(\frac{-2+4}{2},\frac{-6+(-1)}{2}\right)\)</div><div class="step">\(M=(1,\,-3.5)\)</div><div><button class="btn" onclick="revealNext(this)">▶ Next step</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div></div><div class="card orange"><p class="problem-text"><b>Example 3.</b> G(−7, −9) is the midpoint of E(−2, 5) and F. Find F.</p><div class="step">\(\frac{-2+x}{2}=-7\Rightarrow x=-12\)</div><div class="step">\(\frac{5+y}{2}=-9\Rightarrow y=-23\)</div><div class="step">\(F(-12,\,-23)\)</div><div><button class="btn" onclick="revealNext(this)">▶ Next step</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div></div></div>
+</section>
+<section class="slide">
+<div class="slide-label">Note sheet Part III</div>
+<div class="slide-title">Formulas (Literal Equations)</div>
+<div class="card purple"><p class="problem-text">A <b>literal equation</b> has more than one variable. To solve for one, isolate it and <b>treat the other letters like numbers</b>.</p></div><div class="grid2"><div class="card "><p class="problem-text"><b>Example 4.</b> Solve \(x_M=\dfrac{x_1+x_2}{2}\) for \(x_2\).</p><div class="step">\(2x_M=x_1+x_2\)</div><div class="step">\(x_2=2x_M-x_1\)</div><div class="step">Example 3 again: \(2(-7)-(-2)=-12\ ✓\)</div><div><button class="btn" onclick="revealNext(this)">▶ Next step</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div></div><div class="card orange"><p class="problem-text"><b>Example 5.</b> \(V=\pi r^2h\). Solve for \(h\).</p><div class="step">Divide both sides by \(\pi r^2\)</div><div class="step">\(h=\dfrac{V}{\pi r^2}\)</div><div><button class="btn" onclick="revealNext(this)">▶ Next step</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div></div></div>
+</section>
+<section class="slide" data-timer="300">
+<div class="slide-label">Check Your Understanding</div>
+<div class="slide-title">CYU 1–3</div>
+<div class="grid3"><div class="card green"><span class="tag mild">MILD</span><p class="problem-text">1. Distance between (−4, 1) and (2, 9).</p><div class="step">\(\sqrt{36+64}=10\)</div></div><div class="card green"><span class="tag mild">MILD</span><p class="problem-text">2. Midpoint of (−7, 4) and (3, −10).</p><div class="step">\((-2,-3)\)</div></div><div class="card orange"><span class="tag medium">MEDIUM</span><p class="problem-text">3. M(1, −2) is the midpoint of A(−5, 3) and B. Find B.</p><div class="step">B(7, −7)</div></div></div><div><button class="btn" onclick="revealAll(this)">▶ Reveal answers</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div>
+</section>
+<section class="slide" data-timer="180">
+<div class="slide-label">Check Your Understanding</div>
+<div class="slide-title">CYU 4–5</div>
+<div class="grid2"><div class="card orange"><span class="tag medium">MEDIUM</span><p class="problem-text">4. \(P=2l+2w\). Solve for \(l\).</p><div class="step">\(l=\dfrac{P-2w}{2}\)</div></div><div class="card red"><span class="tag spicy">SPICY</span><p class="problem-text">5. (If time) Every point on the x-axis 5 units from (2, 3).</p><div class="step">\((x-2)^2+9=25\Rightarrow (6,0),\ (-2,0)\)</div></div></div><div><button class="btn" onclick="revealAll(this)">▶ Reveal answers</button><button class="btn ghost" onclick="hideAll(this)">Reset</button></div>
+</section>
+<section class="slide" data-timer="240">
+<div class="slide-label">Exit Ticket &amp; Homework</div>
+<div class="slide-title">Before You Go</div>
+<div class="grid2"><div class="card "><h3>Exit ticket</h3><ul class="items"><li>3 questions · on your own · 4 minutes</li></ul></div><div class="card green"><h3>Homework</h3><ul class="items"><li><b>GA2-10 1.1 Homework</b></li><li>Next class starts with a homework quiz</li><li>Preview: a circle is every point the <i>same distance</i> from its center</li></ul></div></div>
+</section>
+</div>
+<button class="nav-btn" id="prevBtn" onclick="go(-1)">‹</button>
+<button class="nav-btn" id="nextBtn" onclick="go(1)">›</button>
+<div class="slide-indicator" id="dots"></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i?'':' active');d.onclick=()=>show(i);dots.appendChild(d)});
+function show(i){if(i<0||i>=slides.length)return;slides[cur].classList.remove('active');dots.children[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');dots.children[cur].classList.add('active');setupTimer()}
+function go(n){show(cur+n)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1)});
+function card(b){return b.closest('.card')||b.closest('.slide')}
+function revealAll(b){const s=b.closest('.slide');s.querySelectorAll('.step').forEach(x=>x.classList.add('visible'));s.querySelectorAll('canvas.graph').forEach(c=>draw(c,true))}
+function hideAll(b){const c=card(b);c.querySelectorAll('.step').forEach(s=>s.classList.remove('visible'));c.querySelectorAll('canvas.graph').forEach(x=>draw(x,false))}
+function revealNext(b){const c=card(b);const s=[...c.querySelectorAll('.step')].find(x=>!x.classList.contains('visible'));if(s)s.classList.add('visible');else c.querySelectorAll('canvas.graph').forEach(x=>draw(x,true))}
+let tLeft=0,tStart=0,tInt=null;const T=document.getElementById('timer'),TD=document.getElementById('tDisplay');
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function paint(){TD.textContent=fmt(tLeft);T.classList.toggle('warn',tLeft>0&&tLeft<=60);T.classList.toggle('done',tLeft<=0&&tStart>0)}
+function setupTimer(){const v=slides[cur].dataset.timer;tStop();if(!v){T.classList.remove('show');return}T.classList.add('show');tStart=+v;tLeft=+v;T.classList.remove('done');paint()}
+function tStop(){clearInterval(tInt);tInt=null;document.getElementById('tPlay').textContent='▶ Start'}
+function tToggle(){if(tInt){tStop();return}if(tLeft<=0)return;document.getElementById('tPlay').textContent='❚❚ Pause';tInt=setInterval(()=>{tLeft--;paint();if(tLeft<=0){tStop();beep()}},1000)}
+function tAdd(s){tLeft=Math.max(0,tLeft+s);T.classList.remove('done');paint()}
+function tReset(){tStop();tLeft=tStart;T.classList.remove('done');paint()}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.6)}catch(e){}}
+const COL=['#5de8a0','#6c9fff','#ffb066','#b18cff','#ff6b8a'];
+function draw(cv,ans){const sp=JSON.parse(cv.dataset.spec);const x=cv.getContext('2d'),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);x.fillStyle='#12141c';x.fillRect(0,0,W,H);
+ if(sp.nl){return drawNL(cv,x,sp,ans)}
+ const R=sp.R||10,tx=v=>(v+R)/(2*R)*W,ty=v=>H-(v+R)/(2*R)*H;
+ x.strokeStyle='#1e2230';x.lineWidth=1;for(let i=-R;i<=R;i++){x.beginPath();x.moveTo(tx(i),0);x.lineTo(tx(i),H);x.stroke();x.beginPath();x.moveTo(0,ty(i));x.lineTo(W,ty(i));x.stroke()}
+ x.strokeStyle='#444b5e';x.lineWidth=2;x.beginPath();x.moveTo(tx(0),0);x.lineTo(tx(0),H);x.stroke();x.beginPath();x.moveTo(0,ty(0));x.lineTo(W,ty(0));x.stroke();
+ x.fillStyle='#5a5f70';x.font='10px DM Sans';x.textAlign='center';for(let i=-R;i<=R;i+=(R>10?5:2)){if(i)x.fillText(i,tx(i),ty(0)+12)}x.textAlign='right';for(let i=-R;i<=R;i+=(R>10?5:2)){if(i)x.fillText(i,tx(0)-4,ty(i)+3)}
+ const items=(sp.items||[]).concat(ans?(sp.answer||[]):[]);let ci=0;
+ items.forEach(it=>{const c=it.c||COL[ci++%COL.length];x.strokeStyle=c;x.fillStyle=c;x.lineWidth=2.6;x.setLineDash(it.dash?[8,6]:[]);
+  if(it.t==='shade'){const img=x.getImageData(0,0,W,H);x.fillStyle='rgba(108,159,255,0.28)';for(let px=0;px<W;px+=3)for(let py=0;py<H;py+=3){const X=-R+px/W*2*R,Y=R-py/H*2*R;if(it.list.every(s=>s[0]==='v'?(s[2]==='>'?X>s[1]:X<s[1]):(s[2]==='>'?Y>s[0]*X+s[1]:Y<s[0]*X+s[1])))x.fillRect(px,py,3,3)}}
+  else if(it.t==='line'){x.beginPath();x.moveTo(0,ty(it.m*-R+it.b));x.lineTo(W,ty(it.m*R+it.b));x.stroke()}
+  else if(it.t==='v'){x.beginPath();x.moveTo(tx(it.x),0);x.lineTo(tx(it.x),H);x.stroke()}
+  else if(it.t==='circle'){x.beginPath();x.arc(tx(it.h),ty(it.k),it.r/(2*R)*W,0,7);x.stroke();x.beginPath();x.arc(tx(it.h),ty(it.k),3,0,7);x.fill()}
+  else if(it.t==='pt'){x.setLineDash([]);x.beginPath();x.arc(tx(it.x),ty(it.y),5,0,7);x.fill();if(it.label){x.fillStyle='#e4e6ed';x.font='12px DM Sans';x.textAlign='left';x.fillText(it.label,tx(it.x)+7,ty(it.y)-7)}}
+  x.setLineDash([])})}
+function drawNL(cv,x,sp,ans){const W=cv.width,H=cv.height,lo=sp.lo,hi=sp.hi,tx=v=>40+(v-lo)/(hi-lo)*(W-80),y=H/2;
+ x.strokeStyle='#8b90a0';x.lineWidth=2;x.beginPath();x.moveTo(15,y);x.lineTo(W-15,y);x.stroke();x.fillStyle='#8b90a0';x.font='12px DM Sans';x.textAlign='center';
+ for(let i=lo;i<=hi;i++){x.beginPath();x.moveTo(tx(i),y-6);x.lineTo(tx(i),y+6);x.stroke();x.fillText(i,tx(i),y+22)}
+ if(!ans)return;x.strokeStyle='#5de8a0';x.lineWidth=6;(sp.segs||[]).forEach(s=>{const a=s[0]===null?15:tx(s[0]),b=s[1]===null?W-15:tx(s[1]);x.beginPath();x.moveTo(a,y);x.lineTo(b,y);x.stroke()});
+ (sp.pts||[]).forEach(p=>{x.beginPath();x.arc(tx(p[0]),y,7,0,7);x.fillStyle=p[1]?'#5de8a0':'#12141c';x.fill();x.lineWidth=3;x.strokeStyle='#5de8a0';x.stroke()})}
+window.addEventListener('load',()=>{document.querySelectorAll('canvas.graph').forEach(c=>draw(c,false));setupTimer();if(window.extraInit)extraInit()});
+</script>
+<script>
+// ---- distance canvas ----
+let P={x1:-2,y1:6,x2:4,y2:1};
+function setPts(a,b,c,d){P={x1:a,y1:b,x2:c,y2:d};drawD()}
+function rnd(){return Math.floor(Math.random()*17)-8}
+function newPoints(){let a,b,c,d;do{a=rnd();b=rnd();c=rnd();d=rnd()}while(a===c||b===d);setPts(a,b,c,d)}
+function drawD(){const cv=document.getElementById('dGraph'),x=cv.getContext('2d'),W=cv.width,H=cv.height,m=9;
+const tx=v=>(v+m)/(2*m)*W,ty=v=>H-(v+m)/(2*m)*H;x.clearRect(0,0,W,H);
+x.strokeStyle='#1e2230';x.lineWidth=1;for(let i=-m;i<=m;i++){x.beginPath();x.moveTo(tx(i),0);x.lineTo(tx(i),H);x.stroke();x.beginPath();x.moveTo(0,ty(i));x.lineTo(W,ty(i));x.stroke()}
+x.strokeStyle='#444b5e';x.lineWidth=2;x.beginPath();x.moveTo(tx(0),0);x.lineTo(tx(0),H);x.stroke();x.beginPath();x.moveTo(0,ty(0));x.lineTo(W,ty(0));x.stroke();
+const {x1,y1,x2,y2}=P;
+x.setLineDash([7,5]);x.lineWidth=2.5;x.strokeStyle='#ffb066';x.beginPath();x.moveTo(tx(x1),ty(y1));x.lineTo(tx(x2),ty(y1));x.stroke();
+x.strokeStyle='#b18cff';x.beginPath();x.moveTo(tx(x2),ty(y1));x.lineTo(tx(x2),ty(y2));x.stroke();x.setLineDash([]);
+x.strokeStyle='#5de8a0';x.lineWidth=3;x.beginPath();x.moveTo(tx(x1),ty(y1));x.lineTo(tx(x2),ty(y2));x.stroke();
+x.font='14px DM Sans';[[x1,y1,'A'],[x2,y2,'B']].forEach(([a,b,l])=>{x.fillStyle='#6c9fff';x.beginPath();x.arc(tx(a),ty(b),6,0,7);x.fill();x.fillStyle='#e4e6ed';x.fillText(`${l}(${a}, ${b})`,tx(a)+8,ty(b)-8)});
+const dx=x2-x1,dy=y2-y1,s=dx*dx+dy*dy,r=Math.sqrt(s);
+const neg=v=>v<0?`(${v})`:v;
+document.getElementById('dCalc').innerHTML=
+`<span style="color:var(--orange)">horizontal leg: \\(x_2-x_1=${x2}-${neg(x1)}=${dx}\\)</span><br>`+
+`<span style="color:var(--purple)">vertical leg: \\(y_2-y_1=${y2}-${neg(y1)}=${dy}\\)</span><br>`+
+`<span style="color:var(--green)">\\(d=\\sqrt{(${dx})^2+(${dy})^2}=\\sqrt{${s}}${Number.isInteger(r)?'='+r:'\\approx '+r.toFixed(2)}\\)</span>`;
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([document.getElementById('dCalc')])}
+
+window.extraInit=drawD;
+</script>
+</body>
+</html>
