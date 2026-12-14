@@ -156,5 +156,123 @@ function drawNL(cv,x,sp,ans){const W=cv.width,H=cv.height,lo=sp.lo,hi=sp.hi,tx=v
 window.addEventListener('load',()=>{document.querySelectorAll('canvas.graph').forEach(c=>draw(c,false));setupTimer();if(window.extraInit)extraInit()});
 </script>
 
+<script>
+/* ============ pen / writing board (Apple Pencil, mouse, finger optional) ============ */
+(function(){
+  const $=s=>document.querySelector(s);
+  const PAL={board:["#111111","#1f5fd6","#d62828","#1b8a3a","#e07a00","#7b2cbf"], ink:["#ffffff","#ffd84f","#4fd8ff","#ff6fa8","#7dff9a","#ff9a3c"]};
+  const REG={ink:"left:0;right:0;top:0;bottom:9vh", right:"left:50vw;right:1vw;top:12vh;bottom:9vh", bottom:"left:1vw;right:1vw;top:52vh;bottom:9vh", full:"left:1vw;right:1vw;top:12vh;bottom:9vh"};
+  const SIZES=[.0016,.0034,.0068]; // fraction of window width
+  const css=`
+#penBtn,#penHandle,#penHUndo,#penBar button{font:600 13px "DM Sans",sans-serif;background:#1e2230;color:#e4e6ed;border:1px solid #2a2e3d;border-radius:8px;cursor:pointer}
+#penBar button.alt{background:#6c9fff;color:#0f1117;border-color:#6c9fff}
+#penBar .pdot.sel{border-color:#ffd84f}
+#penBtn{position:fixed;top:1vh;left:1vw;z-index:30;font-size:15px;padding:.25em .7em}
+#penHUndo{position:fixed;top:1vh;left:calc(1vw + 40px);z-index:30;display:none;height:34px;padding:0 .8em;border-radius:17px;opacity:.55;font-size:14px}
+#penHandle{position:fixed;top:1vh;left:1vw;z-index:30;display:none;width:34px;height:34px;padding:0;border-radius:50%;opacity:.55;font-size:16px}
+#penBar{position:fixed;top:1vh;left:1vw;z-index:30;display:none;flex-direction:column;gap:4px;align-items:flex-start;background:rgba(24,27,36,.95);border:1px solid #2a2e3d;border-radius:12px;padding:4px 6px;max-width:min(480px,62vw)}
+#penBar .pr{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start;align-items:center}
+#penBar button{font-size:13px;padding:.1em .5em;min-height:28px}
+#penBar .pdot{width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;border:3px solid transparent}
+#penBar .pdot.sel{border-color:#ffd84f;box-shadow:0 0 0 2px #0a1814 inset}
+#penBar .sz{width:30px;padding:0;display:flex;align-items:center;justify-content:center}
+#penBar .sz i{color:#e4e6ed;display:block;background:currentColor;border-radius:50%}
+#penMore{display:none}
+#penLayer{position:fixed;z-index:20;display:none}
+#penLayer.penWhite{background:#fff;border:2px solid #9bb3ab}
+#penLayer{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#penLayer canvas{background:transparent !important;border:0 !important;border-radius:0;box-shadow:none !important;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}`;
+  const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+  const mk=(t,id,html)=>{const e=document.createElement(t); if(id)e.id=id; if(html)e.innerHTML=html; document.body.appendChild(e); return e;};
+  const btn=mk("button","penBtn","✎ Pen"); btn.className="ghost";
+  const handle=mk("button","penHandle","✎"); handle.className="ghost"; handle.title="Show pen options";
+  const hundo=mk("button","penHUndo","Undo"); hundo.className="ghost"; hundo.title="Undo last stroke";
+  const bar=mk("div","penBar"); const layer=mk("div","penLayer"); const cv=document.createElement("canvas"); layer.appendChild(cv); const ctx=cv.getContext("2d",{desynchronized:true});
+  bar.innerHTML=`<div class="pr"><span class="pr" id="penCols"></span><button class="ghost" id="penEr" title="Object eraser: touch a line to remove it">Erase</button><button class="ghost" id="penUndo">Undo</button><button class="ghost" id="penMoreBtn" title="More options">⋯</button><button class="ghost" id="penHide" title="Hide this box (pen stays on)">–</button><button class="alt" id="penClose" title="Turn the pen off">✕</button></div>
+   <div id="penMore"><div class="pr"><button class="sz ghost" data-sz="0" title="Thin"><i style="width:4px;height:4px"></i></button><button class="sz ghost" data-sz="1" title="Medium"><i style="width:8px;height:8px"></i></button><button class="sz ghost" data-sz="2" title="Thick"><i style="width:14px;height:14px"></i></button>
+   <button class="ghost" id="penPx" title="Pixel eraser: rub out parts of a line">Rub out</button><button class="ghost" id="penClear">Clear all</button><button class="ghost" id="penFinger">Finger: off</button></div>
+   <div class="pr" style="margin-top:4px"><button class="ghost" data-md="ink" title="Write directly on the slide">On slide</button><button class="ghost" data-md="right" title="White board, right half">Board: right</button><button class="ghost" data-md="bottom" title="White board, bottom">Board: bottom</button><button class="ghost" data-md="full" title="White board, full">Board: full</button></div></div>`;
+  let on=false, md="ink", colorIdx={board:0,ink:1}, sz=1, tool="pen", finger=false, more=false, hidden=false;
+  const store={}, hist={}; let drawing=null, tapStart=null, erasing=false;
+  const kind=()=>md==="ink"?"ink":"board";
+  const key=()=>`${typeof cur==="number"?cur:0}:${kind()}`;
+  const list=()=>store[key()]||(store[key()]=[]);
+  const H=()=>hist[key()]||(hist[key()]=[]);
+  let RC={left:0,top:0,w:1,h:1,d:1};
+  const R=()=>RC;
+  function fit(){ layer.style.cssText=`display:${on?"block":"none"};position:fixed;z-index:20;${REG[md]}`; layer.className=md==="ink"?"":"penWhite";
+    const r=layer.getBoundingClientRect(); let d=window.devicePixelRatio||1; d=Math.min(d,Math.max(1,Math.sqrt(2.2e6/Math.max(1,r.width*r.height)))); RC={left:r.left,top:r.top,w:r.width,h:r.height,d:d}; cv.width=Math.max(1,Math.round(r.width*d)); cv.height=Math.max(1,Math.round(r.height*d)); redraw(); }
+  function seg(s,i){ const r=R(), d=r.d, a=s.pts[i-1], b=s.pts[i], W=window.innerWidth, Hh=window.innerHeight;
+    ctx.globalCompositeOperation=s.e?"destination-out":"source-over"; ctx.strokeStyle=s.c; ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.lineWidth=s.w*W*(.6+.8*(b[2]||.5))*(s.e?5:1)*d;
+    ctx.beginPath(); ctx.moveTo((a[0]*W-r.left)*d,(a[1]*Hh-r.top)*d); ctx.lineTo((b[0]*W-r.left)*d,(b[1]*Hh-r.top)*d); ctx.stroke(); }
+  function dot(s){ const r=R(), d=r.d, a=s.pts[0], W=window.innerWidth, Hh=window.innerHeight;
+    ctx.globalCompositeOperation=s.e?"destination-out":"source-over"; ctx.fillStyle=s.c; ctx.beginPath(); ctx.arc((a[0]*W-r.left)*d,(a[1]*Hh-r.top)*d,s.w*W*.5*(s.e?5:1)*d,0,7); ctx.fill(); }
+  function redraw(){ ctx.clearRect(0,0,cv.width,cv.height); if(!on) return; (store[key()]||[]).forEach(s=>{ dot(s); for(let i=1;i<s.pts.length;i++) seg(s,i); }); }
+  function colors(){ const k=kind(); $("#penCols").innerHTML=PAL[k].map((c,i)=>`<button class="pdot${tool==="pen"&&colorIdx[k]===i?" sel":""}" data-c="${i}" style="background:${c}" title="Color ${i+1}"></button>`).join(""); }
+  function ui(){ colors();
+    bar.querySelectorAll("[data-sz]").forEach(b=>{b.classList.toggle("alt",+b.dataset.sz===sz);b.classList.toggle("ghost",+b.dataset.sz!==sz);});
+    bar.querySelectorAll("[data-md]").forEach(b=>{b.classList.toggle("alt",b.dataset.md===md);b.classList.toggle("ghost",b.dataset.md!==md);});
+    [["#penEr","obj"],["#penPx","px"]].forEach(([s,t])=>{$(s).classList.toggle("alt",tool===t);$(s).classList.toggle("ghost",tool!==t);});
+    $("#penFinger").textContent="Finger: "+(finger?"on":"off"); $("#penMore").style.display=more?"block":"none";
+    bar.style.display=on&&!hidden?"flex":"none"; handle.style.display=on&&hidden?"block":"none"; hundo.style.display=on&&hidden?"block":"none"; btn.style.display=on?"none":""; }
+  function setOn(v){ on=v; if(on){ hidden=false; md="ink"; tool="pen"; more=false; } fit(); ui(); }
+  hundo.onclick=()=>undo(); btn.onclick=()=>setOn(true); $("#penClose").onclick=()=>setOn(false); handle.onclick=()=>{hidden=false;ui();};
+  bar.addEventListener("click",e=>{ const t=e.target.closest("button"); if(!t) return;
+    if(t.dataset.c!==undefined){ colorIdx[kind()]=+t.dataset.c; tool="pen"; }
+    else if(t.dataset.sz!==undefined){ sz=+t.dataset.sz; tool="pen"; }
+    else if(t.dataset.md){ md=t.dataset.md; fit(); }
+    else if(t.id==="penEr") tool=tool==="obj"?"pen":"obj";
+    else if(t.id==="penPx") tool=tool==="px"?"pen":"px";
+    else if(t.id==="penUndo") undo();
+    else if(t.id==="penClear"){ const l=list(); if(l.length){ H().push({t:"clr",prev:l.slice()}); store[key()]=[]; redraw(); } }
+    else if(t.id==="penFinger") finger=!finger;
+    else if(t.id==="penMoreBtn") more=!more;
+    else if(t.id==="penHide") hidden=true;
+    ui(); });
+  function undo(){ const h=H(), a=h.pop(); if(!a) return; const l=list();
+    if(a.t==="add"){ const i=l.indexOf(a.s); if(i>=0) l.splice(i,1); }
+    else if(a.t==="del"){ a.items.forEach(([i,s])=>l.splice(Math.min(i,l.length),0,s)); }
+    else if(a.t==="clr"){ store[key()]=a.prev; }
+    redraw(); }
+  const norm=e=>[e.clientX/window.innerWidth,e.clientY/window.innerHeight,e.pointerType==="pen"?e.pressure:.5];
+  /* object eraser: remove every stroke that passes near the pointer */
+  function hit(s,x,y,rad){ const W=window.innerWidth,Hh=window.innerHeight, p=s.pts;
+    if(p.length===1) return Math.hypot(p[0][0]*W-x,p[0][1]*Hh-y)<rad+s.w*W;
+    for(let i=1;i<p.length;i++){ const ax=p[i-1][0]*W, ay=p[i-1][1]*Hh, bx=p[i][0]*W, by=p[i][1]*Hh, dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy;
+      let t=L?((x-ax)*dx+(y-ay)*dy)/L:0; t=Math.max(0,Math.min(1,t)); if(Math.hypot(ax+t*dx-x,ay+t*dy-y)<rad+s.w*W*.8) return true; }
+    return false; }
+  function objErase(e){ const l=list(), gone=[]; l.forEach((s,i)=>{ if(!s.e&&hit(s,e.clientX,e.clientY,14)) gone.push([i,s]); });
+    if(gone.length){ gone.slice().reverse().forEach(([i])=>l.splice(i,1)); erasing.items.push(...gone); redraw(); } }
+  cv.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="touch"&&!finger){ tapStart={x:e.clientX,y:e.clientY,t:Date.now()}; return; }
+    if(e.pointerType==="pen") lastPen=Date.now();
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    if(tool==="obj"){ erasing={items:[]}; objErase(e); return; }
+    const k=kind(); drawing={c:PAL[k][colorIdx[k]],w:SIZES[sz],e:tool==="px",pts:[norm(e)],n:1}; list().push(drawing); H().push({t:"add",s:drawing}); dot(drawing); });
+  function live(s,from){ const r=R(), d=r.d, W=window.innerWidth, Hh=window.innerHeight, p=s.pts, last=p[p.length-1];
+    ctx.globalCompositeOperation=s.e?"destination-out":"source-over"; ctx.strokeStyle=s.c; ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.lineWidth=s.w*W*(.6+.8*(last[2]||.5))*(s.e?5:1)*d; ctx.beginPath(); ctx.moveTo((p[from-1][0]*W-r.left)*d,(p[from-1][1]*Hh-r.top)*d);
+    for(let i=from;i<p.length;i++) ctx.lineTo((p[i][0]*W-r.left)*d,(p[i][1]*Hh-r.top)*d); ctx.stroke(); }
+  let raf=0, lastPen=0;
+  function flush(){ raf=0; if(drawing&&drawing.n<drawing.pts.length){ live(drawing,Math.max(1,drawing.n)); drawing.n=drawing.pts.length; } }
+  cv.addEventListener("pointermove",e=>{ if(erasing){ objErase(e); return; } if(!drawing) return;
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e]; (evs.length?evs:[e]).forEach(ev=>drawing.pts.push(norm(ev)));
+    if(!raf) raf=requestAnimationFrame(flush); });
+  const end=e=>{ if(erasing){ if(erasing.items.length) H().push({t:"del",items:erasing.items.sort((a,b)=>a[0]-b[0])}); erasing=false; return; }
+    if(drawing){ const l=drawing.pts[drawing.pts.length-1], n=norm(e); if(Math.hypot((n[0]-l[0])*window.innerWidth,(n[1]-l[1])*window.innerHeight)>.5){ n[2]=l[2]; drawing.pts.push(n); } if(raf){cancelAnimationFrame(raf);raf=0;} flush(); drawing=null; return; }
+    if(tapStart&&e.type==="pointerup"&&Date.now()-tapStart.t<350&&Date.now()-lastPen>700&&Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)<12){ /* finger tap: pass through to the slide */
+      cv.style.pointerEvents="none"; layer.style.pointerEvents="none"; let t=document.elementFromPoint(e.clientX,e.clientY); cv.style.pointerEvents=""; layer.style.pointerEvents="";
+      if(t){ const c=t.closest("button,.reveal,input,summary,a,[onclick]"); (c||t).click(); } }
+    tapStart=null; };
+  cv.addEventListener("pointerup",end); window.addEventListener("pointerup",e=>{ if(drawing||erasing) end(e); }); cv.addEventListener("pointercancel",e=>{drawing=null;erasing=false;tapStart=null;});
+  window.addEventListener("resize",()=>{ if(on) fit(); });
+  document.addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT") return;
+    if(e.key==="p"||e.key==="P") setOn(!on); else if(e.key==="Escape"&&on) setOn(false); });
+  const _show=window.show; window.show=function(i){ _show(i); if(on) requestAnimationFrame(()=>{ fit(); }); };
+  window.__pen={store,setOn,get on(){return on;}};
+  ui();
+})();
+</script>
 </body>
 </html>
